@@ -576,7 +576,7 @@ ${JSON.stringify(recent, null, 2)}`;
 
   try {
     const anthropicBody = {
-      model: 'claude-sonnet-4-5',
+      model: 'claude-sonnet-5-5',
       max_tokens: 2000,
       messages: [{ role: 'user', content: prompt }]
     };
@@ -591,7 +591,7 @@ ${JSON.stringify(recent, null, 2)}`;
     });
 
     const data = await res.json();
-    const text = data.content?.[0]?.text || data.response || 'Réponse vide.';
+    const text = data.content?.find(b => b.type === "text")?.text || data.response || 'Réponse vide.';
     content.innerHTML = text;
   } catch (err) {
     content.innerHTML = `<p style="color:var(--critical)">Erreur : ${err.message}</p>`;
@@ -629,14 +629,14 @@ ${JSON.stringify(item, null, 2)}`;
       body: JSON.stringify({
         token: CONFIG.syntheseToken,
         payload: JSON.stringify({
-          model: 'claude-sonnet-4-5',
+          model: 'claude-sonnet-5-5',
           max_tokens: 1500,
           messages: [{ role: 'user', content: prompt }]
         })
       })
     });
     const data = await res.json();
-    content.innerHTML = data.content?.[0]?.text || data.response || 'Réponse vide.';
+    content.innerHTML = data.content?.find(b => b.type === "text")?.text || data.response || 'Réponse vide.';
   } catch (err) {
     content.innerHTML = `<p style="color:var(--critical)">Erreur : ${err.message}</p>`;
   }

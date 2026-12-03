@@ -183,7 +183,7 @@ body {
 // ── Config Make (scénario texte PréventIA-IA-Texte) ──
 const MAKE_URL   = 'https://hook.eu1.make.com/qhvt4lylqgbykqljwd1sdybpdaoapedu';
 const MAKE_TOKEN = 'previa_text_2026_xxx';
-const MODEL      = 'claude-sonnet-4-5';
+const MODEL      = 'claude-sonnet-5-5';
 const MAX_TOKENS = 1024;
 
 const SYSTEM_PROMPT = `Tu es l'assistant expert de PréventIA-LaB, une plateforme d'aide à la décision en santé et sécurité au travail destinée aux préventeurs, infirmiers et médecins du travail en France.
@@ -250,7 +250,7 @@ async function callClaude(messages) {
   const text = await res.text();
   try {
     const d = JSON.parse(text);
-    return d.content?.[0]?.text || d.output || d.response || text;
+    return d.content?.find(b => b.type === "text")?.text || d.output || d.response || text;
   } catch {
     return text || 'Désolé, une erreur est survenue.';
   }
