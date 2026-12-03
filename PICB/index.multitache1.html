@@ -423,7 +423,7 @@ function simpleAnalyse(){
   showScan("simpleScan","info","Analyse en cours…");
   var prompt="Tu es un assistant spécialisé dans l'analyse de captures d'écran de sonomètres. Extrais les niveaux sonores par bande d'octave (Lf en dB). Réponds STRICTEMENT au format JSON : "+
     '{"bandes":{"63":<nombre|null>,"125":<n>,"250":<n>,"500":<n>,"1000":<n>,"2000":<n>,"4000":<n>,"8000":<n>},"lex":<Lex|null>,"confiance":"haute"|"moyenne"|"faible","remarque":""}';
-  var payload={model:"claude-sonnet-4-6",max_tokens:2000,messages:[{role:"user",content:[{type:"image",source:{type:"base64",media_type:simpleImg.type,data:simpleImg.b64}},{type:"text",text:prompt}]}]};
+  var payload={model:"claude-sonnet-5-5",max_tokens:2000,messages:[{role:"user",content:[{type:"image",source:{type:"base64",media_type:simpleImg.type,data:simpleImg.b64}},{type:"text",text:prompt}]}]};
   fetch(url,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({token:WEBHOOK_TOKEN,payload:JSON.stringify(payload)})})
   .then(function(r){return r.text()})
   .then(function(raw){
@@ -477,7 +477,7 @@ function analyserUnite(id){
   var st=uniteImgState[id];if(!st||!st.b64)return;showScan("uscan"+id,"info","Analyse en cours…");
   var prompt="Tu es un assistant spécialisé dans l'analyse de captures d'écran de sonomètres. Extrais les niveaux sonores par bande d'octave (Lf en dB). Réponds STRICTEMENT au format JSON : "+
     '{"bandes":{"63":<nombre|null>,"125":<n>,"250":<n>,"500":<n>,"1000":<n>,"2000":<n>,"4000":<n>,"8000":<n>},"lex":<Lex|null>,"confiance":"haute"|"moyenne"|"faible","remarque":""}';
-  var payload={model:"claude-sonnet-4-6",max_tokens:2000,messages:[{role:"user",content:[{type:"image",source:{type:"base64",media_type:st.type,data:st.b64}},{type:"text",text:prompt}]}]};
+  var payload={model:"claude-sonnet-5-5",max_tokens:2000,messages:[{role:"user",content:[{type:"image",source:{type:"base64",media_type:st.type,data:st.b64}},{type:"text",text:prompt}]}]};
   fetch(url,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({token:WEBHOOK_TOKEN,payload:JSON.stringify(payload)})})
   .then(function(r){return r.text()}).then(function(raw){
     var txt=raw;try{var api=JSON.parse(raw);if(api&&api.content&&api.content.length)txt=api.content.filter(function(b){return b.type==="text"}).map(function(b){return b.text}).join("")}catch(e){}
