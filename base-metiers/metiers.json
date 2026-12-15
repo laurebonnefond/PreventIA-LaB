@@ -563,23 +563,27 @@
     },
     {
       "id": "M021",
-      "metier": "Mécanicien de maintenance industrielle",
+      "metier": "Mécanicien / Technicien de maintenance industrielle",
       "secteur": "C. Industrie manufacturière",
       "code_naf_lettre": "C",
-      "suivi": "SIR",
-      "risques": "Mécanique, chimique (huiles, solvants), électrique, chute, espaces confinés",
-      "epi": "Lunettes, gants, chaussures S3, casque, harnais si hauteur",
-      "epc": "Consignation, LOTO, détection atmo si confiné",
-      "ref": "R.4544-1 électrique ; ED 6184 espaces confinés",
+      "suivi": "SI",
+      "risques": "Mécanique (machines en maintenance), électrique, chimique (huiles, graisses, solvants, fluides de coupe), CMR possibles (huiles usagées, fumées de soudage inox, amiante dans les installations anciennes), chute de hauteur, espaces confinés, bruit, TMS (postures contraignantes, manutention), travail isolé et astreintes. ⚠️ SI par défaut : SIR si exposition à des CMR, à l'amiante ou aux rayonnements ionisants (R.4624-23). Habilitation électrique : attestation d'absence de contre-indication médicale valable 5 ans (décret 2025-355).",
+      "epi": "Lunettes EN 166, gants mécaniques EN 388, gants nitrile EN ISO 374 (huiles et solvants), chaussures de sécurité S3 EN ISO 20345, casque EN 397 ou casquette anti-heurt, protections auditives EN 352, harnais EN 361 uniquement si protection collective impossible, gants isolants EN 60903 et écran facial anti-arc selon l'habilitation, protection respiratoire adaptée (FFP3 ou P3 pour les poussières et A2P3 pour les solvants), détecteur de gaz portatif en espace confiné, vêtements ajustés sans parties flottantes",
+      "epc": "Consignation de toutes les énergies avec cadenas personnels (LOTO), vérification d'absence de tension, permis de travail et permis de feu, procédure espaces confinés (ventilation, détection, surveillant extérieur), plateformes et PEMP plutôt qu'échelles, moyens de levage pour les pièces lourdes, captage des fumées lors du soudage, repérage amiante avant travaux sur installations anciennes, dispositif d'alarme pour travailleur isolé (PTI), plan de prévention avec les entreprises extérieures",
+      "ref": "R.4544-1 et s. (électrique) ; R.4323-58 (hauteur) ; ED 6184 (espaces confinés) ; R.4512-6 (plan de prévention)",
       "categories": [
+        "CMR",
+        "AMIANTE",
         "CHIMIQUE",
+        "TMS",
+        "BRUIT",
         "CHUTE",
         "ELEC",
         "CONFINE",
         "MECA"
       ],
       "pcs_ese": "477C",
-      "periodicite_ans": 2
+      "periodicite_ans": 5
     },
     {
       "id": "M022",
@@ -1101,16 +1105,17 @@
     },
     {
       "id": "M048",
-      "metier": "Caissier / Vendeur de magasin",
+      "metier": "Hôte(sse) de caisse / Caissier(e) / Vendeur(se) de magasin",
       "secteur": "G. Commerce",
       "code_naf_lettre": "G",
       "suivi": "SI",
-      "risques": "Biomécanique (debout statique), TMS poignets, charge mentale, agression, hold-up",
-      "epi": "—",
-      "epc": "Siège assis-debout, aménagement caisse ergonomique, vidéoprotection, formation conflit",
-      "ref": "RPS",
+      "risques": "Biomécanique (station debout ou assise prolongée, torsions du tronc), TMS des poignets et des épaules (passage des articles, packs lourds), froid et courants d'air près des entrées, charge mentale (files d'attente, rendu de monnaie), incivilités, agression et hold-up, horaires fractionnés ou tardifs",
+      "epi": "Pas d'EPI obligatoire au poste de caisse, chaussures fermées confortables et antidérapantes conseillées (non EPI), chaussures de sécurité S1P EN ISO 20345 et gants de manutention EN 388 si polyvalence en mise en rayon ou en réception",
+      "epc": "Siège assis-debout réglable avec repose-pieds (R.4225-5), caisse ergonomique (tapis motorisé, scanner bi-optique, douchette pour les articles lourds), plan de travail à hauteur adaptée et tapis anti-fatigue, alternance assis-debout et rotation caisse et rayon, pauses organisées, protection contre le froid et les courants d'air (portes, chauffage d'appoint), éclairage sans éblouissement, caisses automatiques ou monnayeur automatique (moins d'espèces manipulées), vidéoprotection et alarme reliée, procédure en cas d'agression ou d'incivilité et formation, soutien psychologique après une agression",
+      "ref": "R.4225-5 (siège) ; L.4121-1 ; Tableau MP 57",
       "categories": [
         "TMS",
+        "THERM",
         "RPS",
         "ARME"
       ],
@@ -1543,14 +1548,15 @@
       "secteur": "K. Finance, assurance",
       "code_naf_lettre": "K",
       "suivi": "SI",
-      "risques": "Écran, charge mentale, agression, hold-up",
+      "risques": "Travail sur écran et sédentarité, charge mentale (objectifs commerciaux, réglementation, réorganisations), incivilités de la clientèle, agression et hold-up, risque routier (rendez-vous à l'extérieur)",
       "epi": "—",
-      "epc": "Parois sécurisées, alarme silencieuse, formation hold-up, vidéoprotection",
-      "ref": "RPS",
+      "epc": "Poste de travail ergonomique (siège réglable, double écran, éclairage), agence sécurisée (sas, coffre à ouverture temporisée, peu d'espèces au guichet), alarme silencieuse et vidéoprotection, bureau aménagé avec deux issues, procédure hold-up et soutien psychologique après agression, formation à la gestion des incivilités, objectifs et charge de travail discutés (prévention des RPS), droit à la déconnexion",
+      "ref": "R.4542-1 et s. (écran) ; L.4121-1 ; accords nationaux interprofessionnels stress (2008) et violence au travail (2010)",
       "categories": [
         "RPS",
         "ARME",
-        "ECRAN"
+        "ECRAN",
+        "CONDUITE"
       ],
       "pcs_ese": "467a",
       "periodicite_ans": 5
@@ -1578,13 +1584,15 @@
       "secteur": "L. Immobilier",
       "code_naf_lettre": "L",
       "suivi": "SI",
-      "risques": "Déplacement, isolement (visites), agression, charge mentale",
-      "epi": "—",
-      "epc": "PTI, double accompagnement biens sensibles",
-      "ref": "—",
+      "risques": "Risque routier (déplacements fréquents), travail isolé lors des visites, agression, chute lors des visites de biens vétustes ou en travaux (escaliers, combles), travail sur écran, charge mentale (objectifs, horaires étendus et week-ends)",
+      "epi": "Pas d'EPI obligatoire, chaussures fermées et lampe torche pour les biens vétustes ou en travaux (non EPI)",
+      "epc": "Dispositif d'alarme pour travailleur isolé (PTI ou DATI), planning des visites partagé avec l'agence et appel de fin de visite, identification préalable des clients, visite à deux pour les biens isolés ou sensibles, véhicule entretenu et règles d'usage du téléphone au volant, organisation des déplacements (temps de trajet réalistes), poste de travail ergonomique, droit à la déconnexion",
+      "ref": "L.4121-1 ; risque routier et travail isolé à inscrire au DUERP",
       "categories": [
         "RPS",
-        "ARME"
+        "ARME",
+        "CONDUITE",
+        "ECRAN"
       ],
       "pcs_ese": "628e",
       "periodicite_ans": 5
@@ -2483,8 +2491,8 @@
       "code_naf_lettre": "C",
       "suivi": "SIR",
       "risques": "Silice cristalline alvéolaire (procédé cancérogène), TMS membres supérieurs, manutention de moules en plâtre, machines (calibreuses, presses)",
-      "epi": "APR FFP3 en complément, gants, chaussures de sécurité",
-      "epc": "Travail à l'humide, captage à la source, aspiration centralisée, aides à la manutention",
+      "epi": "APR FFP3 ou P3 en complément du captage (EN 149, EN 143), gants de manutention EN 388 (moules, pièces), gants nitrile EN ISO 374 (barbotine, plâtre), lunettes EN 166 (finition, ponçage), chaussures de sécurité S3 EN ISO 20345, vêtements de travail entretenus par l'employeur (jamais secoués ni soufflés)",
+      "epc": "Travail à l'humide (garnissage et finition à l'éponge), captage à la source (ébarbage, finition et calibreuses), aspiration centralisée et aspirateur classe H, nettoyage par aspiration ou à l'humide (ni balayage à sec ni soufflette), mesures d'empoussièrement en silice alvéolaire par un organisme accrédité (VLEP quartz 0,1 mg/m³ et cristobalite 0,05 mg/m³), aides à la manutention des moules en plâtre (chariots, potences), postes à hauteur réglable, protecteurs sur les presses et calibreuses, liste des travailleurs exposés et traçabilité des expositions CMR",
       "ref": "Arrêté du 26/10/2020 (silice) ; R.4412-149 (VLEP) ; RG 25",
       "categories": [
         "SILICE",
@@ -2502,8 +2510,8 @@
       "code_naf_lettre": "C",
       "suivi": "SIR",
       "risques": "Silice cristalline, émaux (oxydes métalliques, plomb dans les gammes anciennes), aérosols d'émaillage, TMS",
-      "epi": "APR, gants et tablier imperméables",
-      "epc": "Cabine d'émaillage ventilée, émaux sans plomb",
+      "epi": "APR FFP3 ou P3 (préparation des émaux et émaillage hors cabine), gants nitrile EN ISO 374, tablier imperméable, lunettes EN 166, chaussures de sécurité antidérapantes",
+      "epc": "Cabine d'émaillage ventilée (rideau d'eau ou filtration), émaillage au trempé plutôt qu'au pistolet quand c'est possible, émaux sans plomb (frittés), préparation des émaux en poudre sous captage, nettoyage à l'humide, lavabo et interdiction de manger ou fumer au poste, plombémie si des émaux au plomb sont encore utilisés, traçabilité des expositions CMR",
       "ref": "Arrêté du 26/10/2020 ; RG 1 (plomb), RG 25",
       "categories": [
         "SILICE",
@@ -2522,8 +2530,8 @@
       "code_naf_lettre": "C",
       "suivi": "SIR",
       "risques": "Chaleur radiante, rayonnement infrarouge (cataracte), silice et fibres céramiques réfractaires, manutention de plaques et cazettes, travail posté",
-      "epi": "Lunettes filtrantes IR, gants anti-chaleur, APR P3 pour interventions sur isolants",
-      "epc": "Écrans thermiques, aides à la manutention, détection gaz",
+      "epi": "Lunettes filtrantes IR EN 171, gants anti-chaleur EN 407, vêtements de protection contre la chaleur EN ISO 11612, APR P3 et combinaison type 5 pour les interventions sur les isolants (fibres céramiques réfractaires), chaussures de sécurité S3 EN ISO 20345, protections auditives EN 352 près des brûleurs",
+      "epc": "Écrans thermiques, chargement des wagonnets et cazettes avec aides à la manutention ou automatisé, détection de gaz (CO et gaz naturel) et ventilation, remplacement des fibres céramiques réfractaires par des fibres bio-solubles, organisation contre la chaleur (eau fraîche, pauses en zone tempérée), aménagement du travail posté et de nuit, captage des poussières lors du défournement",
       "ref": "RG 25, RG 71 ; arrêté du 26/10/2020",
       "categories": [
         "SILICE",
@@ -2542,9 +2550,9 @@
       "secteur": "C. Industrie manufacturière",
       "code_naf_lettre": "C",
       "suivi": "SIR",
-      "risques": "Couleurs céramiques (cobalt, chrome, cadmium, plomb selon gammes), solvants, posture assise prolongée, gestes fins répétitifs",
-      "epi": "Gants nitrile",
-      "epc": "Aspiration à la source, couleurs sans plomb ni cadmium, plan incliné, éclairage",
+      "risques": "Couleurs céramiques (cobalt, chrome, cadmium, plomb selon gammes), solvants, silice possible lors du ponçage ou de l'ébarbage de pièces, posture assise prolongée, gestes fins répétitifs, fatigue visuelle",
+      "epi": "Gants nitrile EN ISO 374, masque FFP3 ou P3 lors de la préparation des couleurs en poudre ou du ponçage, lunettes EN 166 lors de la pulvérisation",
+      "epc": "Aspiration à la source (préparation des couleurs, pulvérisation), couleurs sans plomb ni cadmium, ventilation et solvants moins volatils, plan incliné et siège ergonomique, éclairage adapté et pauses visuelles, lavabo et interdiction de manger ou fumer au poste, plombémie si des couleurs au plomb sont utilisées",
       "ref": "RG 1, 61, 70, 84 ; SIR si plomb/cadmium, sinon SI",
       "categories": [
         "CMR",
