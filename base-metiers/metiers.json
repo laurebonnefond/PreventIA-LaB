@@ -2,7 +2,7 @@
   "meta": {
     "titre": "Base Métiers — Santé au travail & prévention",
     "version": "5.3",
-    "date_maj": "2026-11-19",
+    "date_maj": "2026-12-15",
     "source": "PréventIA-LaB · SPSTI 23/87",
     "nombre_metiers": 133,
     "nombre_secteurs": 19,
@@ -403,20 +403,20 @@
       "metier": "Boulanger / Pâtissier industriel",
       "secteur": "C. Industrie manufacturière",
       "code_naf_lettre": "C",
-      "suivi": "SIR",
-      "risques": "CMR (farines - asthme du boulanger), biomécanique, thermique, horaires de nuit",
+      "suivi": "SIA",
+      "risques": "Sensibilisant respiratoire (poussières de farine, enzymes type α-amylase : rhinite et asthme du boulanger — non classé CMR), biomécanique, thermique, horaires de nuit. ⚠️ SIA si statut de travailleur de nuit (L.3122-5) ; sinon SI",
       "epi": "Masque FFP2 anti-poussière farine, gants thermiques, chaussures antidérapantes",
-      "epc": "Aspiration à la source du pétrin, hotte four, ventilation locale",
-      "ref": "Tableau MP 66 ; CMR farines",
+      "epc": "Aspiration à la source du pétrin, hotte four, ventilation locale, farine de fleurage peu émissive, nettoyage par aspiration (ni balayage à sec ni soufflette)",
+      "ref": "Tableau MP 66 (RG) / 45 (RA) ; L.3122-5 et R.4624-17 (travail de nuit)",
       "categories": [
-        "CMR",
+        "CHIMIQUE",
         "TMS",
         "THERM",
         "NUIT",
         "GROSSESSE"
       ],
       "pcs_ese": "636c",
-      "periodicite_ans": 5
+      "periodicite_ans": 3
     },
     {
       "id": "M014",
@@ -1203,13 +1203,13 @@
       "metier": "Boulanger artisan",
       "secteur": "G. Commerce",
       "code_naf_lettre": "G",
-      "suivi": "SIR",
-      "risques": "CMR (farines), horaires de nuit, thermique, biomécanique, allergies",
+      "suivi": "SIA",
+      "risques": "Sensibilisant respiratoire (poussières de farine, enzymes, contaminants : acariens, moisissures — rhinite et asthme du boulanger, non classé CMR), horaires de nuit, thermique, biomécanique. ⚠️ SIA si statut de travailleur de nuit (L.3122-5) ; sinon SI",
       "epi": "Masque FFP2 anti-poussière farine, gants thermiques",
-      "epc": "Aspiration pétrin, hotte four, ventilation",
-      "ref": "Tableau MP 66",
+      "epc": "Aspiration pétrin, hotte four, ventilation, farine de fleurage peu émissive, nettoyage par aspiration (ni balayage à sec ni soufflette)",
+      "ref": "Tableau MP 66 (RG) / 45 (RA) ; L.3122-5 et R.4624-17 (travail de nuit)",
       "categories": [
-        "CMR",
+        "CHIMIQUE",
         "BIO_12",
         "TMS",
         "THERM",
@@ -1217,7 +1217,7 @@
         "GROSSESSE"
       ],
       "pcs_ese": "636c",
-      "periodicite_ans": 5
+      "periodicite_ans": 3
     },
     {
       "id": "M054",
