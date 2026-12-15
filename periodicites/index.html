@@ -106,6 +106,19 @@ dd{font-weight:500}
 .mb-sits button{font-size:.88rem;border-radius:999px;padding:6px 12px;border:2px solid var(--line)}
 .mb-sits button i{font-style:normal;font-size:.75rem;color:var(--muted)}
 .mb-res a{color:var(--navy);font-weight:600;font-size:.88rem}
+/* Calculateur travailleur de nuit */
+.nuit-box{margin-top:28px}
+.nuit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 16px;margin:8px 0 4px}
+.nuit-grid label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted)}
+.nuit-grid input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.nuit-box details{margin:6px 0 10px;font-size:.88rem}
+.nuit-box summary{cursor:pointer;color:var(--navy);font-weight:500}
+.nuit-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.nuit-res .c{border:1px solid var(--line);border-left:5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.9rem}
+.nuit-res .c b{display:block;font-size:.95rem;margin-bottom:2px}
+.nuit-res .ok{border-left-color:var(--sia)} .nuit-res .no{border-left-color:var(--si)} .nuit-res .warn{border-left-color:var(--sir)}
+.nuit-verdict{margin-top:12px;padding:12px 14px;border-radius:10px;font-weight:500}
+.nuit-verdict button{margin-left:8px}
 footer{margin-top:32px;font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
 </style>
 </head>
@@ -172,6 +185,29 @@ footer{margin-top:32px;font-size:.8rem;color:var(--muted);border-top:1px solid v
       <div class="refs" id="fRef"></div>
     </article>
   </div>
+
+
+  <section class="metier-box nuit-box" aria-labelledby="nuitTitre">
+    <h2 id="nuitTitre">🌙 Ce salarié est-il travailleur de nuit ?</h2>
+    <p class="hint">Calcul rapide d'après l'horaire habituel (art. L. 3122-2, L. 3122-5, L. 3122-23). Estimation à confirmer avec les plannings réels et l'accord collectif applicable.</p>
+    <div class="nuit-grid">
+      <label>Début du poste<input type="time" id="nDeb" value="22:00"></label>
+      <label>Fin du poste<input type="time" id="nFin" value="05:00"></label>
+      <label>Nuits travaillées / semaine<input type="number" id="nJours" min="0" max="7" step="1" value="3"></label>
+      <label>Semaines travaillées / an<input type="number" id="nSem" min="0" max="52" step="1" value="47"></label>
+    </div>
+    <details>
+      <summary>Accord collectif, heures réelles (facultatif)</summary>
+      <div class="nuit-grid">
+        <label>Début de la plage de nuit<input type="time" id="nPdeb" value="21:00"></label>
+        <label>Fin de la plage de nuit<input type="time" id="nPfin" value="06:00"></label>
+        <label>Seuil annuel (heures)<input type="number" id="nSeuil" min="0" step="1" value="270"></label>
+        <label>Heures de nuit réelles sur 12 mois (si connues)<input type="number" id="nReel" min="0" step="1" placeholder="sinon estimation"></label>
+      </div>
+    </details>
+    <div class="nuit-res" id="nRes" aria-live="polite"></div>
+    <div class="nuit-verdict" id="nVerdict" aria-live="polite"></div>
+  </section>
 
   <section class="rules" aria-label="Règles communes">
     <div><h3>Dispense de VIP initiale</h3><p>Possible si le salarié a eu une VIP dans les 5 ans pour un emploi identique, sans avis d'inaptitude ni mesure d'aménagement (R. 4624-15).</p></div>
@@ -452,6 +488,54 @@ function afficherMetier(m){
   });
   document.querySelector('.chip[data-f="all"]').click(); go(sits[0].i);
 }
+
+// ─── Calculateur travailleur de nuit ──────────────────────────────────────
+(function(){
+  const $=id=>document.getElementById(id);
+  const min=v=>{const [h,m]=(v||'0:0').split(':').map(Number);return h*60+m;};
+  const fmt=m=>{const h=Math.floor(m/60),r=Math.round(m%60);return r?`${h} h ${String(r).padStart(2,'0')}`:`${h} h`;};
+  // Chevauchement (minutes) entre le poste et une plage, les deux pouvant passer minuit
+  function overlap(s,e,ps,pe){
+    if(e<=s)e+=1440; if(pe<=ps)pe+=1440;
+    let t=0; for(const k of [-1440,0,1440]) t+=Math.max(0,Math.min(e,pe+k)-Math.max(s,ps+k));
+    return t;
+  }
+  function calc(){
+    const s=min($('nDeb').value), e=min($('nFin').value);
+    const ps=min($('nPdeb').value), pe=min($('nPfin').value);
+    const jours=+$('nJours').value||0, sem=+$('nSem').value||0, seuil=+$('nSeuil').value||270;
+    const reel=$('nReel').value===''?null:+$('nReel').value;
+    const duree=((e<=s?e+1440:e)-s);
+    const nuitPoste=overlap(s,e,ps,pe);
+    const an=reel!==null?reel*60:nuitPoste*jours*sem;
+    const critA=nuitPoste>=180 && jours>=2;
+    const critB=an>=seuil*60;
+    // Contrôle de la plage (accord) : ≥ 9 h, entre 21h et 7h, incluant minuit-5h
+    const lgP=((pe<=ps?pe+1440:pe)-ps);
+    const plageOK=lgP>=540 && overlap(0,300,ps,pe)===300 && overlap(ps,pe,21*60,7*60)===lgP;
+    // C2P : au moins 1 h entre minuit et 5 h, 120 nuits/an
+    const c2pNuit=overlap(s,e,0,300)>=60, nuitsAn=jours*sem;
+    const card=(cls,t,d)=>`<div class="c ${cls}"><b>${t}</b>${d}</div>`;
+    $('nRes').innerHTML=
+      card(critA?'ok':'no',`Critère A — régularité : ${critA?'rempli':'non rempli'}`,
+        `${fmt(nuitPoste)} de nuit par poste (seuil 3 h), ${jours} fois/semaine (seuil 2).`)+
+      card(critB?'ok':'no',`Critère B — volume : ${critB?'rempli':'non rempli'}`,
+        `${reel!==null?'Heures réelles':'Estimation'} : ${fmt(an)} de nuit sur 12 mois (seuil ${seuil} h).`)+
+      card(duree>480?'warn':'no',`Durée du poste : ${fmt(duree)}`,
+        duree>480?'Au-delà de 8 h : dérogation nécessaire (accord collectif ou inspection du travail, L. 3122-6).':'Dans la limite de 8 h par poste (L. 3122-6).')+
+      card(c2pNuit&&nuitsAn>=120?'warn':'no',`C2P (pénibilité) : ${c2pNuit&&nuitsAn>=120?'seuil atteint':'seuil non atteint'}`,
+        `${c2pNuit?nuitsAn:0} nuit(s)/an avec au moins 1 h entre minuit et 5 h (seuil 120). Critère distinct du statut de travailleur de nuit.`)+
+      (plageOK?'':card('warn','Plage de nuit à vérifier','Un accord doit retenir au moins 9 h consécutives, entre 21 h et 7 h, incluant minuit–5 h (L. 3122-2, L. 3122-15).'));
+    const tn=critA||critB, v=$('nVerdict');
+    v.style.background=tn?'color-mix(in srgb,var(--sia) 14%,transparent)':'color-mix(in srgb,var(--si) 12%,transparent)';
+    v.innerHTML=tn
+      ? `Travailleur de nuit → <b>SIA</b> : VIP avant l'affectation, périodicité ≤ 3 ans (R. 4624-17, R. 4624-18). Durée hebdomadaire ≤ 40 h en moyenne sur 12 semaines (L. 3122-7). <button type="button" id="nGo">Voir sur la roue</button>`
+      : `Pas de statut de travailleur de nuit → suivi selon les autres expositions (SI par défaut). Les heures effectuées la nuit restent du travail de nuit (contreparties selon l'accord).`;
+    const b=$('nGo'); if(b) b.onclick=()=>{document.querySelector('.chip[data-f="all"]').click(); go(D.findIndex(d=>d.s==='Travailleurs de nuit')); document.querySelector('.wheel-box').scrollIntoView({behavior:'smooth',block:'center'});};
+  }
+  ['nDeb','nFin','nJours','nSem','nPdeb','nPfin','nSeuil','nReel'].forEach(id=>$(id).addEventListener('input',calc));
+  calc();
+})();
 go(0);
 // Arrivée depuis la Base métiers : …/periodicites/index.html#SIR → filtre appliqué
 function filtreDepuisURL(){
