@@ -4,7 +4,7 @@
     "version": "5.3",
     "date_maj": "2026-12-15",
     "source": "PréventIA-LaB · SPSTI 23/87",
-    "nombre_metiers": 133,
+    "nombre_metiers": 135,
     "nombre_secteurs": 19,
     "reglementation": [
       "Code du travail R.4624-10 à R.4624-28 (suivi médical)",
@@ -2740,6 +2740,51 @@
         "CONDUITE",
         "RPS",
         "BIO_12"
+      ],
+      "pcs_ese": "",
+      "periodicite_ans": 5
+    },
+    {
+      "id": "M134",
+      "metier": "Équipier polyvalent restauration rapide",
+      "secteur": "I. Hébergement, restauration",
+      "code_naf_lettre": "I",
+      "suivi": "SI",
+      "risques": "Brûlures (friteuses, huile chaude, plaques et grills), coupures (tranchage, ouverture des colis), chute de plain-pied (sols gras ou mouillés), TMS (gestes répétitifs, cadence, station debout prolongée), manutention (livraisons, cartons, bacs d'huile), froid (chambres froides et congélateurs), chimique (dégraissants de four et détergents corrosifs), RPS (cadence, coups de feu, incivilités, horaires tardifs ou coupés), agression (fermeture tardive). ⚠️ SI par défaut. SIA si statut de travailleur de nuit (L.3122-5) ou salarié de moins de 18 ans (R.4624-18). SIR si un mineur est affecté à des travaux réglementés sur dérogation (R.4624-23, R.4153-40).",
+      "epi": "Chaussures de travail antidérapantes (semelle SRC), gants ou manchettes anti-chaleur EN 407 (filtration et vidange de l'huile, plaques), tablier imperméable pour la filtration de l'huile, gant anti-coupure EN 388 pour le tranchage, gants nitrile EN ISO 374 et lunettes EN 166 pour les dégraissants corrosifs, veste et gants contre le froid (EN 14058, EN 511) pour les chambres froides, gants de manutention EN 388 pour les livraisons",
+      "epc": "Friteuses à filtration intégrée et bac de vidange à roulettes (huile refroidie avant manipulation), hottes avec filtres nettoyés régulièrement, sols antidérapants et nettoyage immédiat des salissures (signalisation du sol mouillé), centrale de dilution et produits moins corrosifs, rangement à hauteur et chariots pour les livraisons, chambre froide ouvrable de l'intérieur avec alarme, rotation des postes et pauses organisées, procédure de fermeture tardive (pas de travail isolé et fonds limités en caisse), accueil et formation sécurité des nouveaux (turnover et jeunes salariés), trousse de secours et conduite à tenir en cas de brûlure affichée",
+      "ref": "L.3122-5 (nuit) ; R.4624-18 et R.4153-40 (jeunes) ; Tableau MP 57, 65, 98",
+      "categories": [
+        "CHIMIQUE",
+        "TMS",
+        "THERM",
+        "MECA",
+        "RPS",
+        "ARME",
+        "GROSSESSE"
+      ],
+      "pcs_ese": "",
+      "periodicite_ans": 5
+    },
+    {
+      "id": "M135",
+      "metier": "Employé libre-service (grande surface)",
+      "secteur": "G. Commerce",
+      "code_naf_lettre": "G",
+      "suivi": "SI",
+      "risques": "Manutention (colis, packs de boissons, palettes), TMS (mise en rayon bras levés ou accroupi, gestes répétitifs), coupures (cutter), froid (rayons frais, chambres froides, surgelés), chute de plain-pied et de hauteur (escabeaux, réserve), heurts avec transpalettes et chariots, RPS (contact clientèle, cadence, horaires très matinaux), agression. ⚠️ SI par défaut. SIA si statut de travailleur de nuit (L.3122-5) ou salarié de moins de 18 ans (R.4624-18). SIR si un mineur est affecté à des travaux réglementés sur dérogation (R.4624-23, R.4153-40). Gerbeur ou chariot : attestation d'absence de contre-indication médicale valable 5 ans (décret 2025-355).",
+      "epi": "Chaussures de sécurité S1P ou S3 EN ISO 20345, gants de manutention anti-coupure EN 388, veste et gants contre le froid (EN 14058, EN 511) pour les rayons frais et surgelés",
+      "epc": "Cutters de sécurité à lame rétractable automatique, transpalettes électriques et gerbeurs (formation et autorisation de conduite), rolls et chariots de mise en rayon, colis et packs de poids réduit (demande aux fournisseurs), plateformes individuelles roulantes (PIRL) plutôt qu'escabeaux, rayonnages avec produits lourds entre hanches et épaules, chambre froide ouvrable de l'intérieur avec alarme, temps limité en froid avec pauses en zone tempérée, allées de réserve dégagées et plan de circulation, formation PRAP, procédure en cas d'agression et moyen d'alerte",
+      "ref": "R.4541-1 et s. (manutention) ; R.4323-55 et s. (conduite d'équipements) ; L.3122-5 (nuit) ; Tableau MP 57, 98",
+      "categories": [
+        "TMS",
+        "THERM",
+        "MECA",
+        "CONDUITE",
+        "CHUTE",
+        "RPS",
+        "ARME",
+        "GROSSESSE"
       ],
       "pcs_ese": "",
       "periodicite_ans": 5
