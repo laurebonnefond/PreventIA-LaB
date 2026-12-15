@@ -466,11 +466,18 @@ mbList.addEventListener('mousedown',e=>{
 });
 function afficherMetier(m){
   const cats=m.categories||[],vus=new Set(),sits=[];
+  const txt=nrm(m.risques), txtCmr=txt.replace(/non (classes? )?cmr|hors champ r\.4412-60/g,'');
+  const ajoute=(deb,cond)=>{ const i=D.findIndex(d=>d.s.startsWith(deb)); if(i<0||vus.has(i))return; vus.add(i); sits.push({i,cond:!!cond}); };
   CAT2SIT.forEach(([c,deb,cond])=>{
     if(!cats.includes(c))return;
-    const i=D.findIndex(d=>d.s.startsWith(deb));
-    if(i<0||vus.has(i))return; vus.add(i); sits.push({i,cond});
+    if(c==='RNI' && !/cem|electromagn/.test(txt))return;   // RNI = UV/IR sans CEM : pas de situation de suivi
+    ajoute(deb,cond);
   });
+  // Situations conditionnelles citées dans le texte des risques (alertes ⚠️)
+  if(/travailleur de nuit/.test(txt)) ajoute('Travailleurs de nuit',true);
+  if(/cmr|formol|formaldehyde|cancerogene|silice/.test(txtCmr) && !cats.includes('CMR') && !cats.includes('SILICE')) ajoute('Agents cancérogènes',true);
+  if(/moins de 18|mineur/.test(txt)){ ajoute('Salariés de moins de 18 ans',true); ajoute('Moins de 18 ans',true); }
+  if(/liste employeur|r\.4624-23 iii/.test(txt)) ajoute('Postes à risques ajoutés',true);
   // Ordre : SIR d'abord, puis SIA, puis SI ; conditionnels en dernier
   const rang={SIR:0,SIA:1,SAIS:2,SI:3};
   sits.sort((a,b)=>(a.cond-b.cond)||(rang[D[a.i].t]-rang[D[b.i].t]));
@@ -478,6 +485,7 @@ function afficherMetier(m){
   const c=T[m.suivi]?T[m.suivi].c:'var(--si)';
   mbRes.innerHTML=`<div class="top"><span class="badge" style="background:${c}">${escH(m.suivi)} indiqué dans la base</span><b>${escH(m.metier)}</b></div>
     <p><span class="lab">Risques :</span> ${escH(m.risques)}</p>
+    ${/msa|regime agricole|fonction publique/.test(txt)?`<p class="lab" style="color:var(--sia)">⚠️ Régime particulier possible (MSA ou fonction publique) : voir l'alerte dans les risques.</p>`:''}
     ${m.ref?`<p><span class="lab">Repères :</span> ${escH(m.ref)}</p>`:''}
     <p class="lab" style="margin-top:10px">Situations de suivi correspondantes — cliquer pour caler la roue :</p>
     <div class="mb-sits">${sits.map(s=>`<button type="button" data-go="${s.i}" style="border-color:${T[D[s.i].t].c}">${escH(D[s.i].s)}${s.cond?' <i>(si applicable)</i>':''}</button>`).join('')}</div>
