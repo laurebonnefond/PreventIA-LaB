@@ -4,7 +4,7 @@
     "version": "5.3",
     "date_maj": "2026-12-15",
     "source": "PréventIA-LaB · SPSTI 23/87",
-    "nombre_metiers": 135,
+    "nombre_metiers": 138,
     "nombre_secteurs": 19,
     "reglementation": [
       "Code du travail R.4624-10 à R.4624-28 (suivi médical)",
@@ -2792,6 +2792,73 @@
         "CHUTE",
         "RPS",
         "ARME",
+        "GROSSESSE"
+      ],
+      "pcs_ese": "",
+      "periodicite_ans": 5
+    },
+    {
+      "id": "M136",
+      "metier": "Technicien / Ingénieur forestier (sylviculture, expertise de sites)",
+      "secteur": "A. Agriculture, sylviculture, pêche",
+      "code_naf_lettre": "A",
+      "suivi": "SI",
+      "risques": "Travail isolé en forêt (zones sans réseau), risque routier (pistes forestières, véhicule tout-terrain), chute de plain-pied sur terrain accidenté, chute d'arbres ou de branches à proximité des chantiers d'exploitation, maladie de Lyme et autres maladies transmises par les tiques, chenilles processionnaires et hyménoptères (réactions allergiques), intempéries (froid, chaleur, UV, orages), période de chasse, TMS (marche prolongée, port de matériel), travail sur écran. ⚠️ Régime agricole le plus souvent : suivi par le service de santé-sécurité au travail de la MSA (code rural), sauf employeur relevant du régime général (bureau d'études, expert forestier, collectivité).",
+      "epi": "Chaussures montantes à semelle crantée (sécurité EN ISO 20345 sur les chantiers d'exploitation), casque EN 397 sur les chantiers d'exploitation, vêtements haute visibilité EN ISO 20471 (chantiers et période de chasse), vêtements longs et clairs contre les tiques (avec répulsif cutané), lunettes EN 166 contre les branches, gants de travail EN 388, vêtements de pluie et de froid, protections auditives EN 352 à proximité des machines",
+      "epc": "Dispositif d'alarme pour travailleur isolé avec géolocalisation (balise satellite en zone blanche), planning des sorties et appel de retour, véhicule tout-terrain adapté et formation à la conduite sur piste, trousse de secours avec tire-tique, inspection corporelle après chaque sortie et consultation en cas de rougeur (érythème migrant), information sur les zones à chenilles processionnaires et les calendriers de chasse, sortie suspendue par vent fort ou orage, organisation contre la chaleur (eau et horaires), vaccination antitétanique à jour",
+      "ref": "Tableau RG 19 B / RA 5 bis (maladie de Lyme) ; L.4121-1 (travail isolé, risque routier) ; code rural (MSA)",
+      "categories": [
+        "BIO_12",
+        "TMS",
+        "THERM",
+        "RNI",
+        "RPS",
+        "CONDUITE",
+        "ECRAN"
+      ],
+      "pcs_ese": "",
+      "periodicite_ans": 5
+    },
+    {
+      "id": "M137",
+      "metier": "Ouvrier sylvicole (plantation, débroussaillage, entretien forestier)",
+      "secteur": "A. Agriculture, sylviculture, pêche",
+      "code_naf_lettre": "A",
+      "suivi": "SI",
+      "risques": "Machines portatives (débroussailleuse, tronçonneuse) : coupures et projections, vibrations main-bras, bruit, TMS (port de plants, postures penchées, harnais de débroussailleuse), chute de plain-pied, maladies transmises par les tiques, hyménoptères et chenilles processionnaires, intempéries (froid, chaleur, UV), travail isolé, risque routier, produits phytosanitaires (dégagement chimique, plus rare). ⚠️ Régime agricole le plus souvent : suivi par le service de santé-sécurité au travail de la MSA (code rural), sauf employeur relevant du régime général (bureau d'études, expert forestier, collectivité).",
+      "epi": "Casque forestier avec visière grillagée EN 1731 et protections auditives EN 352, pantalon ou jambières anti-coupure EN ISO 11393 pour la tronçonneuse, chaussures montantes de sécurité (anti-coupure EN ISO 17249 pour la tronçonneuse), gants de travail EN 388 (anti-vibrations si usage prolongé), harnais double de débroussailleuse, vêtements haute visibilité EN ISO 20471, vêtements longs contre les tiques (avec répulsif cutané), combinaison et gants nitrile EN ISO 374 en cas de traitement phytosanitaire",
+      "epc": "Machines entretenues à faibles vibrations et poignées anti-vibratiles, rotation des tâches pour limiter la durée d'exposition aux vibrations et au bruit, distance de sécurité autour des débroussailleuses (15 m), jamais seul pour l'usage de la tronçonneuse et alarme pour travailleur isolé, plants en conditionnement léger et outils de plantation ergonomiques, organisation contre la chaleur (eau potable et horaires), abri de chantier pour les pauses et les intempéries, trousse de secours avec tire-tique et sauveteur secouriste du travail, vaccination antitétanique à jour",
+      "ref": "Tableau RG 19 B / RA 5 bis (maladie de Lyme), RA 39 (TMS) ; R.4441-1 (vibrations) ; R.4431-1 (bruit) ; code rural (MSA)",
+      "categories": [
+        "BIO_12",
+        "CHIMIQUE",
+        "TMS",
+        "BRUIT",
+        "VIBRATIONS",
+        "THERM",
+        "RNI",
+        "MECA"
+      ],
+      "pcs_ese": "",
+      "periodicite_ans": 5
+    },
+    {
+      "id": "M138",
+      "metier": "Pisciculteur / Ouvrier piscicole",
+      "secteur": "A. Agriculture, sylviculture, pêche",
+      "code_naf_lettre": "A",
+      "suivi": "SI",
+      "risques": "Noyade et chute dans les bassins, chute de plain-pied (berges, passerelles glissantes), manutention (sacs d'aliment de 25 kg, épuisettes, caisses de poissons), froid et humidité, biologique (leptospirose, érysipéloïde du rouget, granulome des aquariums, infection des plaies), chimique (traitements de l'eau : formol, peroxyde d'hydrogène, chaux vive, désinfectants), électrique (pompes et aérateurs en milieu humide, pêche électrique), oxygène pur (comburant), coupures lors de la transformation, travail isolé et interventions de nuit sur alarme. ⚠️ SI par défaut : SIR si utilisation de formol (cancérogène 1B, R.4624-23). ⚠️ Régime agricole le plus souvent : suivi par le service de santé-sécurité au travail de la MSA (code rural), sauf employeur relevant du régime général (bureau d'études, expert forestier, collectivité).",
+      "epi": "Gilet de sauvetage ou VFI EN ISO 12402 près des bassins profonds, cuissardes ou waders avec ceinture de serrage, bottes antidérapantes, gants étanches doublés contre le froid (EN 511, EN ISO 374), gants anti-coupure EN 388 pour l'éviscération et le filetage, gants nitrile EN ISO 374, lunettes EN 166 et APR à filtre adapté (formaldéhyde) pour la préparation des traitements, équipements isolants dédiés à la pêche électrique, vêtements de pluie et de froid",
+      "epc": "Garde-corps et passerelles antidérapantes sur les bassins, bouée et perche à portée de main, jamais seul près des bassins profonds et alarme pour travailleur isolé, éclairage des abords pour les interventions de nuit, installations électriques protégées par différentiel 30 mA et matériel adapté aux milieux humides, nourrissage automatisé et aliment en silo ou sur chariot, substitution du formol quand c'est possible et préparation des traitements sous captage, stockage séparé et ventilé de l'oxygène et des produits chimiques, dératisation (leptospirose), point d'eau pour le lavage des mains et la désinfection des plaies, télésurveillance des bassins (oxygène) pour limiter les déplacements de nuit, vaccination antitétanique et avis du médecin du travail sur la vaccination contre la leptospirose",
+      "ref": "R.4412-60 (formaldéhyde) ; R.4421-3 (biologique) ; R.4226-1 et s. (électrique) ; code rural (MSA)",
+      "categories": [
+        "CHIMIQUE",
+        "BIO_12",
+        "TMS",
+        "THERM",
+        "ELEC",
+        "MECA",
         "GROSSESSE"
       ],
       "pcs_ese": "",
