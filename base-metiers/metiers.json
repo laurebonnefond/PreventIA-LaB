@@ -1333,7 +1333,7 @@
         "GROSSESSE"
       ],
       "pcs_ese": "389b",
-      "periodicite_ans": 5
+      "periodicite_ans": 3
     },
     {
       "id": "M060",
@@ -1354,7 +1354,7 @@
         "GROSSESSE"
       ],
       "pcs_ese": "",
-      "periodicite_ans": 5
+      "periodicite_ans": 3
     },
     {
       "id": "M061",
@@ -1414,15 +1414,14 @@
       "metier": "Serveur / Maître d'hôtel",
       "secteur": "I. Hébergement, restauration",
       "code_naf_lettre": "I",
-      "suivi": "SIA",
-      "risques": "Biomécanique (debout, port), travail de nuit, charge mentale, agression",
+      "suivi": "SI",
+      "risques": "Biomécanique (debout, port), horaires tardifs ou de nuit possibles, charge mentale, agression. ⚠️ SIA uniquement si statut de travailleur de nuit (L.3122-5 : ≥ 3 h entre 21h et 6h au moins 2 fois/semaine, ou 270 h sur 12 mois).",
       "epi": "Chaussures antidérapantes",
       "epc": "Plateaux ergonomiques, formation conflit",
       "ref": "L.3122-1 nuit",
       "categories": [
         "TMS",
         "RPS",
-        "NUIT",
         "ARME"
       ],
       "pcs_ese": "468a",
@@ -1717,14 +1716,13 @@
       "metier": "Agent de sécurité / Gardiennage",
       "secteur": "N. Services administratifs, soutien",
       "code_naf_lettre": "N",
-      "suivi": "SIA",
-      "risques": "Travail de nuit, isolement, agression, charge mentale",
+      "suivi": "SI",
+      "risques": "Horaires tardifs ou de nuit possibles, isolement, agression, charge mentale. ⚠️ SIA uniquement si statut de travailleur de nuit (L.3122-5 : ≥ 3 h entre 21h et 6h au moins 2 fois/semaine, ou 270 h sur 12 mois).",
       "epi": "Gilet pare-balles selon poste, lampe, radio",
       "epc": "PTI, vidéoprotection, formation conflit",
       "ref": "L.3122-1 ; L.611-1 sécurité privée",
       "categories": [
         "RPS",
-        "NUIT",
         "ARME"
       ],
       "pcs_ese": "534a",
