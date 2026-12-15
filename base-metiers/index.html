@@ -819,7 +819,8 @@ function splitSmart(t) {
     else buf += ch;
   }
   out.push(buf);
-  return out.map(s => s.trim()).filter(s => s && s !== '—');
+  return out.map(s => s.trim()).filter(s => s && s !== '—')
+            .map(s => s.charAt(0).toUpperCase() + s.slice(1));
 }
 
 function renderCards(list, term) {
@@ -1359,12 +1360,15 @@ function genererFicheSuivi(idx, attempt) {
     const eCW = [2400,5600,1900];
     const epiRows = [new TableRow({children:[hdrCell('EPI',eCW[0]),hdrCell('Préconisation',eCW[1]),hdrCell('Norme',eCW[2])]})];
     const NORME_MAP = {
-      'plomb':'EN 61331-3','dosimètre':'Dispositif de surveillance (non EPI)',
+      'crème':'Non EPI (hygiène)','plomb':'EN 61331-3','dosimètre':'Dispositif de surveillance (non EPI)',
+      'auditi':'EN 352','genouill':'EN 14404',
       'gant':'EN 374 / EN 388','lunette':'EN 166','masque':'EN 149','casque':'EN 397',
       'chaussure':'EN ISO 20345','harnais':'EN 361','bouchon':'EN 352','protecteur':'EN 352',
       'blouse':'EN 13034','tablier':'EN 13034','visière':'EN 166','combinaison':'EN 13034'
     };
     function getNorme(e) {
+      const exp = e.match(/EN(?: ISO)? \d+(?:-\d+)*/g);   // norme écrite dans le texte : prioritaire
+      if (exp) return [...new Set(exp)].join(' / ');
       for (const [k,v] of Object.entries(NORME_MAP)) { if (e.toLowerCase().includes(k)) return v; }
       return 'Selon risque';
     }

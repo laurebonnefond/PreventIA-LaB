@@ -8,7 +8,7 @@
       "mp": "tableaux de maladies professionnelles pertinents pour ce métier (RG sauf mention RA)"
     },
     "sources": "Rédaction PréventIA-LaB à partir des repères INRS, tableaux MP (RG/RA) et fiches métiers SPSTI. À valider par le médecin du travail.",
-    "maj": "2026-10"
+    "maj": "2026-12"
   },
   "metiers": {
     "m_veterinaire": {
@@ -258,6 +258,48 @@
       "nuit": {
         "expo": "Gardes de nuit et de week-end, astreintes.",
         "conseils": "Repos après une garde, planning anticipé, local de repos.",
+        "mp": "—"
+      }
+    },
+    "m_mecanicien": {
+      "chimique": {
+        "expo": "Huiles moteur usagées (HAP, procédé cancérogène), gaz d'échappement diesel (procédé cancérogène) lors des essais moteur, solvants et nettoyants freins, carburants (benzène dans l'essence), liquides de frein et de refroidissement, fluides frigorigènes ; amiante possible au démontage de freins et d'embrayages anciens.",
+        "conseils": "Aspiration des gaz d'échappement à la source avec rejet extérieur, ventilation de l'atelier, substitution des produits CMR (FDS), fontaine de dégraissage biologique, récupérateur d'huile, nettoyage des freins par aspiration ou à l'humide (ni soufflette ni balayage), gants nitrile EN ISO 374, lunettes EN 166, vêtements entretenus par l'employeur, lavage des mains à l'eau et au savon doux (jamais au solvant) ; FFP3/P3 et procédure SS4 si amiante suspecté ; traçabilité des expositions CMR.",
+        "mp": "RG 16 bis (HAP), 30 et 30 bis (amiante), 36 (huiles minérales), 4 (benzène), 84 (solvants)"
+      },
+      "postures": {
+        "expo": "Travail sous véhicule bras levés, en fosse ou accroupi, flexions et torsions du tronc dans le compartiment moteur.",
+        "conseils": "Pont élévateur plutôt que fosse, chariot de visite, sièges bas, genouillères, réglage de la hauteur de travail, alternance des tâches.",
+        "mp": "RG 57"
+      },
+      "manutention": {
+        "expo": "Roues et pneumatiques, batteries, boîtes de vitesses, pièces lourdes et encombrantes.",
+        "conseils": "Lève-roue, chèvre d'atelier (girafe), cric de boîte, chariot à batteries, gants anti-coupure EN 388, chaussures S3.",
+        "mp": "RG 57, 98"
+      },
+      "bruit": {
+        "expo": "Clé à chocs, meulage, compresseur, essais moteur.",
+        "conseils": "Outils pneumatiques silencieux, compresseur dans un local isolé, protections auditives adaptées lors des tâches bruyantes, mesurage si doute.",
+        "mp": "RG 42"
+      },
+      "electrique": {
+        "expo": "Véhicules hybrides et électriques (batteries haute tension), outillage électroportatif, installations de l'atelier.",
+        "conseils": "Habilitation NF C18-550 adaptée aux opérations (B0L, B1VL, B2VL, BCL…), zone balisée, consignation et vérification d'absence de tension, outillage isolé, gants isolants classe 0 et écran facial anti-arc.",
+        "mp": "—"
+      },
+      "cpp": {
+        "expo": "Sols souillés d'huile, fosses, outillage et flexibles au sol.",
+        "conseils": "Absorbants et nettoyage immédiat des égouttures, fosses protégées ou remplacées par des ponts, rangement des flexibles, chaussures antidérapantes.",
+        "mp": "—"
+      },
+      "machine": {
+        "expo": "Pont élévateur, crics, démonte-pneus, équilibreuse, presse.",
+        "conseils": "Vérifications périodiques des ponts et appareils de levage, chandelles de sécurité, protecteurs en place, formation à l'utilisation.",
+        "mp": "—"
+      },
+      "incendie": {
+        "expo": "Carburants, vapeurs inflammables, chiffons souillés, travaux par point chaud, batteries lithium.",
+        "conseils": "Stockage ventilé des produits inflammables, chiffons souillés en bac métallique fermé, permis de feu, extincteurs adaptés, procédure pour les batteries endommagées.",
         "mp": "—"
       }
     }
