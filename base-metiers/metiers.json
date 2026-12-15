@@ -720,7 +720,7 @@
       "secteur": "D. Énergie",
       "code_naf_lettre": "D",
       "suivi": "SI",
-      "risques": "Risque électrique BT/HTA (armoires, automates, variateurs), arc électrique, chute hauteur ponctuelle (échelles, plateformes), TMS (postures contraignantes en armoire), espaces confinés possibles, CEM. ⚠️ Si travaux sous tension (TST) ou opérations au voisinage de pièces nues sous tension ⇒ attestation médicale d'absence de CI valable 5 ans obligatoire (Arrêté 26/09/2025) ; si autres risques (CMR, amiante gaines anciennes, chute hauteur lors montage échafaudage) ⇒ SIR maintenu",
+      "risques": "Risque électrique BT/HTA (armoires, automates, variateurs), arc électrique, chute hauteur ponctuelle (échelles, plateformes), TMS (postures contraignantes en armoire), espaces confinés possibles, CEM. ⚠️ Si travaux sous tension (TST) ou opérations au voisinage de pièces nues sous tension ⇒ attestation médicale d'absence de CI valable 5 ans obligatoire (Arrêté 26/09/2025) ; si autres risques (CMR, amiante gaines anciennes, chute hauteur lors montage échafaudage) ⇒ SIR maintenu. ⚠️ Visite par le médecin du travail tous les 5 ans, avec délivrance de l'attestation d'absence de contre-indication médicale (décret 2025-355 ; arrêté 26/09/2025).",
       "epi": "Gants isolants de classe adaptée à la tension (00, 0, 1, 2), casque isolant avec écran facial anti-arc électrique (cal/cm² adapté), chaussures isolantes SBE, vêtement de travail ignifugé arc-flash, lunettes, multimètre catégorie III mini",
       "epc": "Procédure de consignation/déconsignation (LOTO - Lock Out Tag Out), Vérification d'Absence de Tension (VAT) avec VAT homologué, perches isolantes, balisage zone de voisinage simple/renforcé, protocole d'intervention écrit, formation habilitation (B1V, B2V, BR, BC, H1V, etc.) avec recyclage tous les 3 ans",
       "ref": "Décret n° 2025-355 du 18/04/2025 (sortie du SIR pour habilitations électriques au 01/10/2025) ; Arrêté du 26/09/2025 modèle d'attestation ; NF C18-510 (habilitation électrique) ; R.4544-1 à R.4544-11 Code du travail ; INRS ED 6127 (habilitation électrique)",
@@ -735,7 +735,7 @@
         "GROSSESSE"
       ],
       "pcs_ese": "633a",
-      "periodicite_ans": "5 par medecin"
+      "periodicite_ans": 5
     },
     {
       "id": "M030",
@@ -1123,7 +1123,7 @@
       "secteur": "G. Commerce",
       "code_naf_lettre": "G",
       "suivi": "SI",
-      "risques": "Biomécanique (port charges, TMS), mécanique (chariot, transpalette), chute de plain-pied, circulation interne, bruit (souvent < 80 dB en entrepôt sec). ⚠️ Si bruit cat 2 ≥ 87 dB(A) Lex,8h ou exposition CMR (gaz d'échappement diesel CIRC 1) ⇒ maintien SIR",
+      "risques": "Biomécanique (port charges, TMS), mécanique (chariot, transpalette), chute de plain-pied, circulation interne, bruit (souvent < 80 dB en entrepôt sec). ⚠️ Si bruit cat 2 ≥ 87 dB(A) Lex,8h ou exposition CMR (gaz d'échappement diesel CIRC 1) ⇒ maintien SIR. ⚠️ Visite par le médecin du travail tous les 5 ans, avec délivrance de l'attestation d'absence de contre-indication médicale (décret 2025-355 ; arrêté 26/09/2025).",
       "epi": "Chaussures S3, gants anti-coupure, casquette anti-heurt, gilet HV classe 2 mini, protection auditive si > 80 dB",
       "epc": "Allées matérialisées et balisées, racks sécurisés (contrôle annuel R.4323-23), transpalette électrique, dispositifs anti-collision, alerte sonore recul",
       "ref": "Décret n°2025-355 du 18/04/2025 (entrée vigueur 01/10/2025) : sortie du SIR ; Attestation d'absence de contre-indications médicales valable 5 ans (Arrêté 26/09/2025) ; R489 CACES ; R.4541-1 manutention ; R.4323-56 autorisation de conduite",
@@ -1136,7 +1136,7 @@
         "GROSSESSE"
       ],
       "pcs_ese": "652a",
-      "periodicite_ans": "5 par medecin"
+      "periodicite_ans": 5
     },
     {
       "id": "M050",
@@ -1280,7 +1280,7 @@
       "secteur": "H. Transport, logistique",
       "code_naf_lettre": "H",
       "suivi": "SI",
-      "risques": "Mécanique (chariot frontal, latéral, rétractable), vibrations corps entier (chariot à roues bandées), renversement (charge mal calée), écrasement (piéton), bruit, gaz échappement (chariot thermique en entrepôt = CMR). ⚠️ Si chariot thermique en zone fermée (CMR diesel CIRC 1) ou bruit cat 2 ≥ 87 dB ⇒ SIR maintenu",
+      "risques": "Mécanique (chariot frontal, latéral, rétractable), vibrations corps entier (chariot à roues bandées), renversement (charge mal calée), écrasement (piéton), bruit, gaz échappement (chariot thermique en entrepôt = CMR). ⚠️ Si chariot thermique en zone fermée (CMR diesel CIRC 1) ou bruit cat 2 ≥ 87 dB ⇒ SIR maintenu. ⚠️ Visite par le médecin du travail tous les 5 ans, avec délivrance de l'attestation d'absence de contre-indication médicale (décret 2025-355 ; arrêté 26/09/2025).",
       "epi": "Chaussures S3, gilet HV classe 2 mini, casque selon zone (port automatique en entrepôt à hauteur), protection auditive si > 80 dB",
       "epc": "Allées matérialisées + sens de circulation, miroirs convexes intersections, alerte recul (sonore + visuelle), ceinture obligatoire, caméra recul, formation R489 CACES (renouvellement 5 ans), électrification du parc (suppression gaz échappement)",
       "ref": "Décret n°2025-355 du 18/04/2025 (entrée vigueur 01/10/2025) : sortie du SIR ; Attestation d'absence de contre-indications médicales valable 5 ans (Arrêté 26/09/2025) ; R489 CACES ; R.4323-56 autorisation de conduite ; R.4441 vibrations",
@@ -1294,7 +1294,7 @@
         "GROSSESSE"
       ],
       "pcs_ese": "652a",
-      "periodicite_ans": "5 par medecin"
+      "periodicite_ans": 5
     },
     {
       "id": "M058",
