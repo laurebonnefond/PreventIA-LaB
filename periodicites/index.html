@@ -70,6 +70,11 @@ dd{font-weight:500}
 .period{font-family:var(--serif);font-size:1.5rem;font-weight:400;color:var(--c,var(--si))}
 .note{padding:14px 20px;border-top:1px solid var(--line);font-size:.93rem;background:color-mix(in srgb,var(--c,var(--si)) 8%,transparent)}
 .refs{padding:10px 20px 16px;font-size:.82rem;color:var(--muted)}
+.fmet{padding:0 20px 16px;font-size:.85rem}
+.fmet h3{font-size:.9rem;margin:0 0 6px;color:var(--navy)}
+.fmet .lst{display:flex;flex-wrap:wrap;gap:6px}
+.fmet button{font-size:.8rem;padding:4px 10px;border-radius:999px}
+.fmet button i{color:var(--muted)}
 @media (max-width:480px){dl{grid-template-columns:1fr}dt{padding-bottom:0;border-top:1px solid var(--line)}dd{border-top:none;padding-top:2px}}
 
 .rules{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
@@ -183,6 +188,7 @@ footer{margin-top:32px;font-size:.8rem;color:var(--muted);border-top:1px solid v
       </dl>
       <div class="note" id="fNote"></div>
       <div class="refs" id="fRef"></div>
+      <div class="fmet" id="fMet"></div>
     </article>
   </div>
 
@@ -395,6 +401,18 @@ function render(){
   document.getElementById('fNote').textContent=d.note||'';
   document.getElementById('fNote').hidden=!d.note;
   document.getElementById('fRef').textContent=d.ref;
+  // Métiers de la base rattachés à cette situation
+  const fm=document.getElementById('fMet');
+  if(typeof MB!=='undefined' && MB.length){
+    const L=[];
+    MB.forEach(m=>{ const s=sitsDuMetier(m).find(x=>x.i===cur); if(s) L.push({m,cond:s.cond}); });
+    L.sort((a,b)=>(a.cond-b.cond)||a.m.metier.localeCompare(b.m.metier,'fr'));
+    fm.innerHTML=L.length?`<h3>Métiers de la base concernés (${L.length})</h3><div class="lst">${L.map(x=>`<button type="button" data-mid="${escH(x.m.id)}">${escH(x.m.metier)}${x.cond?' <i>(si applicable)</i>':''}</button>`).join('')}</div>`:'';
+    fm.querySelectorAll('[data-mid]').forEach(b=>b.onclick=()=>{
+      const m=MB.find(x=>x.id===b.dataset.mid); if(!m)return;
+      mbIn.value=m.metier; afficherMetier(m); document.querySelector('.metier-box').scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  } else fm.innerHTML='';
   const ht=document.getElementById('hubType');
   ht.textContent=d.t==='SAIS'?'Sais.':d.t; ht.setAttribute('fill',c);
   document.getElementById('hubPer').textContent=/^\d/.test(d.per)?d.per+' max':d.per;
@@ -447,7 +465,7 @@ const CAT2SIT=[
   ['RNI','Champs électromagnétiques',true],['CONDUITE','Autorisation de conduite',true],['ELEC','Autorisation de conduite',true]
 ];
 let MB=[];
-fetch('../base-metiers/metiers.json').then(r=>r.ok?r.json():null).then(d=>{if(d&&d.metiers)MB=d.metiers;}).catch(()=>{});
+fetch('../base-metiers/metiers.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.metiers){MB=d.metiers;render();}}).catch(()=>{});
 const nrm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const escH=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mbIn=document.getElementById('mbInput'),mbList=document.getElementById('mbList'),mbRes=document.getElementById('mbRes');
@@ -464,7 +482,7 @@ mbList.addEventListener('mousedown',e=>{
   const m=MB.find(x=>x.id===el.dataset.id);if(!m)return;
   mbIn.value=m.metier;mbList.classList.remove('on');afficherMetier(m);
 });
-function afficherMetier(m){
+function sitsDuMetier(m){
   const cats=m.categories||[],vus=new Set(),sits=[];
   const txt=nrm(m.risques), txtCmr=txt.replace(/non (classes? )?cmr|hors champ r\.4412-60/g,'');
   const ajoute=(deb,cond)=>{ const i=D.findIndex(d=>d.s.startsWith(deb)); if(i<0||vus.has(i))return; vus.add(i); sits.push({i,cond:!!cond}); };
@@ -482,6 +500,10 @@ function afficherMetier(m){
   const rang={SIR:0,SIA:1,SAIS:2,SI:3};
   sits.sort((a,b)=>(a.cond-b.cond)||(rang[D[a.i].t]-rang[D[b.i].t]));
   if(!sits.length) sits.push({i:D.findIndex(d=>d.s==='Cas général'),cond:false});
+  return sits;
+}
+function afficherMetier(m){
+  const sits=sitsDuMetier(m), txt=nrm(m.risques);
   const c=T[m.suivi]?T[m.suivi].c:'var(--si)';
   mbRes.innerHTML=`<div class="top"><span class="badge" style="background:${c}">${escH(m.suivi)} indiqué dans la base</span><b>${escH(m.metier)}</b></div>
     <p><span class="lab">Risques :</span> ${escH(m.risques)}</p>
