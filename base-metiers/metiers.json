@@ -4,7 +4,7 @@
     "version": "5.3",
     "date_maj": "2026-12-15",
     "source": "PréventIA-LaB · SPSTI 23/87",
-    "nombre_metiers": 138,
+    "nombre_metiers": 139,
     "nombre_secteurs": 19,
     "reglementation": [
       "Code du travail R.4624-10 à R.4624-28 (suivi médical)",
@@ -2880,6 +2880,26 @@
         "ELEC",
         "MECA",
         "GROSSESSE"
+      ],
+      "pcs_ese": "",
+      "periodicite_ans": 5
+    },
+    {
+      "id": "M139",
+      "metier": "Technicien informatique / Réseaux et télécoms",
+      "secteur": "J. Information, communication",
+      "code_naf_lettre": "J",
+      "suivi": "SI",
+      "risques": "Travail sur écran, manutention (serveurs, baies, onduleurs), postures contraignantes (sous les bureaux, faux planchers, faux plafonds), chute de hauteur (escabeau), électrique (baies, onduleurs), fibre optique (éclats de verre, rayonnement laser invisible), bruit et froid en salle serveurs, gaz d'extinction (risque d'anoxie), risque routier (interventions sur site), travail isolé, astreintes et interventions de nuit, charge mentale (pannes urgentes). ⚠️ SI par défaut ; SIA si statut de travailleur de nuit (L.3122-5). Habilitation électrique : attestation d'absence de contre-indication médicale valable 5 ans (décret 2025-355).",
+      "epi": "Lunettes EN 166 pour le clivage et la soudure de fibre optique, gants de manutention EN 388 pour les serveurs et les baies, chaussures de sécurité EN ISO 20345 en cas de manutention lourde, protections auditives EN 352 dans les salles serveurs bruyantes, genouillères EN 14404 (faux planchers, sous les bureaux)",
+      "epc": "PIRL plutôt qu'escabeau pour les faux plafonds, lève-serveur et chariot pour l'installation des équipements en baie, consignation et habilitation électrique adaptée (onduleurs, baies), récipient dédié aux chutes de fibre et interdiction de regarder une fibre ou un connecteur actif (laser invisible), procédure salle serveurs (gaz d'extinction : évacuation à l'alarme, signalisation), dispositif d'alarme pour travailleur isolé en salle serveurs ou datacenter, poste de travail ergonomique (double écran, siège réglable), planning des astreintes et repos après intervention de nuit, organisation des déplacements entre sites",
+      "ref": "R.4542-1 et s. (écran) ; R.4544-1 et s., NF C18-510 (électrique) ; NF EN 60825 (lasers) ; L.3122-5 (nuit)",
+      "categories": [
+        "ECRAN",
+        "TMS",
+        "ELEC",
+        "CONDUITE",
+        "RPS"
       ],
       "pcs_ese": "",
       "periodicite_ans": 5
