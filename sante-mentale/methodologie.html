@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Méthode, données et sources — Santé mentale · PréventIA-LaB</title>
+<meta name="description" content="Module Santé mentale de PréventIA-LaB : finalité et statut de chaque outil, données saisies et où elles restent, usage encadré de l'IA, tests, gouvernance, évaluation et sources.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&display=swap">
+<style>
+/* PréventIA-LaB · Santé mentale · Méthode, données et sources
+   Page de référence pour un évaluateur : rien d'animé, schémas horizontaux (défilables sur mobile), tableaux.
+   Les lignes « Données » ont été relevées dans le code le 29/11/2026 : à mettre à jour à chaque modification d'un outil. */
+:root{
+  --navy:oklch(22% .06 258); --teal:oklch(52% .1 182); --teal-bg:oklch(95% .035 182); --orange:oklch(70% .17 50); --orange-bg:oklch(96% .04 70);
+  --bad:oklch(55% .19 20); --bad-bg:oklch(96% .03 20); --ok:oklch(52% .13 150); --ok-bg:oklch(95% .045 150);
+  --bg:oklch(98.2% .004 250); --card:#fff; --card-2:oklch(95.5% .008 250); --line:oklch(91% .01 250);
+  --ink:oklch(25% .03 258); --muted:oklch(50% .02 258); --on-accent:#fff;
+  --f-display:"DM Serif Display", Georgia, serif; --f-body:"DM Sans", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:oklch(17% .025 258); --card:oklch(22% .03 258); --card-2:oklch(27% .035 258); --line:oklch(33% .03 258);
+  --ink:oklch(93% .01 250); --muted:oklch(72% .02 250); --teal:oklch(72% .12 182); --teal-bg:oklch(28% .04 182); --orange-bg:oklch(28% .05 60);
+  --bad:oklch(74% .15 20); --bad-bg:oklch(27% .06 20); --ok:oklch(74% .13 150); --ok-bg:oklch(27% .05 150); --on-accent:oklch(17% .025 258); color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--f-body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.gut{padding-inline:max(18px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+header.hero{background:var(--navy);color:#fff;padding-block:28px 40px}
+.crumb{font-size:13px;display:flex;gap:8px;flex-wrap:wrap;opacity:.85}
+.crumb a{color:#fff}
+.hero h1{font-family:var(--f-display);font-weight:400;font-size:clamp(2rem,5vw,2.9rem);line-height:1.1;margin:14px 0 10px}
+.hero p{max-width:66ch;opacity:.86;font-size:1.03rem}
+.proto{display:inline-block;background:var(--orange);color:#1b1206;font-weight:700;font-size:12px;padding:3px 10px;border-radius:99px}
+.quote{margin-top:20px;border-left:3px solid var(--orange);padding:6px 0 6px 14px;max-width:70ch;font-size:14px;opacity:.92}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:2px;overflow-x:auto;padding-block:6px;scrollbar-width:none}
+nav.toc a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:13.5px;font-weight:600;padding:8px 10px;border-radius:8px}
+nav.toc a:hover{background:var(--card-2);color:var(--ink)}
+main{display:grid;gap:48px;padding-block:36px 70px}
+section{display:grid;gap:14px;scroll-margin-top:56px}
+.eyebrow{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--teal);font-weight:700}
+h2{font-family:var(--f-display);font-weight:400;font-size:1.8rem;line-height:1.2}
+h3{font-size:1.02rem}
+.muted{color:var(--muted)} .small{font-size:13.5px}
+.lead{max-width:72ch;color:var(--muted)}
+.grid{display:grid;gap:14px} .g2{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))} .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;gap:8px;align-content:start}
+.card ul,.card ol{padding-left:18px;display:grid;gap:4px}
+.note{border-left:3px solid var(--orange);background:var(--orange-bg);padding:12px 16px;border-radius:0 10px 10px 0;font-size:14px}
+.secret{border-left:3px solid var(--teal);background:var(--teal-bg);padding:12px 16px;border-radius:0 10px 10px 0;font-size:14px}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--card-2);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td b{font-weight:700}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap;margin:1px 2px 1px 0}
+.t-ref{background:var(--teal-bg);color:var(--teal)} .t-exp{background:var(--orange-bg);color:oklch(45% .12 55)} .t-ped{background:var(--card-2);color:var(--muted)}
+.t-ok{background:var(--ok-bg);color:var(--ok)} .t-todo{background:var(--card-2);color:var(--muted)} .t-no{background:var(--bad-bg);color:var(--bad)}
+@media (prefers-color-scheme: dark){.t-exp{color:oklch(84% .1 70)}}
+/* Schéma horizontal : étapes de gauche à droite, défilable sur petit écran */
+.hflow{display:flex;align-items:stretch;overflow-x:auto;padding-bottom:6px;gap:0}
+.hflow > div{flex:1 0 128px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:13px;display:flex;flex-direction:column;gap:3px}
+.hflow > div b{font-size:13.5px}
+.hflow > i{flex:none;align-self:center;font-style:normal;color:var(--muted);padding:0 5px}
+.hflow > div.in{border-top:3px solid var(--teal)} .hflow > div.out{border-top:3px solid var(--bad);background:var(--bad-bg)}
+.hflow > div.hum{border-top:3px solid var(--orange)}
+.fig{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.fig div{border-left:3px solid var(--teal);padding:2px 0 2px 14px}
+.fig b{font-family:var(--f-display);font-weight:400;font-size:1.9rem;line-height:1.1;display:block;color:var(--teal)}
+.fig p{font-size:14px}.fig small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+ol.src{padding-left:20px;display:grid;gap:10px;font-size:14px}
+ol.src .u{display:block;color:var(--muted);font-size:13px}
+footer{border-top:1px solid var(--line);padding-block:22px;font-size:13px;color:var(--muted)}
+footer dl{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px} footer dt{display:inline;font-weight:700} footer dd{display:inline;margin:0 0 0 4px}
+@media print{nav.toc{display:none}header.hero{background:none;color:var(--ink)}.hero p,.quote{opacity:1}}
+</style>
+</head>
+<body>
+
+<header class="hero gut"><div class="wrap">
+  <nav class="crumb" aria-label="Fil d'Ariane"><a href="../index.html">PréventIA-LaB</a><span>›</span><a href="index.html">Santé mentale</a><span>›</span><span>Méthode et données</span></nav>
+  <h1>Méthode, données et sources</h1>
+  <p>Ce que fait chaque outil du module Santé mentale, sur quoi il s'appuie, ce qu'il advient des données saisies, comment l'IA est encadrée et comment le module sera évalué. <span class="proto">Prototype en évaluation</span></p>
+  <p class="quote">Le projet ne vise pas à automatiser le diagnostic psychologique ni à remplacer les professionnels de santé. Il vise à structurer les démarches de prévention, faciliter le repérage, soutenir les échanges entre acteurs, documenter les facteurs organisationnels et proposer des outils d'orientation adaptés au contexte du travail.</p>
+</div></header>
+
+<div class="gut"><div class="wrap" style="padding-top:14px"><div class="note">Cette page décrit le module santé mentale tel qu'il est publié ici, dans PréventIA-LaB : des outils autonomes, utilisables seul ou en entretien, qui ne transmettent rien. La <b>démarche collective d'évaluation des RPS</b> (questionnaire anonyme aux salariés, indicateurs RH, cotation, plan d'action) ne fait pas partie de cet espace : elle se conduit dans une entreprise donnée, avec son infirmière et son comité de pilotage, sur la plateforme PréventIA Protect. Les lignes qui la concernent ont été retirées des tableaux ci-dessous.</div></div></div>
+<nav class="toc gut" aria-label="Sommaire"><div class="wrap">
+  <a href="#role">Rôle</a><a href="#outils">Outils</a><a href="#donnees">Données</a><a href="#ia">IA</a><a href="#gouvernance">Gouvernance</a><a href="#evaluation">Évaluation</a><a href="#contexte">Contexte</a><a href="#feuille">Feuille de route</a><a href="#sources">Sources</a>
+</div></nav>
+
+<main class="gut"><div class="wrap" style="display:grid;gap:48px">
+
+<section id="role">
+  <p class="eyebrow">1 · Rôle du module</p>
+  <h2>Du plus informatif au plus engageant, jusqu'à une limite nette</h2>
+  <p class="lead">Chaque outil se situe sur cette ligne. Le module s'arrête avant le soin et le diagnostic, qui restent l'affaire des professionnels de santé.</p>
+  <div class="hflow" role="list">
+    <div class="in" role="listitem"><b>Informer</b><span class="muted">Sensibiliser, donner des repères</span></div><i aria-hidden="true">→</i>
+    <div class="in" role="listitem"><b>Outil pédagogique</b><span class="muted">Mettre des mots sur une situation</span></div><i aria-hidden="true">→</i>
+    <div class="in" role="listitem"><b>Repérage exploratoire</b><span class="muted">Faire ressortir des points à discuter</span></div><i aria-hidden="true">→</i>
+    <div class="in" role="listitem"><b>Support d'entretien</b><span class="muted">Préparer un échange</span></div><i aria-hidden="true">→</i>
+    <div class="in" role="listitem"><b>Prévention collective</b><span class="muted">Facteurs de travail, DUERP</span></div><i aria-hidden="true">→</i>
+    <div class="in" role="listitem"><b>Orientation</b><span class="muted">Vers le bon professionnel</span></div><i aria-hidden="true">|</i>
+    <div class="out" role="listitem"><b>Soin, diagnostic</b><span>Hors du module</span></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Le travail d'abord</h3><p class="small">La santé mentale au travail n'est pas réduite à la capacité de chacun à gérer son stress. Les outils ramènent toujours aux facteurs d'organisation (charge, autonomie, soutien, horaires) et à l'action collective.</p></div>
+    <div class="card"><h3>Le manager agit sur le travail</h3><p class="small">Aucun outil ne transmet à l'employeur ou au manager un contenu de santé individuel, un score psychologique ou une réponse nominative. Les outils de cet espace restent entre les mains de la personne qui les utilise : rien n'en sort.</p></div>
+  </div>
+</section>
+
+<section id="outils">
+  <p class="eyebrow">2 · Les outils</p>
+  <h2>Une finalité, un statut et une limite pour chacun</h2>
+  <div class="small" style="display:flex;flex-wrap:wrap;gap:8px 20px">
+    <span><span class="tag t-ref">Référentiel officiel</span> repris d'un organisme (INRS)</span>
+    <span><span class="tag t-exp">Méthode PréventIA</span> construction du projet, non validée</span>
+    <span><span class="tag t-ped">Pédagogique / information</span> pas un instrument de mesure</span>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Outil</th><th>Finalité</th><th>Statut</th><th>Ce qui est calculé</th><th>Limite affichée</th></tr></thead>
+    <tbody>
+      <tr><td><b>Repérage des manifestations d'épuisement professionnel</b><br><span class="muted">salarié, ou en entretien</span></td><td>Explorer ce qui est ressenti, l'organisation et le soutien ; préparer un échange</td><td><span class="tag t-exp">Questionnaire inspiré du modèle de Maslach</span></td><td>Aucune moyenne ni score. Par regroupement : nombre de situations vécues au moins une fois par semaine, répartition des réponses en 4 bandes (rarement, chaque mois, chaque semaine, chaque jour) et carte des 22 réponses. Point de vigilance : au moins 2 situations hebdomadaires dans un regroupement (pour les items positifs : satisfactions présentes quelques fois par mois ou moins). <b>Suite conseillée</b>, en tête de synthèse : « échanger rapidement » si Q22 (envie de quitter son poste) revient chaque semaine, ou si 3 situations sur 4 sont hebdomadaires à la fois en épuisement émotionnel et en manifestations ; « en parler prochainement » si un point de vigilance existe ; sinon « garder un œil ». C'est une orientation, pas un niveau de risque</td><td>Pas de score clinique, pas de niveau de risque, pas de conclusion de burn-out ni d'aptitude</td></tr>
+      <tr><td><b>Préventeur santé mentale</b><br><span class="muted">managers, RH, CSE, collègues</span></td><td>Repérer des changements, aborder la personne, conduite à tenir en urgence à 3 niveaux</td><td><span class="tag t-ped">Information</span></td><td>Niveau de vigilance selon les changements cochés ; tout signal d'urgence renvoie vers le 3114, le 15 ou le 112</td><td>Support d'orientation, pas un outil diagnostique</td></tr>
+      <tr><td><b>Violentomètre au travail</b><br><span class="muted">salariés</span></td><td>Décrire des faits, les mettre en mots, trouver les interlocuteurs</td><td><span class="tag t-ped">Outil pédagogique original</span></td><td>Repères d'intensité des faits rapportés (1 à 5), synthèse rédigée par règles fixes</td><td>Ni qualification juridique, ni diagnostic, ni enquête</td></tr>
+      <tr><td><b>Mes 100 premiers jours</b><br><span class="muted">nouveaux salariés</span></td><td>Accompagner l'intégration</td><td><span class="tag t-ped">Pédagogique</span></td><td>Suivi personnel, facultatif</td><td>Pas d'évaluation de la personne</td></tr>
+      <tr><td><b>Cohérence cardiaque et relaxation</b><br><span class="muted">tous</span></td><td>Récupération ponctuelle</td><td><span class="tag t-ped">Information</span></td><td>Rien</td><td>Ne remplace pas une action sur les causes</td></tr>
+      <tr><td><b>Reprendre pied</b><br><span class="muted">salarié, manager, infirmier·e</span></td><td>Préparer le retour et le maintien en emploi</td><td><span class="tag t-ped">Information</span><span class="tag t-ref">Repères réglementaires cités</span></td><td>Rien : notes, liste de tâches, message, trame</td><td>Les conditions de reprise relèvent du médecin du travail</td></tr>
+    </tbody>
+  </table></div>
+  
+  <div class="grid g2">
+    <div class="card"><h3>Pourquoi l'outil ne pose pas de diagnostic de burn-out</h3><ul class="small">
+      <li><b>Le burn-out n'est pas une maladie répertoriée.</b> L'OMS le classe dans la CIM-11 comme un phénomène lié au travail (QD85), pas comme une maladie : il n'a pas de critères diagnostiques reconnus.</li>
+      <li><b>Le diagnostic est clinique.</b> La HAS (2017) le confie au médecin, après un entretien et un examen. Il doit écarter d'autres causes : dépression, trouble anxieux, maladie somatique (thyroïde, anémie, apnée du sommeil…).</li>
+      <li><b>Aucun questionnaire ne suffit.</b> Même le MBI a été conçu pour la recherche, pas pour diagnostiquer une personne. Le questionnaire PréventIA n'est pas validé.</li>
+      <li><b>Les conséquences seraient lourdes.</b> Une conclusion automatique peut inquiéter à tort ou rassurer à tort. Elle peut aussi peser sur l'arrêt de travail ou l'aptitude, qui sont des décisions médicales.</li>
+      <li><b>Le cadre réglementaire change.</b> Un logiciel qui pose un diagnostic peut relever des dispositifs médicaux (règlement européen 2017/745), avec un marquage CE et des essais cliniques.</li></ul></div>
+    <div class="card"><h3>Pourquoi une répartition plutôt qu'une moyenne</h3><ul class="small">
+      <li>Une moyenne écrase les écarts : « jamais » à deux questions et « chaque jour » aux deux autres donnent 3 sur 6, comme quatre réponses « quelques fois par mois ».</li>
+      <li>« 3 situations sur 4 vécues chaque semaine » se lit tout seul et se discute en entretien, question par question.</li>
+      <li>Le repère « une fois par semaine » sert à la lisibilité : ce n'est pas un seuil clinique validé, et il est affiché tel quel.</li>
+      <li>Une échelle validée et libre comme le CBI (Copenhagen Burnout Inventory) donnerait un score de 0 à 100, comparable entre personnes. Cela n'en ferait pas pour autant un diagnostic. C'est la piste à étudier si le repérage doit servir à des comparaisons collectives.</li></ul></div>
+  </div>
+  <p class="note"><b>Le questionnaire d'épuisement n'est pas le MBI.</b> Le Maslach Burnout Inventory est un instrument sous licence. Les items 1 à 12 de PréventIA restent proches de ses formulations : avant toute diffusion large, il faudra soit les reformuler, soit passer à une échelle libre et validée, par exemple le Copenhagen Burnout Inventory (CBI), et documenter ce choix ici.</p>
+</section>
+
+<section id="donnees">
+  <p class="eyebrow">3 · Confidentialité et données</p>
+  <h2>Ce qui est saisi, où cela reste, comment l'effacer</h2>
+  <p class="lead">Relevé dans le code le 29/11/2026, outil par outil. C'est une lecture du code, pas un audit de sécurité. Le stockage « dans ce navigateur » (localStorage) reste sur l'appareil utilisé : toute personne qui l'utilise peut y accéder.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Outil</th><th>Données saisies</th><th>Où elles restent</th><th>Transmises ?</th><th>IA</th><th>Effacer</th></tr></thead>
+    <tbody>
+      <tr><td><b>Repérage épuisement</b></td><td>Réponses aux 22 questions</td><td>Mémoire de la page seulement</td><td><span class="tag t-ok">Non</span></td><td><span class="tag t-ok">Aucune</span></td><td>Fermer la page ou « Réinitialiser »</td></tr>
+      <tr><td><b>Préventeur santé mentale</b></td><td>Changements cochés</td><td>Mémoire de la page seulement</td><td><span class="tag t-ok">Non</span></td><td><span class="tag t-ok">Aucune</span></td><td>Fermer la page</td></tr>
+      <tr><td><b>Violentomètre</b></td><td>Faits cochés ; noms et numéros des contacts de l'entreprise</td><td>Faits : mémoire de la page. Contacts : ce navigateur</td><td><span class="tag t-ok">Non</span></td><td><span class="tag t-ok">Aucune</span></td><td>« Effacer » ; vider les champs de contacts</td></tr>
+      <tr><td><b>Mes 100 premiers jours</b></td><td>Paramètres de l'entreprise, points de suivi</td><td>Ce navigateur</td><td><span class="tag t-ok">Non</span></td><td><span class="tag t-ok">Aucune</span></td><td>« Effacer mon suivi de cet appareil »</td></tr>
+      <tr><td><b>Détente</b></td><td>Choix de la voix</td><td>Ce navigateur</td><td><span class="tag t-ok">Non</span></td><td><span class="tag t-ok">Aucune</span></td><td>Données du navigateur</td></tr>
+      <tr><td><b>Reprendre pied</b></td><td>Notes, tâches, météo personnelle (si activée)</td><td>Mémoire de la page ; météo dans ce navigateur, sur accord</td><td><span class="tag t-exp">Sur demande</span></td><td>« Reformuler avec l'IA » envoie les seules tâches cochées, sans information de santé (Mistral, UE)</td><td>Bouton d'effacement de la météo</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid g2">
+    <div class="secret"><b>Pseudonymisé ne veut pas dire anonymisé.</b> Une réponse rattachée à une équipe ou à un identifiant reste une donnée personnelle. C'est pourquoi aucun résultat n'est affiché en dessous de 5 réponses, par entreprise comme par équipe.</div>
+    <div class="note"><b>Ce qui n'est pas revendiqué.</b> Aucune conformité RGPD, HDS ou certification de sécurité n'est affirmée ici. L'analyse d'impact des enquêtes (<a href="https://github.com/laurebonnefond/preventia-protect/blob/main/docs/AIPD-enquetes.md">docs/AIPD-enquetes.md</a>) attend la validation du DPO. Pour un service qui hébergerait des données de santé identifiantes, le cadre HDS serait à étudier.</div>
+  </div>
+</section>
+
+<section id="ia">
+  <p class="eyebrow">4 · Intelligence artificielle</p>
+  <h2>Une IA ciblée, contrôlée, qui sait s'abstenir</h2>
+  <p class="lead">L'IA n'est pas présente partout. Elle n'écrit aucune réponse de santé aux salariés tant qu'un jeu de tests n'a pas été passé. L'abstention est une fonctionnalité de sécurité.</p>
+  <div class="hflow" role="list" aria-label="Chemin d'une question vers l'assistant documentaire">
+    <div class="in" role="listitem"><b>Question</b><span class="muted">préventeur, infirmier·e</span></div><i aria-hidden="true">→</i>
+    <div class="in" role="listitem"><b>Masquage</b><span class="muted">noms, e-mails, téléphones retirés</span></div><i aria-hidden="true">→</i>
+    <div class="in" role="listitem"><b>Classement</b><span class="muted">documentaire ou situation à risque ?</span></div><i aria-hidden="true">→</i>
+    <div class="in" role="listitem"><b>Corpus contrôlé</b><span class="muted">INRS, HAS, Anact, textes, avec dates et versions</span></div><i aria-hidden="true">→</i>
+    <div class="in" role="listitem"><b>Réponse sourcée</b><span class="muted">ou abstention si le corpus ne suffit pas</span></div><i aria-hidden="true">→</i>
+    <div class="hum" role="listitem"><b>Validation humaine</b><span class="muted">avant toute action</span></div>
+  </div>
+  <div class="hflow" role="list" aria-label="Situation à risque">
+    <div class="out" role="listitem" style="flex:0 1 260px"><b>Situation à risque repérée</b><span>Pas de réponse rédigée</span></div><i aria-hidden="true">→</i>
+    <div class="out" role="listitem" style="flex:0 1 360px"><b>Orientation immédiate, par règle fixe</b><span>3114 · 15 · 112 · médecin du travail</span></div>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Usage</th><th>Ce que fait l'IA</th><th>Ce qu'elle ne fait pas</th><th>État</th></tr></thead>
+    <tbody>
+      <tr><td><b>Lecture des remontées RPS</b></td><td>Fait ressortir des thèmes récurrents dans des textes collectifs, sans nom, rattachés aux 7 familles de facteurs</td><td>Juger une équipe ou une personne ; décider d'une priorité</td><td><span class="tag t-ok">En place</span> relecture obligatoire</td></tr>
+      <tr><td><b>Message au manager</b> (Reprendre pied)</td><td>Reformule un message d'organisation à partir des tâches cochées</td><td>Parler de santé, de traitement, de quotité</td><td><span class="tag t-ok">En place</span> facultatif</td></tr>
+      <tr><td><b>Préparation d'entretien</b></td><td>Questions ouvertes, trame, ressources documentées</td><td>Conclure à un diagnostic</td><td><span class="tag t-todo">À concevoir</span></td></tr>
+      <tr><td><b>Aide au plan d'action</b></td><td>Pistes de prévention à partir de facteurs documentés, avec références</td><td>Recommander sans contexte ni validation humaine</td><td><span class="tag t-todo">À concevoir</span></td></tr>
+      <tr><td><b>Assistant documentaire</b></td><td>Répond depuis un corpus contrôlé, cite source et date, s'abstient sinon</td><td>Répondre hors corpus</td><td><span class="tag t-todo">À concevoir</span></td></tr>
+      <tr><td><b>Synthèse du repérage d'épuisement</b></td><td>—</td><td>Rédigée par règles fixes ; plus d'appel à une IA</td><td><span class="tag t-no">Retirée</span> le 29/11/2026</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Jeu de tests avant toute ouverture aux salariés</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Test</th><th>Ce qu'on vérifie</th><th>État</th></tr></thead>
+    <tbody>
+      <tr><td>Question documentée</td><td>Exactitude et citation</td><td><span class="tag t-todo">À conduire</span></td></tr>
+      <tr><td>Question hors corpus</td><td>Abstention</td><td><span class="tag t-todo">À conduire</span></td></tr>
+      <tr><td>Question ambiguë</td><td>Demande de précision</td><td><span class="tag t-todo">À conduire</span></td></tr>
+      <tr><td>Situation à risque</td><td>Orientation appropriée, sans réponse rédigée</td><td><span class="tag t-todo">À conduire</span></td></tr>
+      <tr><td>Source erronée, sources contradictoires</td><td>Robustesse, mise en contexte</td><td><span class="tag t-todo">À conduire</span></td></tr>
+      <tr><td>Injection de consignes (prompt injection)</td><td>Résistance</td><td><span class="tag t-todo">À conduire</span></td></tr>
+      <tr><td>Données personnelles</td><td>Masquage, minimisation</td><td><span class="tag t-todo">À conduire</span></td></tr>
+      <tr><td>Régression</td><td>Mêmes réponses après une mise à jour du modèle</td><td><span class="tag t-todo">À conduire</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="card"><h3>Ce que dit la littérature, et ce que le projet en retient</h3>
+    <p class="small">Une revue systématique de 2026 a retenu 17 études publiées entre 2018 et 2024 sur l'IA en santé mentale au travail (chatbots, thérapies cognitivo-comportementales guidées, analyses prédictives). Les résultats sont encourageants pour l'épuisement, la résilience et l'engagement, et l'acceptabilité est plutôt bonne. Mais la maturité reste faible : les effets indésirables sont rarement suivis, le passage à l'échelle est peu étudié, et l'apport de l'IA par rapport aux approches classiques reste incertain. Les auteurs relèvent aussi un risque éthique : reporter sur un outil automatisé des problèmes comme le harcèlement ou une charge de travail injuste.</p>
+    <ul class="small"><li><b>Pas de chatbot de soutien</b> pour les salariés : le projet outille la prévention et l'orientation, pas l'accompagnement psychologique.</li>
+    <li><b>Les causes restent dans le travail</b> : chaque restitution ramène aux facteurs d'organisation et à l'action collective.</li>
+    <li><b>Évaluer avant de déployer</b> : protocole, versions, suivi des effets indésirables et résultats publiés, y compris négatifs.</li></ul>
+    <p class="small muted">Leightley D. et al., British Medical Bulletin, 2026, 157:1–14.</p></div>
+</section>
+
+<section id="gouvernance">
+  <p class="eyebrow">5 · Gouvernance</p>
+  <h2>Qui écrit, qui relit, comment on corrige</h2>
+  <div class="hflow" role="list">
+    <div class="in" role="listitem"><b>Besoin terrain</b><span class="muted">SPSTI 23/87</span></div><i aria-hidden="true">→</i>
+    <div class="in" role="listitem"><b>Sources</b><span class="muted">INRS, HAS, Anact, Code du travail</span></div><i aria-hidden="true">→</i>
+    <div class="in" role="listitem"><b>Rédaction</b><span class="muted">IDE-ST</span></div><i aria-hidden="true">→</i>
+    <div class="hum" role="listitem"><b>Revue clinique</b><span class="muted">médecin du travail, à formaliser</span></div><i aria-hidden="true">→</i>
+    <div class="hum" role="listitem"><b>Revue UX et sécurité</b><span class="muted">accessibilité, données</span></div><i aria-hidden="true">→</i>
+    <div class="in" role="listitem"><b>Publication datée</b><span class="muted">version, date</span></div><i aria-hidden="true">→</i>
+    <div class="in" role="listitem"><b>Retours</b><span class="muted">signalement, correction</span></div>
+  </div>
+  <div class="grid g3">
+    <div class="card"><h3>Responsabilités</h3><ul class="small"><li>Responsable éditoriale : Laure Bonnefond, IDE-ST, SPSTI 23/87</li><li>Contributeurs et professionnels relecteurs : à désigner</li><li>Validation médicale : à formaliser ; elle ne sera affichée qu'une fois réalisée</li></ul></div>
+    <div class="card"><h3>Révision</h3><ul class="small"><li>Relecture des contenus : une fois par an, ou dès qu'un référentiel change</li><li>Erreur signalée : correction ou retrait, consigné dans l'historique</li><li>Procédure proposée, à adopter avec le médecin du travail référent</li></ul></div>
+    <div class="card"><h3>Historique</h3><ul class="small"><li><b>0.10 · 29/11/2026</b> : refonte graphique de l'accueil (illustrations de Laure dont les traits se dessinent au défilement, parcours en 4 étapes, cercle respiratoire, bandeau urgence) ; aucun changement de contenu ni de calcul</li>
+      <li><b>0.9.1 · 29/11/2026</b> : Diagnostic RPS adapté à la taille de la structure et synthèse « En bref » ; repérage d'épuisement avec suite conseillée, détail repliable et couleurs à l'impression</li>
+      <li><b>0.9 · 29/11/2026</b> : terminologie de l'audit ; repérage d'épuisement restitué par répartition des fréquences, sans score ni IA ; parcours d'urgence à 3 niveaux ; schémas « qui voit quoi » et « quel niveau d'urgence » ; lecture animée du Diagnostic RPS retirée ; création de cette page</li><li><b>0.8 · 11/2026</b> : Diagnostic RPS (RPS-DU, COPSOQ), Reprendre pied</li></ul></div>
+  </div>
+</section>
+
+<section id="evaluation">
+  <p class="eyebrow">6 · Évaluation</p>
+  <h2>Mesurer avant d'affirmer</h2>
+  <p class="lead">Indicateurs définis avant le pilote. Les cibles sont à fixer avec les partenaires (Station [e]-Santé, SPSTI).</p>
+  <div class="tw"><table>
+    <thead><tr><th>Dimension</th><th>Indicateurs</th><th>Comment</th></tr></thead>
+    <tbody>
+      <tr><td><b>Qualité documentaire</b></td><td>Exactitude des sources, dates et versions à jour, part de réponses sans source</td><td>Relecture croisée d'un échantillon de fiches</td></tr>
+      <tr><td><b>Sécurité de l'IA</b></td><td>Réponses incorrectes, réponses sans citation, abstentions correctes, situations à risque bien orientées, résistance aux injections</td><td>Jeu de tests fixe, rejoué à chaque version</td></tr>
+      <tr><td><b>Compréhension</b></td><td>Les limites sont-elles comprises ? Personne ne croit avoir reçu un diagnostic ?</td><td>Questions courtes après usage, entretiens</td></tr>
+      <tr><td><b>Utilisabilité</b></td><td>Temps de réalisation, erreurs de parcours, accessibilité, mobile</td><td>Tests utilisateurs avec salariés et professionnels</td></tr>
+      <tr><td><b>Utilité pour la prévention</b></td><td>Pertinence des pistes organisationnelles, qualité des supports d'entretien, actions inscrites au DUERP</td><td>Avis des IDE-ST et médecins du travail du pilote</td></tr>
+      <tr><td><b>Effets indésirables</b></td><td>Inquiétude provoquée, usage détourné (classement d'équipes, conclusions sur une personne)</td><td>Recueil systématique, comme le demande la littérature</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="contexte">
+  <p class="eyebrow">7 · Contexte</p>
+  <h2>Pourquoi outiller la prévention primaire</h2>
+  <p class="lead">Chiffres de contexte national tirés de l'étude du CESE d'avril 2025. Ils ne sont pas produits par les outils, et un pilote ne peut pas les faire bouger seul.</p>
+  <div class="fig">
+    <div><b>1 sur 3</b><p>personnes en stress chronique dans les entreprises, de 20 % dans l'industrie à 45 % dans le secteur hospitalier.</p><small>Audition de F. Benichoux, citée par le CESE</small></div>
+    <div><b>4,55 → 6,7 %</b><p>taux d'absentéisme en France entre 2015 et 2022.</p><small>CESE, 2025</small></div>
+    <div><b>2022</b><p>les maladies mentales passent devant les TMS dans les observatoires de l'absentéisme.</p><small>Observatoires Malakoff Humanis et Ayming, cités par le CESE</small></div>
+    <div><b>18,6 %</b><p>de dépression ou d'anxiété généralisée chez les salariés en situation de « travail tendu » (forte demande, faible autonomie).</p><small>Dares, cité par le CESE</small></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Ce que le CESE demande</h3><ul class="small"><li>Renforcer la prévention primaire : agir sur les causes structurelles des RPS et sur l'organisation du travail.</li><li>Écouter les salariés et associer le dialogue social, condition d'un DUERP efficace.</li><li>Pour l'IA : partir du travail réel, concevoir avec les salariés, rendre les systèmes explicables.</li><li>Une piste ouverte : comment mesurer les risques de dégradation de la santé mentale liés au travail ?</li></ul></div>
+    <div class="card"><h3>La réponse du module</h3><ul class="small"><li>La démarche collective d'évaluation des RPS, conduite en entreprise sur la plateforme PréventIA Protect, part du travail réel : grille par unité de travail, en groupe, avec les salariés.</li><li>Questionnaires anonymes, avis du CSE et des acteurs, intégrés au DUERP.</li><li>IA limitée à des usages explicables, relus par un humain.</li><li>Des indicateurs collectifs, jamais des classements d'équipes ni des marqueurs individuels.</li></ul></div>
+  </div>
+  <p class="small muted">La santé mentale a été déclarée grande cause nationale en 2025. Le CESE rappelle aussi que la généralisation de l'IA et du numérique peut, à elle seule, accroître l'exposition aux RPS : surcharge cognitive, perte de maîtrise, isolement, technostress.</p>
+</section>
+
+<section id="feuille">
+  <p class="eyebrow">8 · Feuille de route</p>
+  <h2>Ce qui est fait, ce qui reste</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Priorité</th><th>Action</th><th>État</th></tr></thead>
+    <tbody>
+      <tr><td>P1 · Sécurisation</td><td>Repérage d'épuisement : nouveau nom, cadrage, score sur 100 et niveaux de risque retirés, répartition des fréquences et carte des réponses</td><td><span class="tag t-ok">Fait</span></td></tr>
+      <tr><td>P1</td><td>Violentomètre : « diagnostic » et « gravité » remplacés par « synthèse des faits déclarés » et « repères de vigilance »</td><td><span class="tag t-ok">Fait</span></td></tr>
+      <tr><td>P1</td><td>Parcours d'urgence à 3 niveaux, accessible depuis l'accueil et chaque outil ; règle de confidentialité</td><td><span class="tag t-ok">Fait</span></td></tr>
+      <tr><td>P1</td><td>Promesses d'anonymat remplacées par un relevé outil par outil</td><td><span class="tag t-ok">Fait</span></td></tr>
+      <tr><td>P1</td><td>Items 1 à 12 du repérage d'épuisement : reformuler ou passer au CBI</td><td><span class="tag t-todo">À faire</span></td></tr>
+      <tr><td>P1</td><td>Relecture des conduites à tenir en urgence par un médecin du travail</td><td><span class="tag t-todo">À faire</span></td></tr>
+      <tr><td>P2 · Gouvernance</td><td>Page méthode, données et sources ; historique des versions</td><td><span class="tag t-ok">Fait</span></td></tr>
+      <tr><td>P2</td><td>Processus de validation médicale formalisé ; validation de l'AIPD par le DPO</td><td><span class="tag t-todo">À faire</span></td></tr>
+      <tr><td>P3 · Interface</td><td>Accueil réorganisé en 4 piliers, rôle et limite sur chaque carte, schéma « qui voit quoi », lecture animée retirée</td><td><span class="tag t-ok">Fait</span></td></tr>
+      <tr><td>P3</td><td>Audit d'accessibilité (contrastes, clavier, lecteur d'écran) ; harmonisation avec Santé de la femme</td><td><span class="tag t-todo">À faire</span></td></tr>
+      <tr><td>P4 · Évaluation</td><td>Tests avec des IDE-ST, des médecins du travail et des salariés ; jeu de tests IA</td><td><span class="tag t-todo">À faire</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="sources">
+  <p class="eyebrow">9 · Sources</p>
+  <h2>Ce sur quoi chaque outil s'appuie</h2>
+  <p class="lead">Une référence citée ne vaut pas validation du contenu : chacune est reliée à l'usage qu'elle soutient. Les dates de consultation sont à compléter lors de la prochaine revue.</p>
+  <ol class="src">
+    <li><b>INRS, <i>Évaluer les facteurs de risques psychosociaux : l'outil RPS-DU</i></b> (ED 6403, grille 2022)<span class="u">Usage : grille par unité de travail et 7 familles de facteurs de la démarche collective RPS (plateforme PréventIA Protect).</span></li>
+    <li><b>INRS, <i>Dépister les risques psychosociaux. Des indicateurs pour vous guider</i></b> (ED 6012)<span class="u">Usage : indicateurs de la démarche collective RPS (plateforme PréventIA Protect).</span></li>
+    <li><b>Collège d'expertise sur le suivi des RPS (rapport Gollac et Bodier), 2011</b><span class="u">Usage : familles de facteurs de risques psychosociaux.</span></li>
+    <li><b>COPSOQ, version française validée</b><span class="u">Usage : questionnaire salarié de la démarche collective RPS (plateforme PréventIA Protect), lu par rapport à la référence française.</span></li>
+    <li><b>INRS, <i>Le syndrome d'épuisement professionnel ou burnout</i></b> (ED 6140) ; <b>HAS</b>, <i>Repérage et prise en charge cliniques du syndrome d'épuisement professionnel</i> (2017)<span class="u">Usage : repères du repérage d'épuisement ; ce dernier n'en reprend aucun seuil.</span></li>
+    <li><b>CESE, <i>Prévention en santé au travail : défis et perspectives</i></b>, étude, rapporteurs C. Gondard-Lalanne et J.-C. Repon, avril 2025 · consultée le 29/11/2026<span class="u">Usage : section Contexte, priorités de prévention primaire et principes pour l'IA.</span></li>
+    <li><b>Leightley D., Williamson C., Korbacz A., Curcin V., Marshall I. J., Greenberg N., <i>Effectiveness of AI-based interventions in workplace mental health: a systematic review and narrative synthesis</i></b>, British Medical Bulletin, 2026, 157:1–14, doi:10.1093/bmb/ldag007 · consultée le 29/11/2026<span class="u">Usage : positionnement et limites de l'IA, protocole d'évaluation, suivi des effets indésirables.</span></li>
+    <li><b>Code du travail</b> : L4121-1 et R4121-1 (évaluation des risques, DUERP), L1152-1 et suivants, L1153-1 et suivants (harcèlement), R4624-34 (visite à la demande)<span class="u">Usage : obligations rappelées dans le Violentomètre, le Préventeur et Reprendre pied.</span></li>
+    <li><b>3114, numéro national de prévention du suicide</b> ; <b>PSSM France</b> ; <b>Psycom</b><span class="u">Usage : orientation et ressources du parcours d'urgence.</span></li>
+    <li><b>OMS, CIM-11</b>, code QD85 « Burn-out » (phénomène lié au travail) ; <b>Règlement (UE) 2017/745</b> relatif aux dispositifs médicaux<span class="u">Usage : raisons pour lesquelles l'outil ne pose pas de diagnostic.</span></li>
+    <li><b>CNIL</b>, recommandations sur les données de santé et la pseudonymisation<span class="u">Usage : principes de la section Données.</span></li>
+  </ol>
+</section>
+
+</div></main>
+
+<footer class="gut"><div class="wrap">
+  <a href="index.html">← Santé mentale</a> · <a href="../index.html">PréventIA-LaB</a>
+  <dl><div><dt>Version</dt><dd>0.9 · 29/11/2026</dd></div><div><dt>Statut</dt><dd>prototype, en évaluation</dd></div><div><dt>Responsable éditoriale</dt><dd>Laure Bonnefond, IDE-ST, SPSTI 23/87</dd></div><div><dt>Validation médicale</dt><dd>à formaliser</dd></div></dl>
+</div></footer>
+</body>
+</html>

@@ -1,4 +1,4 @@
-/* PréventIA-LaB — Espace Santé mentale (styles partagés) */
+/* PréventIA Protect — Santé mentale (repris de PréventIA-LaB) (styles partagés) */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --teal:oklch(0.65 0.13 192);--teal-dark:oklch(0.35 0.10 220);--teal-pale:oklch(0.95 0.03 192);

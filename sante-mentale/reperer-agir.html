@@ -9,20 +9,21 @@
 </head>
 <body>
 <nav class="sm-nav"><div class="in">
-  <a class="brand" href="../index.html">Prévent<span>IA</span>-LaB</a>
+  <a class="brand" href="../index.html">Prévent<span>IA</span> Protect</a>
   <a href="index.html">← Santé mentale</a>
   <span class="sp"></span>
   <a href="#urgence" class="sm-sos" onclick="document.querySelector('.tab[data-t=urgence]').click()">🆘 Urgence</a>
 </div></nav>
 
 <header class="sm-head"><div class="in">
-  <div class="crumb"><a href="../index.html">Accueil</a> › <a href="index.html">Santé mentale</a> › Préventeur santé mentale</div>
+  <div class="crumb"><a href="../index.html">Protect</a> › Santé › <a href="index.html">Santé mentale</a> › Préventeur santé mentale</div>
   <div class="sm-eyebrow">Repérer · Dialoguer · Agir</div>
   <h1>Préventeur santé mentale</h1>
   <p>Repérer une personne en souffrance, oser en parler, réagir en cas d’urgence et l’orienter vers les bons interlocuteurs.</p>
 </div></header>
 
 <main>
+  <a class="note red" style="display:block;text-decoration:none;color:inherit;margin-top:0" href="#urgence" onclick="document.querySelector('.tab[data-t=urgence]').click()"><b>Situation urgente ? Que faire maintenant →</b> danger immédiat, idées suicidaires, crise. <b>15 · 112 · 3114</b></a>
   <div class="tabs">
     <button class="tab on" data-t="reperer">🔎 Repérer</button>
     <button class="tab" data-t="dialoguer">💬 Dialoguer</button>
@@ -54,7 +55,7 @@
       <p>Un lieu calme, à l’écart, du temps devant soi. Pas entre deux portes ni devant les collègues.</p></div></div>
     <div class="step" style="--sc:oklch(0.55 0.13 240)"><div class="n">2</div><div class="b"><h4>Partir de faits observés</h4>
       <p>« Je te trouve fatigué·e ces derniers temps, et tu ne viens plus aux pauses. Comment ça va, vraiment ? »</p></div></div>
-    <div class="step" style="--sc:oklch(0.55 0.13 240)"><div class="n">3</div><div class="b"><h4>Écouter sans juger</h4>
+    <div class="step" id="n3" style="--sc:oklch(0.55 0.13 240)"><div class="n">3</div><div class="b"><h4>Écouter sans juger</h4>
       <ul><li>Laisser parler, accepter les silences, reformuler.</li>
       <li>Éviter : « ça va passer », « secoue-toi », les conseils immédiats, comparer avec sa propre vie.</li></ul></div></div>
     <div class="step" style="--sc:var(--bad)"><div class="n">4</div><div class="b"><h4>Oser poser la question du suicide</h4>
@@ -70,46 +71,59 @@
 
   <!-- ============ URGENCE ============ -->
   <section class="panel" id="urgence">
-    <h2>Conduite à tenir en urgence</h2>
+    <h2>Situation urgente : que faire maintenant ?</h2>
+    <p class="lead">Trois situations, trois réponses. En cas de doute, traitez la situation comme plus grave.</p>
+    <div class="lvl" role="list" aria-label="Quel niveau ?">
+      <a role="listitem" href="#n1" style="--lc:oklch(0.55 0.2 25)"><b>1 · Danger immédiat</b><span>Geste en cours, plan ou moyen, malaise grave</span><em>→ 15 ou 112, ne pas laisser seul·e</em></a>
+      <a role="listitem" href="#n2" style="--lc:oklch(0.62 0.16 50)"><b>2 · Situation préoccupante</b><span>Idées suicidaires, grande souffrance</span><em>→ 3114, avis médical le jour même</em></a>
+      <a role="listitem" href="#n3" style="--lc:oklch(0.55 0.13 240)"><b>3 · Souffrance sans urgence</b><span>Mal-être, épuisement, tensions</span><em>→ écouter, orienter, agir sur le travail</em></a>
+    </div>
     <div class="sos">
-      <a href="tel:15"><b>15</b><span>SAMU — urgence médicale</span></a>
+      <a href="tel:15"><b>15</b><span>SAMU, urgence médicale</span></a>
       <a href="tel:112"><b>112</b><span>Urgence européenne</span></a>
       <a href="tel:3114"><b>3114</b><span>Prévention du suicide · 24 h/24 · gratuit</span></a>
       <a href="sms:114"><b>114</b><span>Urgence par SMS · personnes sourdes</span></a>
       <a href="tel:3919"><b>3919</b><span>Violences faites aux femmes · 24 h/24</span></a>
     </div>
-
-    <div class="step" style="--sc:var(--bad)"><div class="n">!</div><div class="b"><h4>Danger immédiat</h4>
-      <p>La personne exprime une intention de se suicider avec un moyen ou un moment précis, a commencé un geste, est très agitée ou menaçante, ou fait un malaise.</p>
-      <ul><li><b>Ne pas la laisser seule</b>, rester calme, lui parler.</li>
-      <li>Appeler le <b>15</b> ou le <b>112</b> et suivre leurs consignes ; prévenir le sauveteur secouriste ou l’infirmerie.</li>
+    <div class="step" id="n1" style="--sc:var(--bad)"><div class="n">1</div><div class="b"><h4>Danger immédiat</h4>
+      <p>Geste en cours ou commencé, menace immédiate, intention suicidaire avec un plan ou un moyen, agitation importante, malaise ou situation médicale grave.</p>
+      <ul><li>Appeler le <b>15</b> ou le <b>112</b> et suivre leurs consignes.</li>
+      <li><b>Ne pas laisser la personne seule</b> si c’est possible sans danger pour vous ; rester calme, lui parler.</li>
       <li>Éloigner ce qui pourrait être dangereux à portée, sans se mettre en danger.</li>
-      <li>Informer la hiérarchie et le service de santé au travail.</li></ul></div></div>
-
-    <div class="step" style="--sc:var(--urg, oklch(0.66 0.17 50))"><div class="n">1</div><div class="b"><h4>Idées suicidaires, sans danger immédiat</h4>
+      <li>Mobiliser le sauveteur secouriste du travail, l’infirmerie, le service de santé au travail.</li></ul></div></div>
+    <div class="step" id="n2" style="--sc:var(--urg, oklch(0.66 0.17 50))"><div class="n">2</div><div class="b"><h4>Situation préoccupante</h4>
+      <p>Idées suicidaires sans danger immédiat, souffrance importante, personne désorganisée ou qui a du mal à assurer sa sécurité.</p>
       <ul><li>Remercier la personne de sa confiance, écouter, prendre au sérieux.</li>
-      <li>Appeler le <b>3114</b> avec elle ou lui donner le numéro.</li>
-      <li>Orienter vers un médecin <b>le jour même</b> si possible : médecin traitant, médecin du travail.</li>
-      <li>Ne pas garder le secret seul·e : en parler au médecin du travail.</li></ul></div></div>
+      <li>Appeler le <b>3114</b> avec elle, ou lui donner le numéro.</li>
+      <li>Obtenir une évaluation professionnelle <b>rapide</b>, le jour même si possible : médecin traitant, médecin du travail.</li>
+      <li>L’accompagner vers ces professionnels ; ne pas garder seul·e ce qu’elle vous a confié si elle est en danger.</li></ul></div></div>
+    <div class="step" style="--sc:oklch(0.55 0.13 240)"><div class="n">3</div><div class="b"><h4>Souffrance sans urgence immédiate</h4>
+      <ul><li>Écouter, dialoguer (onglet <a href="#dialoguer" onclick="document.querySelector('.tab[data-t=dialoguer]').click()">Dialoguer</a>).</li>
+      <li>Orienter vers le médecin ou l’infirmier·e du travail : visite à la demande, sans passer par l’employeur.</li>
+      <li>Reprendre des nouvelles, assurer un suivi.</li>
+      <li>Rechercher les facteurs liés au travail et engager des actions d’organisation, avec le <a href="methodologie.html#contexte">Diagnostic RPS</a> et le DUERP.</li></ul></div></div>
 
-    <div class="step" style="--sc:oklch(0.55 0.13 240)"><div class="n">2</div><div class="b"><h4>Crise d’angoisse</h4>
+    <h3 style="margin:1.6rem 0 .6rem;font-size:18px">Situations particulières</h3>
+    <div class="step" style="--sc:oklch(0.55 0.13 240)"><div class="n">·</div><div class="b"><h4>Crise d’angoisse</h4>
       <ul><li>Isoler la personne dans un endroit calme, rester présent·e.</li>
       <li>L’inviter à respirer lentement avec vous, expiration plus longue que l’inspiration.</li>
       <li>Douleur dans la poitrine, malaise ou premier épisode : appeler le <b>15</b>.</li></ul></div></div>
-
-    <div class="step" style="--sc:oklch(0.55 0.16 300)"><div class="n">3</div><div class="b"><h4>Après un événement choquant</h4>
+    <div class="step" style="--sc:oklch(0.55 0.16 300)"><div class="n">·</div><div class="b"><h4>Après un événement choquant</h4>
       <p>Agression, accident grave, décès d’un collègue, violence d’un client…</p>
       <ul><li>Mettre en sécurité, répondre aux besoins de base (calme, boisson, chaleur, proches).</li>
       <li>Écouter si la personne le souhaite, <b>sans la forcer à raconter</b>.</li>
       <li>Expliquer que les réactions de stress des jours suivants sont fréquentes ; consulter si elles durent.</li>
       <li>Le SAMU peut faire intervenir une cellule d’urgence médico-psychologique (CUMP).</li>
       <li>Déclarer l’accident du travail et prévenir le médecin du travail pour le suivi.</li></ul></div></div>
-
-    <div class="step" style="--sc:oklch(0.62 0.15 150)"><div class="n">4</div><div class="b"><h4>Après l’urgence</h4>
+    <div class="step" style="--sc:oklch(0.62 0.15 150)"><div class="n">·</div><div class="b"><h4>Après l’urgence</h4>
       <ul><li>Noter les faits (date, heure, intervenants) sans jugement ni diagnostic.</li>
       <li>Analyser les causes liées au travail et mettre à jour le <b>DUERP</b> (risques psychosociaux).</li>
-      <li>Préparer le retour de la personne avec le médecin du travail.</li>
+      <li>Préparer le retour de la personne avec le médecin du travail (<a href="reprendre-pied.html">Reprendre pied</a>).</li>
       <li>Proposer un temps d’échange aux témoins et prendre soin de vous.</li></ul></div></div>
+
+    <div class="note"><b>Confidentialité.</b> Ce que la personne vous confie sur sa santé n’a pas à être transmis à la hiérarchie. On distingue :
+      <ul style="margin:.4rem 0 0;padding-left:1.1rem"><li>les informations <b>nécessaires à la protection</b> de la personne et à l’organisation du travail (une absence, un besoin d’aménagement, un danger) ;</li>
+      <li>les informations <b>de santé</b>, qui relèvent du secret et des professionnels de santé : médecin et infirmier·e du travail, médecin traitant.</li></ul></div>
   </section>
 
   <!-- ============ RESSOURCES ============ -->
@@ -132,13 +146,13 @@
         <li><b>inrs.fr</b> — dossier risques psychosociaux</li>
         <li><b>anact.fr</b> — qualité de vie et des conditions de travail</li></ul></div>
       <div class="box"><h3>🧰 Outils de l’espace</h3><ul>
-        <li><a href="../burnout/index.html">Risque burn-out</a></li>
+        <li><a href="../burnout/index.html">Repérage de l’épuisement professionnel</a></li>
         <li><a href="violentometre.html">Violentomètre au travail</a></li>
         <li><a href="detente.html">Se détendre : cohérence cardiaque, relaxation</a></li></ul></div>
     </div>
   </section>
 </main>
-<p class="foot">PréventIA-LaB · Préventeur santé mentale — aide au repérage et à l’orientation ; ne remplace ni un avis médical ni une formation. Aucune donnée enregistrée.</p>
+<p class="foot">PréventIA-LaB · Santé mentale · Préventeur santé mentale — support de prévention et d’orientation, pas un outil diagnostique ; ne remplace ni un avis médical ni une formation. Les cases cochées ne sont ni enregistrées ni envoyées. <a href="methodologie.html">Méthode et données</a></p>
 
 <script src="regle.js"></script>
 <script>
