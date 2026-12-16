@@ -4,7 +4,7 @@
     "version": "5.3",
     "date_maj": "2026-12-15",
     "source": "PréventIA-LaB · SPSTI 23/87",
-    "nombre_metiers": 139,
+    "nombre_metiers": 141,
     "nombre_secteurs": 19,
     "reglementation": [
       "Code du travail R.4624-10 à R.4624-28 (suivi médical)",
@@ -2903,6 +2903,51 @@
       ],
       "pcs_ese": "",
       "periodicite_ans": 5
+    },
+    {
+      "id": "M140",
+      "metier": "Conseiller funéraire / Maître de cérémonie",
+      "secteur": "S. Autres services",
+      "code_naf_lettre": "S",
+      "suivi": "SI",
+      "risques": "Charge émotionnelle (accueil de familles en deuil, décès d'enfants, morts violentes), agressivité de familles en détresse, horaires étendus, astreintes et week-ends, risque routier, travail sur écran ; selon les missions : port de cercueils et transfert de corps (manutention, biologique). ⚠️ SI par défaut ; SIR si exposition à des agents biologiques des groupes 3-4 lors des transferts de corps (selon le DUERP).",
+      "epi": "Gants nitrile EN ISO 374 et masque FFP2 lors des transferts de corps, surblouse ou tablier à usage unique, gants de manutention EN 388 pour le port de cercueils, chaussures de sécurité EN ISO 20345 en cas de portage",
+      "epc": "Chariot porte-cercueil et lève-cercueil, portage à quatre ou six personnes, housses mortuaires et procédure pour les défunts contagieux, bureau d'accueil aménagé (calme et deux issues), formation à l'accueil des familles et à la gestion des situations difficiles, analyse de pratiques ou soutien psychologique, planning des astreintes avec repos compensateur, dispositif d'alarme pour travailleur isolé au funérarium",
+      "ref": "L.4121-1 (RPS, risque routier) ; R.4541-1 (manutention) ; R.4421-3 (biologique) ; Tableau MP 98",
+      "categories": [
+        "RPS",
+        "ARME",
+        "CONDUITE",
+        "ECRAN",
+        "TMS",
+        "BIO_12"
+      ],
+      "pcs_ese": "",
+      "periodicite_ans": 5
+    },
+    {
+      "id": "M141",
+      "metier": "Marbrier funéraire / Marbrier",
+      "secteur": "S. Autres services",
+      "code_naf_lettre": "S",
+      "suivi": "SIR",
+      "risques": "Silice cristalline (découpe, polissage, gravure et sablage du granit : procédé cancérogène), bruit, vibrations main-bras, manutention lourde (monuments, dalles, pierres tombales), écrasement lors du levage, ensevelissement lors du creusement des fosses, chute dans les caveaux ouverts, exhumations (biologique), résines et colles (époxy, solvants), intempéries, risque routier. ⚠️ SIR au titre de la silice (arrêté 26/10/2020) ; SI possible pour un poste limité à la pose sans découpe ni polissage.",
+      "epi": "APR FFP3 ou P3 (ou à ventilation assistée) pour la découpe et le polissage, protections auditives EN 352, lunettes EN 166 ou visière, gants EN 388 (anti-vibrations EN ISO 10819 si usage prolongé), chaussures de sécurité S3 EN ISO 20345, casque EN 397 lors du levage et dans les fouilles, gants nitrile EN ISO 374 pour les résines et colles, combinaison type 5/6 et masque FFP3 pour les exhumations",
+      "epc": "Découpe et polissage à l'eau, cabine de sablage fermée et ventilée avec abrasif sans silice (corindon), aspiration à la source et nettoyage à l'humide (ni balayage ni soufflette), mesures d'empoussièrement en silice alvéolaire, grue ou chèvre de levage vérifiée pour la pose des monuments, blindage des fouilles de plus de 130 cm de profondeur (R.4534-24), garde-corps ou couvercle sur les caveaux ouverts, jamais seul lors du levage et du creusement, outillage à faibles vibrations, procédure pour les exhumations, vêtements de travail lavés par l'employeur et installations d'hygiène, traçabilité des expositions CMR",
+      "ref": "Arrêté 26/10/2020 (silice) ; R.4412-60 ; R.4534-24 (fouilles) ; Tableau MP 25 (silice), 42 (bruit), 69 (vibrations), 98",
+      "categories": [
+        "SILICE",
+        "CMR",
+        "BRUIT",
+        "VIBRATIONS",
+        "TMS",
+        "MECA",
+        "BIO_12",
+        "CHIMIQUE",
+        "GROSSESSE"
+      ],
+      "pcs_ese": "",
+      "periodicite_ans": 2
     }
   ]
 }
