@@ -164,7 +164,7 @@
       "code_naf_lettre": "A",
       "suivi": "SIR",
       "risques": "CMR (pesticides), biologique 2-3 (zoonoses), biomécanique, UV, bruit, vibrations, zoonoses",
-      "epi": "Combinaison de protection phytosanitaire EN ISO 27065 (type 3 ou 4 pour la préparation de la bouillie), gants nitrile EN ISO 374 réutilisables, APR à filtres A2P3 lors de la préparation et du traitement hors cabine, lunettes ou écran facial EN 166, bottes nitrile, protections auditives EN 352, gants et masque FFP2 pour les soins aux animaux (zoonoses, poussières), chapeau et vêtements anti-UV",
+      "epi": "Combinaison de protection phytosanitaire EN ISO 27065 (type 3 ou 4 pour la préparation de la bouillie), gants nitrile EN ISO 374 réutilisables, APR à filtres A2P3 lors de la préparation et du traitement hors cabine EN 14387, lunettes ou écran facial EN 166, bottes nitrile EN 13832-3, protections auditives EN 352, gants et masque FFP2 pour les soins aux animaux (zoonoses, poussières) EN 149, chapeau et vêtements anti-UV",
       "epc": "Tracteur à cabine filtrée de catégorie 4 (EN 15695), local phytosanitaire fermé et ventilé, aire de remplissage et de lavage avec rétention, incorporateur et bidons à large ouverture, respect des délais de rentrée dans les parcelles, point d'eau et douche de décontamination après traitement, pédiluve à l'entrée des bâtiments d'élevage, cabine ROPS et entretien des machines (protecteurs de cardan), contention des animaux et vaccination antitétanique",
       "ref": "R.4412-60 CMR ; Arrêté 25/07/2019 produits phyto",
       "categories": [
@@ -186,7 +186,7 @@
       "code_naf_lettre": "A",
       "suivi": "SIR",
       "risques": "CMR (pesticides), chimique, UV, biomécanique (postures contraignantes), allergies. ⚠️ Régime agricole le plus souvent : suivi par le service de santé-sécurité au travail de la MSA.",
-      "epi": "Gants nitrile, masque P3, combinaison, lunettes, chapeau",
+      "epi": "Gants nitrile EN ISO 374, masque P3 EN 143, combinaison, lunettes EN 166, chapeau",
       "epc": "Serre ventilée, pulvérisation fermée, douche de décontamination",
       "ref": "R.4412-60",
       "categories": [
@@ -207,7 +207,7 @@
       "code_naf_lettre": "A",
       "suivi": "SIR",
       "risques": "CMR (pesticides cuivre, soufre, fongicides), UV, biomécanique, vibrations (sécateur électr.)",
-      "epi": "Combinaison de protection phytosanitaire EN ISO 27065, gants nitrile EN ISO 374 réutilisables, APR à filtres A2P3 lors de la préparation, lunettes ou écran facial EN 166, bottes nitrile, gants anti-coupure EN 388 pour la taille, chapeau et vêtements anti-UV",
+      "epi": "Combinaison de protection phytosanitaire EN ISO 27065, gants nitrile EN ISO 374 réutilisables, APR à filtres A2P3 lors de la préparation EN 14387, lunettes ou écran facial EN 166, bottes nitrile EN 13832-3, gants anti-coupure EN 388 pour la taille, chapeau et vêtements anti-UV",
       "epc": "Tracteur ou enjambeur à cabine filtrée de catégorie 4, local phytosanitaire fermé et ventilé, aire de remplissage avec rétention, respect des délais de rentrée dans les parcelles, sécateurs électriques légers et rotation des tâches, organisation du travail en cas de chaleur, point d'eau sur la parcelle",
       "ref": "R.4412-60",
       "categories": [
@@ -227,7 +227,7 @@
       "code_naf_lettre": "A",
       "suivi": "SIR",
       "risques": "Biologique 2-3 (zoonoses : leptospirose, brucellose, fièvre Q, grippe aviaire), biomécanique, bruit, ammoniac. ⚠️ Régime agricole le plus souvent : suivi par le service de santé-sécurité au travail de la MSA.",
-      "epi": "Gants étanches, bottes, combinaison, masque FFP2, lunettes",
+      "epi": "Gants étanches EN ISO 374, bottes EN ISO 20347, combinaison, masque FFP2 EN 149, lunettes EN 166",
       "epc": "Ventilation stabulation, contention animale, point d'eau",
       "ref": "R.4421-3",
       "categories": [
@@ -247,7 +247,7 @@
       "code_naf_lettre": "A",
       "suivi": "SI",
       "risques": "Biologique (piqûres), allergique (choc anaphylactique), biomécanique. ⚠️ Régime agricole le plus souvent : suivi par le service de santé-sécurité au travail de la MSA.",
-      "epi": "Combinaison apicole ventilée avec voile intégré, gants longs apicoles, bottes ou chaussures montantes, vêtements couvrants anti-UV",
+      "epi": "Combinaison apicole ventilée avec voile intégré, gants longs apicoles, bottes ou chaussures montantes EN ISO 20347, vêtements couvrants anti-UV",
       "epc": "Enfumoir, ruches stabilisées sur supports à bonne hauteur, aides à la manutention des hausses (diable, lève-ruche, remorque à grue), trousse d'urgence avec adrénaline auto-injectable prescrite si allergie connue, jamais seul lors des visites et téléphone à portée, évaluation de l'allergie au venin par le médecin",
       "ref": "Évaluation de l'allergie au venin d'hyménoptères ; code rural (MSA)",
       "categories": [
@@ -264,7 +264,7 @@
       "code_naf_lettre": "A",
       "suivi": "SIR",
       "risques": "Chute en eau, mécanique (treuils, filets), bruit, biologique grp 2 (Aeromonas, Vibrio, leptospirose), isolement, hyperbare possible. ⚠️ Marins : suivi par le service de santé des gens de mer (code des transports).",
-      "epi": "Gilet de sauvetage à déclenchement auto, cirée, gants antidérapants, bottes",
+      "epi": "Gilet de sauvetage à déclenchement auto EN ISO 12402, cirée, gants antidérapants EN 388, bottes EN ISO 20347",
       "epc": "Garde-corps, filets, dispositif homme à la mer (MOB)",
       "ref": "Décret 2007-1227 ; R.4461-1 hyperbare",
       "categories": [
@@ -325,7 +325,7 @@
       "code_naf_lettre": "B",
       "suivi": "SIR",
       "risques": "CMR (silice cristalline, radon), bruit > 85 dB, vibrations, biomécanique, hyperbare possible",
-      "epi": "Masque P3 ou ARI, casque, lampe, combinaison, gants, chaussures",
+      "epi": "Masque P3 ou ARI EN 137 / EN 143, casque EN 397, lampe, combinaison, gants EN 388, chaussures EN ISO 20345",
       "epc": "Ventilation forcée, arrosage, soutènement, détection grisou",
       "ref": "R.4412-60 ; Arrêté silice 21/10/2020",
       "categories": [
@@ -347,7 +347,7 @@
       "code_naf_lettre": "B",
       "suivi": "SIR",
       "risques": "CMR silice, bruit, vibrations, poussières inertes, chute",
-      "epi": "Masque P3, casque antibruit, lunettes, gilet HV, chaussures",
+      "epi": "Masque P3 EN 143, casque antibruit EN 352, lunettes EN 166, gilet HV EN ISO 20471, chaussures EN ISO 20345",
       "epc": "Arrosage abattage, capotage concasseurs, aspiration",
       "ref": "Arrêté silice 21/10/2020",
       "categories": [
@@ -367,7 +367,7 @@
       "code_naf_lettre": "B",
       "suivi": "SIR",
       "risques": "CMR (fluides forage), bruit, vibrations, ATEX, chute",
-      "epi": "Combinaison antistatique, gants, masque, antibruit, lunettes",
+      "epi": "Combinaison antistatique, gants EN 388, masque, antibruit EN 352, lunettes EN 166",
       "epc": "Détection gaz, ventilation, capots",
       "ref": "R.4412-60 ; ATEX",
       "categories": [
@@ -387,7 +387,7 @@
       "code_naf_lettre": "C",
       "suivi": "SIR",
       "risques": "Biologique 2-3 (zoonoses), mécanique (couteaux, scies), froid, biomécanique (TMS)",
-      "epi": "Gant cotte de mailles anti-coupure, tablier inox, bottes, casque, lunettes, tablier anti-coupure",
+      "epi": "Gant cotte de mailles anti-coupure EN 1082-1 / EN 388, tablier inox, bottes EN ISO 20347, casque EN 397, lunettes EN 166, tablier anti-coupure",
       "epc": "Protections machines, sols antidérapants, séparation zones propre/sale",
       "ref": "R.4421-3 ; Directive Seveso si frigos NH3",
       "categories": [
@@ -407,7 +407,7 @@
       "code_naf_lettre": "C",
       "suivi": "SIA",
       "risques": "Sensibilisant respiratoire (poussières de farine, enzymes type α-amylase : rhinite et asthme du boulanger — non classé CMR), biomécanique, thermique, horaires de nuit. ⚠️ SIA si statut de travailleur de nuit (L.3122-5) ; sinon SI. SIR si un apprenti mineur utilise sur dérogation des machines réglementées (R.4153-40).",
-      "epi": "Masque FFP2 lors des tâches très émissives (versement des sacs, nettoyage), gants ou manchettes anti-chaleur EN 407 pour l'enfournement, chaussures de sécurité antidérapantes EN ISO 20345, gants de manutention EN 388 (sacs, plaques), tablier",
+      "epi": "Masque FFP2 lors des tâches très émissives (versement des sacs, nettoyage) EN 149, gants ou manchettes anti-chaleur EN 407 pour l'enfournement, chaussures de sécurité antidérapantes EN ISO 20345, gants de manutention EN 388 (sacs, plaques), tablier",
       "epc": "Pétrin à couvercle et démarrage en petite vitesse, farine versée doucement et à faible hauteur, farine de fleurage peu émissive ou diviseuse à l'huile, nettoyage par aspiration (ni balayage à sec ni soufflette), aspiration à la source et ventilation du fournil, sacs de 25 kg maximum avec chariot ou silo, enfourneur mécanique et hotte au-dessus du four, protecteurs sur les machines (façonneuse, laminoir, trancheuse), organisation du travail de nuit (pauses et repos), dépistage précoce de la rhinite par le service de santé au travail",
       "ref": "Tableau MP 66 (RG) / 45 (RA) ; L.3122-5 et R.4624-17 (travail de nuit)",
       "categories": [
@@ -427,7 +427,7 @@
       "code_naf_lettre": "C",
       "suivi": "SIR",
       "risques": "CMR (multiples), thermique, ATEX, chimique, biologique grp 2-3 selon procédé (fermenteurs, bioproduction)",
-      "epi": "Combinaison étanche type 3-4, masque ABEK-P3 ou ARI, gants nitrile/butyle, lunettes étanches, bottes",
+      "epi": "Combinaison étanche type 3-4 EN 14605, masque ABEK-P3 ou ARI EN 137 / EN 14387 / EN 143, gants nitrile/butyle EN ISO 374, lunettes étanches EN 166, bottes EN ISO 20347",
       "epc": "Sorbonne, captage à la source, douche/lave-œil, détection gaz, ATEX",
       "ref": "R.4412-60 ; Seveso",
       "categories": [
@@ -448,7 +448,7 @@
       "code_naf_lettre": "C",
       "suivi": "SIR",
       "risques": "CMR (cytostatiques), biologique grp 2 (rare, zone propre confinée)",
-      "epi": "Combinaison étanche, masque P3, double gants nitrile (changés 30 min), lunettes, surchaussures",
+      "epi": "Combinaison étanche EN 14605, masque P3 EN 143, double gants nitrile (changés 30 min) EN ISO 374, lunettes EN 166, surchaussures",
       "epc": "Isolateur ou PSM type III, ventilation à dépression, kit déversement",
       "ref": "R.4412-60 ; INRS ED 6253",
       "categories": [
@@ -467,7 +467,7 @@
       "code_naf_lettre": "C",
       "suivi": "SIR",
       "risques": "CMR, biologique 2-3, chimique, AES",
-      "epi": "Blouse, gants nitrile, lunettes, masque selon manip",
+      "epi": "Blouse, gants nitrile EN ISO 374, lunettes EN 166, masque selon manip",
       "epc": "Sorbonne, PSM type II, ventilation locale, douche/lave-œil",
       "ref": "R.4412-60 ; R.4421-3",
       "categories": [
@@ -487,7 +487,7 @@
       "code_naf_lettre": "C",
       "suivi": "SIR",
       "risques": "CMR (fumées Ni, Cr, Mn, Co), thermique, bruit, UV, brûlures",
-      "epi": "Cagoule ventilée à adduction d'air, vêtement aluminisé, gants cuir, chaussures alu, lunettes IR",
+      "epi": "Cagoule ventilée à adduction d'air EN 14594 / EN 12941, vêtement aluminisé EN ISO 11612, gants cuir EN 388, chaussures alu EN ISO 20345, lunettes IR EN 171",
       "epc": "Aspiration fumées à la source, captage induction, ventilation générale",
       "ref": "R.4412-60 ; Tableaux MP 30, 70",
       "categories": [
@@ -507,7 +507,7 @@
       "code_naf_lettre": "C",
       "suivi": "SIR",
       "risques": "CMR (fumées de soudage cancérogène groupe 1 CIRC ; chrome VI et nickel si inox), UV/IR, thermique, bruit ; TIG : thorium des électrodes tungstène thoriées (émetteur alpha, inhalation des poussières lors de l'affûtage)",
-      "epi": "Masque de soudage EN 175 à filtre automatique EN 379, APR à ventilation assistée TH3 P (inox, chrome VI, nickel), gants de soudeur EN 12477, vêtements de soudeur EN ISO 11611 et tablier en cuir, lunettes EN 166 sous le masque (meulage, piquage du laitier), protections auditives EN 352, chaussures de sécurité S3 et guêtres",
+      "epi": "Masque de soudage EN 175 à filtre automatique EN 379, APR à ventilation assistée TH3 P (inox, chrome VI, nickel) EN 12941, gants de soudeur EN 12477, vêtements de soudeur EN ISO 11611 et tablier en cuir, lunettes EN 166 sous le masque (meulage, piquage du laitier), protections auditives EN 352, chaussures de sécurité S3 et guêtres EN ISO 20345",
       "epc": "Torche aspirante ou bras d'aspiration à la source, ventilation générale de l'atelier, écrans de soudage EN ISO 25980 pour les postes voisins, électrodes tungstène sans thorium (cérium ou lanthane), procédés et métaux d'apport moins émissifs, permis de feu et extincteur à proximité, ventilation renforcée en espace confiné",
       "ref": "R.4412-60 (CIRC 2017) ; ED 668 INRS ; substitution des électrodes thoriées (R.4451-18, radioprotection)",
       "categories": [
@@ -527,7 +527,7 @@
       "code_naf_lettre": "C",
       "suivi": "SIR",
       "risques": "RISQUE PRINCIPAL — CMR : fumées de soudage (cancérogène groupe 1 CIRC 2017), chrome VI et nickel si soudage inox, particules métalliques ultrafines (oxydes de fer, manganèse), gaz (ozone, NOx, CO) ; chimique : dégraissants, solvants, décapants ; rayonnements UV/IR (arc) ; thermique (projections, brûlures) ; bruit > 85 dB (meulage, martelage) ; vibrations ; mécanique (coupures) ; chute ; postures",
-      "epi": "Protection respiratoire : masque de soudage à ventilation assistée (TH3P) ou cagoule à adduction d'air ; à défaut FFP3 sous le masque. Masque de soudage ADF (EN 379), gants soudeur (EN 12477), vêtements ignifugés (EN ISO 11611), tablier et guêtres cuir, casque antibruit, lunettes, gants anti-coupure, chaussures S3",
+      "epi": "Protection respiratoire : masque de soudage à ventilation assistée (TH3P) ou cagoule à adduction d'air EN 175 / EN 14594 / EN 12941, à défaut FFP3 sous le masque. Masque de soudage ADF (EN 379), gants soudeur (EN 12477), vêtements ignifugés (EN ISO 11611), tablier et guêtres cuir, casque antibruit EN 352, lunettes EN 166, gants anti-coupure EN 388, chaussures S3 EN ISO 20345",
       "epc": "Captage à la source obligatoire (torche aspirante ou bras aspirant positionné au plus près), ventilation générale, procédés moins émissifs (électrodes tungstène sans thorium, fil fourré bas Cr VI), écrans de soudage, capotage machines, manutention assistée",
       "ref": "Suivi spécifique : SIR (CMR) ; liste des salariés exposés CMR et traçabilité (R.4412-86 à R.4412-93) ; mesures atmosphériques Cr VI (VLEP contraignante 0,001 mg/m³, R.4412-149) ; biométrologie chrome/nickel urinaires fin de poste fin de semaine si inox ; EFR. Réglementation : R.4412-59 et s. (CMR), R.4434-7 bruit ; INRS ED 668 ; MP RG 44, 10 ter, 37 ter",
       "categories": [
@@ -570,7 +570,7 @@
       "code_naf_lettre": "C",
       "suivi": "SI",
       "risques": "Mécanique (machines en maintenance), électrique, chimique (huiles, graisses, solvants, fluides de coupe), CMR possibles (huiles usagées, fumées de soudage inox, amiante dans les installations anciennes), chute de hauteur, espaces confinés, bruit, TMS (postures contraignantes, manutention), travail isolé et astreintes. ⚠️ SI par défaut : SIR si exposition à des CMR, à l'amiante ou aux rayonnements ionisants (R.4624-23). Habilitation électrique : attestation d'absence de contre-indication médicale valable 5 ans (décret 2025-355).",
-      "epi": "Lunettes EN 166, gants mécaniques EN 388, gants nitrile EN ISO 374 (huiles et solvants), chaussures de sécurité S3 EN ISO 20345, casque EN 397 ou casquette anti-heurt, protections auditives EN 352, harnais EN 361 uniquement si protection collective impossible, gants isolants EN 60903 et écran facial anti-arc selon l'habilitation, protection respiratoire adaptée (FFP3 ou P3 pour les poussières et A2P3 pour les solvants), détecteur de gaz portatif en espace confiné, vêtements ajustés sans parties flottantes",
+      "epi": "Lunettes EN 166, gants mécaniques EN 388, gants nitrile EN ISO 374 (huiles et solvants), chaussures de sécurité S3 EN ISO 20345, casque EN 397 ou casquette anti-heurt, protections auditives EN 352, harnais EN 361 uniquement si protection collective impossible, gants isolants EN 60903 et écran facial anti-arc selon l'habilitation, protection respiratoire adaptée (FFP3 ou P3 pour les poussières et A2P3 pour les solvants) EN 14387 / EN 149 / EN 143, détecteur de gaz portatif en espace confiné, vêtements ajustés sans parties flottantes",
       "epc": "Consignation de toutes les énergies avec cadenas personnels (LOTO), vérification d'absence de tension, permis de travail et permis de feu, procédure espaces confinés (ventilation, détection, surveillant extérieur), plateformes et PEMP plutôt qu'échelles, moyens de levage pour les pièces lourdes, captage des fumées lors du soudage, repérage amiante avant travaux sur installations anciennes, dispositif d'alarme pour travailleur isolé (PTI), plan de prévention avec les entreprises extérieures",
       "ref": "R.4544-1 et s. (électrique) ; R.4323-58 (hauteur) ; ED 6184 (espaces confinés) ; R.4512-6 (plan de prévention)",
       "categories": [
@@ -594,7 +594,7 @@
       "code_naf_lettre": "C",
       "suivi": "SIR",
       "risques": "CMR (poussières bois feuillus - cancérogène CIRC 1), bruit, mécanique (scies)",
-      "epi": "Masque FFP3 ou P3 (poussières de bois, cancérogènes pour les feuillus), protections auditives EN 352, lunettes EN 166, gants anti-coupure EN 388 pour la manutention (jamais près d'un outil rotatif), chaussures de sécurité S3 EN ISO 20345, vêtements ajustés sans parties flottantes",
+      "epi": "Masque FFP3 ou P3 (poussières de bois, cancérogènes pour les feuillus) EN 149 / EN 143, protections auditives EN 352, lunettes EN 166, gants anti-coupure EN 388 pour la manutention (jamais près d'un outil rotatif), chaussures de sécurité S3 EN ISO 20345, vêtements ajustés sans parties flottantes",
       "epc": "Aspiration à la source sur chaque machine (réseau centralisé), respect de la VLEP contraignante des poussières de bois (mesurages), nettoyage par aspiration (ni soufflette ni balayage à sec), protecteurs et dispositifs de sécurité sur les machines (poussoirs, carters), produits de finition en phase aqueuse et cabine de vernissage ventilée, prévention ATEX des silos et filtres à poussières, traçabilité des expositions CMR",
       "ref": "R.4412-60 ; Tableau MP 47",
       "categories": [
@@ -613,7 +613,7 @@
       "code_naf_lettre": "C",
       "suivi": "SIR",
       "risques": "CMR selon résines (formaldéhyde, Carc. 1B) ; styrène (reprotoxique cat. 2, hors champ R.4412-60) ; isocyanates (sensibilisants, asthme — non CMR), thermique, bruit",
-      "epi": "Gants anti-chaleur EN 407 et gants nitrile EN ISO 374, APR à filtres A2P3 selon les résines, lunettes EN 166, chaussures de sécurité EN ISO 20345, protections auditives EN 352",
+      "epi": "Gants anti-chaleur EN 407 et gants nitrile EN ISO 374, APR à filtres A2P3 selon les résines EN 14387, lunettes EN 166, chaussures de sécurité EN ISO 20345, protections auditives EN 352",
       "epc": "Captage à la source sur les presses et lors de la purge, ventilation générale, substitution des résines contenant des CMR, protecteurs des presses (interverrouillage), traçabilité des expositions CMR",
       "ref": "R.4412-60",
       "categories": [
@@ -633,7 +633,7 @@
       "code_naf_lettre": "C",
       "suivi": "SIR",
       "risques": "CMR silice, thermique, UV-IR, brûlures",
-      "epi": "Vêtement anti-chaleur, lunettes IR, gants thermiques, chaussures",
+      "epi": "Vêtement anti-chaleur EN ISO 11612, lunettes IR EN 171, gants thermiques EN 407, chaussures EN ISO 20345",
       "epc": "Écrans IR, ventilation, aspiration",
       "ref": "Arrêté silice",
       "categories": [
@@ -653,7 +653,7 @@
       "code_naf_lettre": "C",
       "suivi": "SIR",
       "risques": "CMR (perchloroéthylène en pressing - cancérogène 2A, colorants azoïques)",
-      "epi": "Combinaison, masque ABEK, gants nitrile, lunettes",
+      "epi": "Combinaison, masque ABEK EN 14387, gants nitrile EN ISO 374, lunettes EN 166",
       "epc": "Machines fermées 5e génération, ventilation, captage",
       "ref": "Arrêté 5/12/2012 perchloro",
       "categories": [
@@ -689,7 +689,7 @@
       "code_naf_lettre": "D",
       "suivi": "SIR",
       "risques": "Rayonnements ionisants cat. A (>6 mSv/an), chimique, thermique",
-      "epi": "Combinaison vinyle ou Tyvek, double gants, masque P3 ou ARI, dosimètre opérationnel + passif, surchaussures",
+      "epi": "Combinaison vinyle ou Tyvek, double gants EN ISO 374, masque P3 ou ARI EN 137 / EN 143, dosimètre opérationnel + passif, surchaussures",
       "epc": "Blindage plombé, confinement dynamique, ventilation à dépression, balise radiamétrie",
       "ref": "R.4451-1 et suivants ; Carte CEFRI",
       "categories": [
@@ -709,7 +709,7 @@
       "code_naf_lettre": "D",
       "suivi": "SI",
       "risques": "Électrique HT/BT, chute hauteur, CEM (champs électromagnétiques). ⚠️ Habilitation électrique : attestation d'absence de contre-indication médicale valable 5 ans (arrêté 26/09/2025). CEM : SI selon la règle du service.",
-      "epi": "Gants isolants classe selon U, casque isolant, chaussures isolantes, écran facial arc électrique, harnais",
+      "epi": "Gants isolants classe selon U EN 60903, casque isolant EN 50365, chaussures isolantes EN 50321, écran facial arc électrique EN 166, harnais EN 361",
       "epc": "Consignation, VAT, perches, mise à la terre, ligne de vie",
       "ref": "Décret 2025-355 (sortie SIR habilitations électriques) ; arrêté 26/09/2025 ; NF C18-510",
       "categories": [
@@ -727,7 +727,7 @@
       "code_naf_lettre": "D",
       "suivi": "SI",
       "risques": "Risque électrique BT/HTA (armoires, automates, variateurs), arc électrique, chute hauteur ponctuelle (échelles, plateformes), TMS (postures contraignantes en armoire), espaces confinés possibles, CEM. ⚠️ Si travaux sous tension (TST) ou opérations au voisinage de pièces nues sous tension ⇒ attestation médicale d'absence de CI valable 5 ans obligatoire (Arrêté 26/09/2025) ; si autres risques (CMR, amiante gaines anciennes, chute hauteur lors montage échafaudage) ⇒ SIR maintenu. ⚠️ Visite par le médecin du travail tous les 5 ans, avec délivrance de l'attestation d'absence de contre-indication médicale (décret 2025-355 ; arrêté 26/09/2025).",
-      "epi": "Gants isolants de classe adaptée à la tension (00, 0, 1, 2), casque isolant avec écran facial anti-arc électrique (cal/cm² adapté), chaussures isolantes SBE, vêtement de travail ignifugé arc-flash, lunettes, multimètre catégorie III mini",
+      "epi": "Gants isolants de classe adaptée à la tension (00, 0, 1, 2) EN 60903, casque isolant avec écran facial anti-arc électrique (cal/cm² adapté) EN 166 / EN 50365, chaussures isolantes SBE EN 50321, vêtement de travail ignifugé arc-flash EN 61482-2, lunettes EN 166, multimètre catégorie III mini",
       "epc": "Procédure de consignation/déconsignation (LOTO - Lock Out Tag Out), Vérification d'Absence de Tension (VAT) avec VAT homologué, perches isolantes, balisage zone de voisinage simple/renforcé, protocole d'intervention écrit, formation habilitation (B1V, B2V, BR, BC, H1V, etc.) avec recyclage tous les 3 ans",
       "ref": "Décret n° 2025-355 du 18/04/2025 (sortie du SIR pour habilitations électriques au 01/10/2025) ; Arrêté du 26/09/2025 modèle d'attestation ; NF C18-510 (habilitation électrique) ; R.4544-1 à R.4544-11 Code du travail ; INRS ED 6127 (habilitation électrique)",
       "categories": [
@@ -750,7 +750,7 @@
       "code_naf_lettre": "D",
       "suivi": "SI",
       "risques": "Chute hauteur > 80 m, électrique, espaces confinés, isolement, météo. ⚠️ SIR si montage/démontage d'échafaudages (R.4624-23 I) ou si le poste figure sur la liste employeur (R.4624-23 III).",
-      "epi": "Harnais antichute complet + 2 longes, casque jugulaire, EPI électrique, antichoc",
+      "epi": "Harnais antichute complet + 2 longes EN 361 / EN 355, casque jugulaire EN 397, EPI électrique, antichoc",
       "epc": "Ligne de vie verticale, ascenseur nacelle, évacuation par descente contrôlée",
       "ref": "R.4323-58 et s. ; GWO formation",
       "categories": [
@@ -768,7 +768,7 @@
       "code_naf_lettre": "E",
       "suivi": "SIR",
       "risques": "Biologique 3 (leptospirose, hépatite A, tétanos), chimique (H2S, CH4), ATEX, espaces confinés, noyade",
-      "epi": "Combinaison étanche, ARI, gants étanches, bottes, casque, harnais",
+      "epi": "Combinaison étanche EN 14605, ARI EN 137, gants étanches EN ISO 374, bottes EN ISO 20347, casque EN 397, harnais EN 361",
       "epc": "Ventilation forcée, détecteur 4 gaz, treuil évacuation, surveillance extérieure",
       "ref": "R.4421-3 ; ED 6184 espaces confinés",
       "categories": [
@@ -789,7 +789,7 @@
       "code_naf_lettre": "E",
       "suivi": "SIR",
       "risques": "Biologique 2-3, biomécanique (TMS), circulation, AES, agression",
-      "epi": "Gants anti-coupure et anti-piqûre EN 388 avec manchettes, vêtements haute visibilité classe 3 EN ISO 20471, chaussures de sécurité S3 EN ISO 20345, vêtements de pluie et de froid, lunettes EN 166 lors du vidage des conteneurs",
+      "epi": "Gants anti-coupure et anti-piqûre EN 388 avec manchettes, vêtements haute visibilité classe 3 EN ISO 20471, chaussures de sécurité S3 EN ISO 20345, vêtements de pluie et de froid EN 14058 / EN 343, lunettes EN 166 lors du vidage des conteneurs",
       "epc": "Marchepied normalisé avec détection de présence et limitation de vitesse, caméra de recul et alarme sonore, conteneurs normalisés vidés par lève-conteneur, collecte d'un seul côté de la voie, interdiction de la marche arrière avec ripeur sur le marchepied, point d'eau et SHA dans le véhicule, vaccination antitétanique et protocole piqûre accidentelle",
       "ref": "Tableau MP 76 leptospirose",
       "categories": [
@@ -809,7 +809,7 @@
       "code_naf_lettre": "E",
       "suivi": "SIR",
       "risques": "Biologique 3, chimique (chlore, ozone), ATEX (méthane), aérosols",
-      "epi": "Combinaison, masque P3 ou ABEK-P3, gants étanches, bottes, lunettes",
+      "epi": "Combinaison, masque P3 ou ABEK-P3 EN 14387 / EN 143, gants étanches EN ISO 374, bottes EN ISO 20347, lunettes EN 166",
       "epc": "Ventilation locale, détection gaz, douche, lave-œil",
       "ref": "R.4421-3",
       "categories": [
@@ -828,7 +828,7 @@
       "code_naf_lettre": "E",
       "suivi": "SIR",
       "risques": "Biologique grp 2-3 (DASRI possibles, seringues abandonnées, déchets souillés), chimique (DDS, DEEE, amiante possible), mécanique, agression",
-      "epi": "Gants, masque P3, chaussures S3, lunettes, vêtement HV",
+      "epi": "Gants EN 388, masque P3 EN 143, chaussures S3 EN ISO 20345, lunettes EN 166, vêtement HV EN ISO 20471",
       "epc": "Aire couverte, ventilation, séparation flux, signalétique",
       "ref": "R.4412-60 si amiante",
       "categories": [
@@ -849,7 +849,7 @@
       "code_naf_lettre": "E",
       "suivi": "SIR",
       "risques": "CMR (dioxines, furanes, métaux lourds), thermique, chimique, bruit",
-      "epi": "ARI ou masque P3, combinaison aluminisée, gants, lunettes",
+      "epi": "ARI ou masque P3 EN 137 / EN 143, combinaison aluminisée EN ISO 11612, gants EN 388 / EN 407, lunettes EN 166",
       "epc": "Cabine pressurisée, captage gaz, filtres à manche, ventilation",
       "ref": "R.4412-60",
       "categories": [
@@ -869,7 +869,7 @@
       "code_naf_lettre": "F",
       "suivi": "SIR",
       "risques": "CMR (silice cristalline, ciment), chute hauteur, biomécanique, bruit, plomb possible",
-      "epi": "Casque EN 397 avec jugulaire, gants nitrile enduits pour le ciment (dermatoses au chrome VI), gants de manutention EN 388, lunettes EN 166, masque FFP3 ou P3 pour découpe et ponçage à sec (silice), protections auditives EN 352, chaussures de sécurité S3 EN ISO 20345, gilet haute visibilité EN ISO 20471, genouillères EN 14404, harnais EN 361 uniquement si protection collective impossible",
+      "epi": "Casque EN 397 avec jugulaire, gants nitrile enduits pour le ciment (dermatoses au chrome VI) EN ISO 374, gants de manutention EN 388, lunettes EN 166, masque FFP3 ou P3 pour découpe et ponçage à sec (silice) EN 149 / EN 143, protections auditives EN 352, chaussures de sécurité S3 EN ISO 20345, gilet haute visibilité EN ISO 20471, genouillères EN 14404, harnais EN 361 uniquement si protection collective impossible",
       "epc": "Découpe à l'humide ou outils avec aspiration intégrée (aspirateur classe H), échafaudages conformes vérifiés et garde-corps, banches équipées de passerelles et garde-corps, plateformes individuelles roulantes (PIRL) plutôt qu'escabeaux, aides à la manutention (mini-grue, chariot à parpaings, monte-matériaux), ciment à faible teneur en chrome VI, installations d'hygiène sur chantier (eau chaude, vestiaires), plan de circulation et balisage, protection solaire et organisation contre la chaleur",
       "ref": "R.4412-60 silice ; R.4624-23 chute",
       "categories": [
@@ -891,7 +891,7 @@
       "code_naf_lettre": "F",
       "suivi": "SIR",
       "risques": "Chute hauteur, amiante (toitures anciennes), plomb (anciennes soudures), UV, thermique",
-      "epi": "Harnais EN 361 avec antichute EN 353 ou EN 355 si protection collective impossible, casque EN 397 avec jugulaire, gants de manutention EN 388, chaussures de sécurité à semelle souple et antidérapante, lunettes EN 166 et protection UV (vêtements couvrants, crème solaire), masque P3 et combinaison type 5/6 si amiante (sous-section 4), protections auditives EN 352 (découpe, meulage)",
+      "epi": "Harnais EN 361 avec antichute EN 353 ou EN 355 si protection collective impossible, casque EN 397 avec jugulaire, gants de manutention EN 388, chaussures de sécurité à semelle souple et antidérapante EN ISO 20345, lunettes EN 166 et protection UV (vêtements couvrants, crème solaire), masque P3 et combinaison type 5/6 si amiante (sous-section 4) EN 143 / EN ISO 13982-1, protections auditives EN 352 (découpe, meulage)",
       "epc": "Échafaudage de pied ou garde-corps de rive, filets de sécurité sous les toitures, ligne de vie et points d'ancrage vérifiés, passerelles sur les matériaux fragiles (plaques translucides ou fibrociment), monte-matériaux ou grue pour le levage, repérage amiante avant travaux et mode opératoire SS4, lavage des mains et vêtements dédiés en cas de plomb, arrêt du travail par vent fort (ou gel et orage)",
       "ref": "R.4412-94 amiante ; R.4624-23",
       "categories": [
@@ -912,7 +912,7 @@
       "code_naf_lettre": "F",
       "suivi": "SI",
       "risques": "Chute hauteur, mécanique, biomécanique, vibrations. ⚠️ SIR si montage/démontage d'échafaudages (R.4624-23 I) ou si le poste figure sur la liste employeur (R.4624-23 III).",
-      "epi": "Harnais EN 361 uniquement si protection collective impossible, casque EN 397 avec jugulaire, gants de manutention EN 388, lunettes EN 166, protections auditives EN 352, masque FFP3 ou P3 pour les poussières de bois (feuillus), chaussures de sécurité S3 EN ISO 20345",
+      "epi": "Harnais EN 361 uniquement si protection collective impossible, casque EN 397 avec jugulaire, gants de manutention EN 388, lunettes EN 166, protections auditives EN 352, masque FFP3 ou P3 pour les poussières de bois (feuillus) EN 149 / EN 143, chaussures de sécurité S3 EN ISO 20345",
       "epc": "Garde-corps et filets de sécurité, plateformes de travail et échafaudages vérifiés, assemblage au sol puis levage à la grue, outils avec aspiration intégrée, protecteurs sur les machines de chantier, travail suspendu en cas de vent fort",
       "ref": "R.4323-58 et s. ; R.4624-23 I si montage d'échafaudages",
       "categories": [
@@ -931,7 +931,7 @@
       "code_naf_lettre": "F",
       "suivi": "SIR",
       "risques": "Amiante (réseaux anciens), plomb (canalisations), thermique (soudage), biomécanique, postures",
-      "epi": "Lunettes de brasage EN 169 et lunettes EN 166, gants de soudeur EN 12477 pour le brasage, gants nitrile EN ISO 374, masque P3 et combinaison type 5/6 si amiante (sous-section 4), genouillères EN 14404, protections auditives EN 352 (perçage, carottage), chaussures de sécurité S3 EN ISO 20345",
+      "epi": "Lunettes de brasage EN 169 et lunettes EN 166, gants de soudeur EN 12477 pour le brasage, gants nitrile EN ISO 374, masque P3 et combinaison type 5/6 si amiante (sous-section 4) EN 143 / EN ISO 13982-1, genouillères EN 14404, protections auditives EN 352 (perçage, carottage), chaussures de sécurité S3 EN ISO 20345",
       "epc": "Repérage amiante avant travaux et mode opératoire SS4, aspiration des fumées de brasage et ventilation en espace restreint, outils de découpe à basse vitesse et à l'humide (amiante, plomb), permis de feu et extincteur à proximité, aides à la manutention (diable, chariot à chauffe-eau), PIRL pour le travail en hauteur, consignation des réseaux (eau, gaz, électricité) avant intervention",
       "ref": "R.4412-94 ; R.4412-160 plomb",
       "categories": [
@@ -951,7 +951,7 @@
       "code_naf_lettre": "F",
       "suivi": "SIR",
       "risques": "Électrique, chute hauteur, amiante (gaines anciennes)",
-      "epi": "Gants isolants EN 60903 de classe adaptée à la tension (selon habilitation), écran facial anti-arc et vêtements ignifugés, VAT EN 61243-3 et outillage isolé EN 60900, casque EN 397, lunettes EN 166, masque P3 si amiante (gaines, dalles, faux plafonds : sous-section 4), genouillères EN 14404, chaussures de sécurité S3 EN ISO 20345",
+      "epi": "Gants isolants EN 60903 de classe adaptée à la tension (selon habilitation), écran facial anti-arc et vêtements ignifugés EN 166 / EN 61482-2, VAT EN 61243-3 et outillage isolé EN 60900, casque EN 397, lunettes EN 166, masque P3 si amiante (gaines, dalles, faux plafonds : sous-section 4) EN 143, genouillères EN 14404, chaussures de sécurité S3 EN ISO 20345",
       "epc": "Consignation et vérification d'absence de tension avant intervention, balisage des zones de voisinage, PIRL ou plateforme élévatrice (PEMP) plutôt qu'escabeau, repérage amiante avant travaux, perçage et saignées avec aspiration intégrée, éclairage d'appoint suffisant, habilitation électrique et recyclage tous les 3 ans",
       "ref": "R.4544-9 habilitation ; UTE C18-510",
       "categories": [
@@ -970,7 +970,7 @@
       "code_naf_lettre": "F",
       "suivi": "SIR",
       "risques": "Plomb (anciennes peintures, R.4412-160), solvants, isocyanates si bi-composants (sensibilisants, asthme — non CMR), chute",
-      "epi": "Gants nitrile EN ISO 374, lunettes EN 166, combinaison type 5/6 jetable (ponçage, pulvérisation), APR à filtres A2P3 (solvants), masque à adduction d'air pour la pulvérisation de produits aux isocyanates, masque FFP3 ou P3 pour le ponçage (et en cas de plomb), chaussures de sécurité antidérapantes",
+      "epi": "Gants nitrile EN ISO 374, lunettes EN 166, combinaison type 5/6 jetable (ponçage, pulvérisation) EN ISO 13982-1, APR à filtres A2P3 (solvants) EN 14387, masque à adduction d'air pour la pulvérisation de produits aux isocyanates EN 14594, masque FFP3 ou P3 pour le ponçage (et en cas de plomb) EN 149 / EN 143, chaussures de sécurité antidérapantes EN ISO 20345",
       "epc": "Substitution par des peintures en phase aqueuse, ponceuses avec aspiration intégrée (aspirateur classe H), constat de risque d'exposition au plomb (CREP) et décapage à l'humide, ventilation des locaux pendant et après l'application, PIRL ou échafaudage roulant plutôt qu'escabeau, stockage ventilé des produits et chiffons souillés en bac fermé, installations d'hygiène sur chantier",
       "ref": "R.4412-160 (plomb) ; R.4412-60 si produit CMR",
       "categories": [
@@ -989,7 +989,7 @@
       "code_naf_lettre": "F",
       "suivi": "SIR",
       "risques": "Vibrations corps entier, bruit, renversement, écrasement, poussières silice. ⚠️ SIR au titre de la silice si exposition ; la conduite seule ne justifie plus de SIR (décret 2025-355, attestation d'absence de contre-indication valable 5 ans).",
-      "epi": "Protection auditive, chaussures S3, gilet HV, casque hors cabine, masque P3 sortie cabine",
+      "epi": "Protection auditive EN 352, chaussures S3 EN ISO 20345, gilet HV EN ISO 20471, casque hors cabine EN 397, masque P3 sortie cabine EN 143",
       "epc": "Cabine ROPS/FOPS pressurisée filtrée, ceinture, caméra recul",
       "ref": "R482 CACES ; R.4441 vibrations",
       "categories": [
@@ -1009,7 +1009,7 @@
       "code_naf_lettre": "F",
       "suivi": "SI",
       "risques": "Chute hauteur, charge mentale, vibrations, électrique (lignes), météo. ⚠️ Autorisation de conduite : plus de SIR depuis le 01/10/2025 (décret 2025-355) ; attestation d'absence de contre-indication médicale valable 5 ans (arrêté 26/09/2025). ⚠️ SIR si montage/démontage d'échafaudages (R.4624-23 I) ou si le poste figure sur la liste employeur (R.4624-23 III).",
-      "epi": "Casque, gilet HV, chaussures, harnais accès",
+      "epi": "Casque EN 397, gilet HV EN ISO 20471, chaussures EN ISO 20345, harnais accès EN 361",
       "epc": "Garde-corps cabine, anémomètre, limiteurs de charge, signalisation",
       "ref": "R483, R487 CACES ; décret 2025-355",
       "categories": [
@@ -1029,7 +1029,7 @@
       "code_naf_lettre": "F",
       "suivi": "SIR",
       "risques": "CMR cat. 1 amiante (cancérogène avéré), chute, thermique selon site",
-      "epi": "Combinaison Tyvek type 5 jetable, masque TM3P ventilé ou ARI, 2 paires de gants nitrile, surchaussures, cagoule",
+      "epi": "Combinaison Tyvek type 5 jetable EN ISO 13982-1, masque TM3P ventilé ou ARI EN 137 / EN 12942, 2 paires de gants nitrile EN ISO 374, surchaussures, cagoule",
       "epc": "Confinement dynamique en dépression, sas 3 compartiments, aspirateur THE, douche décontamination",
       "ref": "R.4412-94 et suivants ; Arrêté 8/04/2013 SS3",
       "categories": [
@@ -1048,7 +1048,7 @@
       "code_naf_lettre": "F",
       "suivi": "SIR",
       "risques": "CMR multiples (amiante, plomb, silice), chute, écrasement, bruit, vibrations",
-      "epi": "ARI ou masque TM3P, combinaison, gants, casque, chaussures S3",
+      "epi": "ARI ou masque TM3P EN 137 / EN 12942, combinaison, gants EN 388, casque EN 397, chaussures S3 EN ISO 20345",
       "epc": "Arrosage, confinement, plan de retrait, repérage avant travaux (RAT)",
       "ref": "R.4412-94 ; Diagnostic avant démolition",
       "categories": [
@@ -1071,7 +1071,7 @@
       "code_naf_lettre": "F",
       "suivi": "SIR",
       "risques": "CMR (silice carrelage, colles solvants), biomécanique (genoux), postures",
-      "epi": "Genouillères EN 14404 type 2, gants nitrile EN ISO 374 (colles, joints époxy), masque FFP3 ou P3 pour la découpe à sec (silice), lunettes EN 166, protections auditives EN 352, chaussures de sécurité S3 EN ISO 20345",
+      "epi": "Genouillères EN 14404 type 2, gants nitrile EN ISO 374 (colles, joints époxy), masque FFP3 ou P3 pour la découpe à sec (silice) EN 149 / EN 143, lunettes EN 166, protections auditives EN 352, chaussures de sécurité S3 EN ISO 20345",
       "epc": "Découpe à l'eau ou outils avec aspiration intégrée, colles en poudre à faible émission de poussières et sans solvant, malaxeur sur support et sacs de 25 kg maximum, chariot pour le transport des carreaux, rotation des tâches pour limiter le travail à genoux, nettoyage par aspiration (pas de balayage à sec)",
       "ref": "R.4412-60 silice",
       "categories": [
@@ -1091,7 +1091,7 @@
       "code_naf_lettre": "F",
       "suivi": "SIR",
       "risques": "Chute hauteur, CMR (silice, plomb ancien), UV, météo",
-      "epi": "Harnais EN 361 uniquement si protection collective impossible, casque EN 397 avec jugulaire, masque FFP3 ou P3 (silice, plomb), gants EN 388, chaussures de sécurité S3 EN ISO 20345, vêtements couvrants anti-UV",
+      "epi": "Harnais EN 361 uniquement si protection collective impossible, casque EN 397 avec jugulaire, masque FFP3 ou P3 (silice, plomb) EN 149 / EN 143, gants EN 388, chaussures de sécurité S3 EN ISO 20345, vêtements couvrants anti-UV",
       "epc": "Échafaudages avec garde-corps vérifiés, nacelle (PEMP), ponçage et décapage à l'humide ou avec aspiration, constat de risque d'exposition au plomb et repérage amiante avant travaux, installations d'hygiène sur chantier, organisation contre la chaleur",
       "ref": "R.4624-23 ; R.4412-160",
       "categories": [
@@ -1131,7 +1131,7 @@
       "code_naf_lettre": "G",
       "suivi": "SI",
       "risques": "Biomécanique (port charges, TMS), mécanique (chariot, transpalette), chute de plain-pied, circulation interne, bruit (souvent < 80 dB en entrepôt sec). ⚠️ Si bruit cat 2 ≥ 87 dB(A) Lex,8h ou exposition CMR (gaz d'échappement diesel CIRC 1) ⇒ maintien SIR. ⚠️ Visite par le médecin du travail tous les 5 ans, avec délivrance de l'attestation d'absence de contre-indication médicale (décret 2025-355 ; arrêté 26/09/2025).",
-      "epi": "Chaussures S3, gants anti-coupure, casquette anti-heurt, gilet HV classe 2 mini, protection auditive si > 80 dB",
+      "epi": "Chaussures S3 EN ISO 20345, gants anti-coupure EN 388, casquette anti-heurt EN 812, gilet HV classe 2 mini EN ISO 20471, protection auditive si > 80 dB EN 352",
       "epc": "Allées matérialisées et balisées, racks sécurisés (contrôle annuel R.4323-23), transpalette électrique, dispositifs anti-collision, alerte sonore recul",
       "ref": "Décret n°2025-355 du 18/04/2025 (entrée vigueur 01/10/2025) : sortie du SIR ; Attestation d'absence de contre-indications médicales valable 5 ans (Arrêté 26/09/2025) ; R489 CACES ; R.4541-1 manutention ; R.4323-56 autorisation de conduite",
       "categories": [
@@ -1152,7 +1152,7 @@
       "code_naf_lettre": "G",
       "suivi": "SIR",
       "risques": "CMR (huiles moteur usagées - HAP, gaz d'échappement diesel), amiante (freins et embrayages anciens), chimique (solvants, nettoyant freins, carburants, fluides), électrique (véhicules hybrides et électriques), biomécanique (postures sous véhicule, bras levés, manutention), bruit (clé à chocs, meulage), chute de plain-pied",
-      "epi": "Gants nitrile EN ISO 374 (jetables pour la vidange, réutilisables à manchettes longues pour le dégraissage), gants de manutention anti-coupure EN 388, lunettes à protections latérales EN 166 (visière si risque de projection), protections auditives (clé à chocs, meulage, essais moteur), masque FFP3 ou P3 si poussières de freins ou d'embrayages anciens (amiante possible : procédure SS4), gants isolants classe 0 EN 60903 et écran facial anti-arc (véhicules électriques et hybrides, selon habilitation NF C18-550), vêtements de travail manches longues entretenus par l'employeur, chaussures de sécurité S3 antidérapantes, genouillères et casquette anti-heurt (travail sous véhicule), crème de soin des mains (en complément, pas un EPI)",
+      "epi": "Gants nitrile EN ISO 374 (jetables pour la vidange, réutilisables à manchettes longues pour le dégraissage), gants de manutention anti-coupure EN 388, lunettes à protections latérales EN 166 (visière si risque de projection), protections auditives (clé à chocs, meulage, essais moteur) EN 352, masque FFP3 ou P3 si poussières de freins ou d'embrayages anciens (amiante possible : procédure SS4) EN 149 / EN 143, gants isolants classe 0 EN 60903 et écran facial anti-arc (véhicules électriques et hybrides, selon habilitation NF C18-550), vêtements de travail manches longues entretenus par l'employeur, chaussures de sécurité S3 antidérapantes EN ISO 20345, genouillères et casquette anti-heurt (travail sous véhicule) EN 812 / EN 14404, crème de soin des mains (en complément, pas un EPI)",
       "epc": "Aspiration des gaz d'échappement à la source avec rejet extérieur (dès que le moteur tourne), ventilation générale de l'atelier, substitution des produits CMR (vérifier les FDS), fontaine de dégraissage biologique (plutôt que solvants), récupérateur d'huile de vidange, bacs de rétention et absorbants, nettoyage des freins par aspiration ou voie humide (ni soufflette ni balayage à sec), pont élévateur vérifié périodiquement, chandelles et cric rouleur, aides à la manutention (chèvre d'atelier, lève-roue, chariot de visite), véhicules électriques et hybrides (zone balisée, consignation, outillage isolé), lavabo avec eau chaude et savon doux (interdiction de se laver les mains au solvant ou au carburant), stockage ventilé des huiles et filtres usagés, chiffons souillés en bac fermé, sols propres et antidérapants",
       "ref": "R.4412-60 ; arrêté 26/10/2020 (huiles moteur usagées, gaz d'échappement diesel) ; INRS ED 6282, FAR 2 ; NF C18-550 (véhicules électriques)",
       "categories": [
@@ -1174,7 +1174,7 @@
       "code_naf_lettre": "G",
       "suivi": "SIR",
       "risques": "CMR (isocyanates - asthme professionnel, solvants), bruit, biomécanique",
-      "epi": "Masque à adduction d'air ou cagoule ventilée pour la pulvérisation (isocyanates), APR à filtres A2P3 pour la préparation, masque FFP3 ou P3 pour le ponçage, gants nitrile EN ISO 374, combinaison type 5/6 jetable, lunettes EN 166, protections auditives EN 352 (ponçage, débosselage), chaussures de sécurité S3 EN ISO 20345",
+      "epi": "Masque à adduction d'air ou cagoule ventilée pour la pulvérisation (isocyanates) EN 14594 / EN 12941, APR à filtres A2P3 pour la préparation EN 14387, masque FFP3 ou P3 pour le ponçage EN 149 / EN 143, gants nitrile EN ISO 374, combinaison type 5/6 jetable EN ISO 13982-1, lunettes EN 166, protections auditives EN 352 (ponçage, débosselage), chaussures de sécurité S3 EN ISO 20345",
       "epc": "Cabine de peinture ventilée et filtrée (vérifiée périodiquement), aire de préparation ventilée, ponceuses avec aspiration intégrée, peintures hydrodiluables, laveur de pistolets fermé, aspiration des fumées de soudage, stockage ventilé des produits et chiffons souillés en bac fermé",
       "ref": "R.4412-60 ; Tableau MP 62 isocyanates",
       "categories": [
@@ -1214,7 +1214,7 @@
       "code_naf_lettre": "G",
       "suivi": "SIA",
       "risques": "Sensibilisant respiratoire (poussières de farine, enzymes, contaminants : acariens, moisissures — rhinite et asthme du boulanger, non classé CMR), horaires de nuit, thermique, biomécanique. ⚠️ SIA si statut de travailleur de nuit (L.3122-5) ; sinon SI. SIR si un apprenti mineur utilise sur dérogation des machines réglementées (R.4153-40).",
-      "epi": "Masque FFP2 lors des tâches très émissives (versement des sacs, nettoyage), gants ou manchettes anti-chaleur EN 407 pour l'enfournement, chaussures de sécurité antidérapantes EN ISO 20345, gants de manutention EN 388 (sacs, plaques), tablier",
+      "epi": "Masque FFP2 lors des tâches très émissives (versement des sacs, nettoyage) EN 149, gants ou manchettes anti-chaleur EN 407 pour l'enfournement, chaussures de sécurité antidérapantes EN ISO 20345, gants de manutention EN 388 (sacs, plaques), tablier",
       "epc": "Pétrin à couvercle et démarrage en petite vitesse, farine versée doucement et à faible hauteur, farine de fleurage peu émissive ou diviseuse à l'huile, nettoyage par aspiration (ni balayage à sec ni soufflette), aspiration à la source et ventilation du fournil, sacs de 25 kg maximum avec chariot ou silo, enfourneur mécanique et hotte au-dessus du four, protecteurs sur les machines (façonneuse, laminoir, trancheuse), organisation du travail de nuit (pauses et repos), dépistage précoce de la rhinite par le service de santé au travail",
       "ref": "Tableau MP 66 (RG) / 45 (RA) ; L.3122-5 et R.4624-17 (travail de nuit)",
       "categories": [
@@ -1235,7 +1235,7 @@
       "code_naf_lettre": "G",
       "suivi": "SI",
       "risques": "Coupures (couteaux, écailleuse, arêtes), froid et humidité (glace, chambre froide), TMS (filetage répétitif), chute de plain-pied (sols mouillés), biologique (érysipéloïde, infection des plaies par piqûre d'arête), allergies et dermatoses",
-      "epi": "Gant anti-coupure EN 388 (ou cotte de mailles EN 1082-1), gants étanches doublés contre le froid (EN 511, EN ISO 374), tablier imperméable, bottes de sécurité antidérapantes, vêtements chauds EN 14058 en chambre froide",
+      "epi": "Gant anti-coupure EN 388 (ou cotte de mailles EN 1082-1), gants étanches doublés contre le froid (EN 511, EN ISO 374), tablier imperméable, bottes de sécurité antidérapantes EN ISO 20345, vêtements chauds EN 14058 en chambre froide",
       "epc": "Sols antidérapants et évacuation de l'eau, glace manipulée avec pelle et bacs sur chariot, plans de travail à hauteur adaptée, couteaux affûtés régulièrement, chambre froide ouvrable de l'intérieur avec alarme, point d'eau pour le lavage et la désinfection des plaies",
       "ref": "Tableau MP 57 (TMS), 88 (érysipéloïde)",
       "categories": [
@@ -1254,7 +1254,7 @@
       "code_naf_lettre": "H",
       "suivi": "SI",
       "risques": "Conduite (fatigue, vigilance), postures, isolement, biomécanique (chargement), accident route. ⚠️ Conduite routière : pas de SIR (non listée au R.4624-23) ; l'aptitude à la conduite relève du contrôle médical du permis C/D. Si autorisation de conduite d'engins (hayon, chariot) : attestation d'absence de contre-indication valable 5 ans (décret 2025-355).",
-      "epi": "Gilet HV, gants, chaussures S3",
+      "epi": "Gilet HV EN ISO 20471, gants EN 388, chaussures S3 EN ISO 20345",
       "epc": "Cabine ergonomique, hayon élévateur, sangles, formation FIMO/FCO",
       "ref": "Arrêté FIMO/FCO ; décret 2025-355",
       "categories": [
@@ -1290,7 +1290,7 @@
       "code_naf_lettre": "H",
       "suivi": "SI",
       "risques": "Mécanique (chariot frontal, latéral, rétractable), vibrations corps entier (chariot à roues bandées), renversement (charge mal calée), écrasement (piéton), bruit, gaz échappement (chariot thermique en entrepôt = CMR). ⚠️ Si chariot thermique en zone fermée (CMR diesel CIRC 1) ou bruit cat 2 ≥ 87 dB ⇒ SIR maintenu. ⚠️ Visite par le médecin du travail tous les 5 ans, avec délivrance de l'attestation d'absence de contre-indication médicale (décret 2025-355 ; arrêté 26/09/2025).",
-      "epi": "Chaussures S3, gilet HV classe 2 mini, casque selon zone (port automatique en entrepôt à hauteur), protection auditive si > 80 dB",
+      "epi": "Chaussures S3 EN ISO 20345, gilet HV classe 2 mini EN ISO 20471, casque selon zone (port automatique en entrepôt à hauteur) EN 397, protection auditive si > 80 dB EN 352",
       "epc": "Allées matérialisées + sens de circulation, miroirs convexes intersections, alerte recul (sonore + visuelle), ceinture obligatoire, caméra recul, formation R489 CACES (renouvellement 5 ans), électrification du parc (suppression gaz échappement)",
       "ref": "Décret n°2025-355 du 18/04/2025 (entrée vigueur 01/10/2025) : sortie du SIR ; Attestation d'absence de contre-indications médicales valable 5 ans (Arrêté 26/09/2025) ; R489 CACES ; R.4323-56 autorisation de conduite ; R.4441 vibrations",
       "categories": [
@@ -1312,7 +1312,7 @@
       "code_naf_lettre": "H",
       "suivi": "SIR",
       "risques": "Chute en mer, mécanique, isolement, vibrations, climat, hyperbare possible (plongeurs bord). ⚠️ Marins : suivi par le service de santé des gens de mer (code des transports).",
-      "epi": "Gilet de sauvetage, casque, chaussures, harnais",
+      "epi": "Gilet de sauvetage EN ISO 12402, casque EN 397, chaussures EN ISO 20345, harnais EN 361",
       "epc": "Garde-corps, filets, MOB, canots",
       "ref": "Décret 2007-1227",
       "categories": [
@@ -1372,7 +1372,7 @@
       "code_naf_lettre": "H",
       "suivi": "SI",
       "risques": "Bruit cat. 2 (> 87 dB), biomécanique, météo, gaz échappement. ⚠️ SIR possible seulement si l'employeur inscrit le poste sur sa liste (R.4624-23 III), après avis du médecin du travail.",
-      "epi": "Casque antibruit ou bouchons EN 352 (obligatoires sur l'aire de trafic), gilet haute visibilité classe 3 EN ISO 20471, chaussures de sécurité S3 EN ISO 20345, gants de manutention EN 388, vêtements de pluie et de froid",
+      "epi": "Casque antibruit ou bouchons EN 352 (obligatoires sur l'aire de trafic), gilet haute visibilité classe 3 EN ISO 20471, chaussures de sécurité S3 EN ISO 20345, gants de manutention EN 388, vêtements de pluie et de froid EN 14058 / EN 343",
       "epc": "Tapis de chargement et convoyeurs dans les soutes, aides à la manutention des bagages (lève-bagages, bras manipulateur), limitation du poids des bagages et étiquetage « lourd », limitation du temps d'exposition au bruit et zones de repli, plan de circulation de l'aire de trafic",
       "ref": "R.4434-7 (bruit) ; R.4624-23 III si liste employeur",
       "categories": [
@@ -1407,7 +1407,7 @@
       "code_naf_lettre": "I",
       "suivi": "SI",
       "risques": "Thermique (brûlures, chaleur), mécanique (coupures), biomécanique (debout), horaires, glissades",
-      "epi": "Gant anti-coupure EN 388 sur la main qui ne tient pas le couteau, gants ou manchettes anti-chaleur EN 407, chaussures antidérapantes, tablier, gants nitrile EN ISO 374 pour les produits de nettoyage",
+      "epi": "Gant anti-coupure EN 388 sur la main qui ne tient pas le couteau, gants ou manchettes anti-chaleur EN 407, chaussures antidérapantes EN ISO 20347, tablier, gants nitrile EN ISO 374 pour les produits de nettoyage",
       "epc": "Hotte aspirante avec filtres nettoyés régulièrement, sols antidérapants et nettoyage immédiat des salissures, protecteurs sur les machines (trancheur, hachoir, batteur), plans de travail à hauteur adaptée, aides au transport des charges (chariots), climatisation ou ventilation de la cuisine, FDS des produits de nettoyage accessibles",
       "ref": "Tableau MP 79",
       "categories": [
@@ -1425,7 +1425,7 @@
       "code_naf_lettre": "I",
       "suivi": "SI",
       "risques": "Biomécanique (debout, port), horaires tardifs ou de nuit possibles, charge mentale, agression. ⚠️ SIA uniquement si statut de travailleur de nuit (L.3122-5 : ≥ 3 h entre 21h et 6h au moins 2 fois/semaine, ou 270 h sur 12 mois).",
-      "epi": "Chaussures antidérapantes",
+      "epi": "Chaussures antidérapantes EN ISO 20347",
       "epc": "Plateaux ergonomiques et chariots de service, sols antidérapants et signalisation du sol mouillé, limitation des allers-retours (desserte proche), pauses et repas organisés, formation à la gestion des conflits, procédure de fermeture tardive (pas de travail isolé)",
       "ref": "L.3122-1 nuit",
       "categories": [
@@ -1443,7 +1443,7 @@
       "code_naf_lettre": "I",
       "suivi": "SI",
       "risques": "Chimique (détergents, dermatoses), biomécanique, thermique, glissades",
-      "epi": "Gants nitrile EN ISO 374 à manchettes longues, tablier imperméable, chaussures antidérapantes, lunettes EN 166 pour les produits concentrés",
+      "epi": "Gants nitrile EN ISO 374 à manchettes longues, tablier imperméable, chaussures antidérapantes EN ISO 20347, lunettes EN 166 pour les produits concentrés",
       "epc": "Lave-vaisselle professionnel avec hotte d'extraction de buées, dosage automatique des produits, plonge à hauteur adaptée et bacs sur chariot, sols antidérapants et évacuation de l'eau, ventilation du local de plonge",
       "ref": "Tableau MP 65",
       "categories": [
@@ -1461,7 +1461,7 @@
       "code_naf_lettre": "I",
       "suivi": "SI",
       "risques": "Biomécanique (TMS, lombalgies), chimique (produits ménage), biologique grp 2 (linge souillé, sang/sécrétions occasionnels), postures",
-      "epi": "Gants nitrile EN ISO 374, gants anti-piqûre EN 388 pour vider les poubelles, blouse, chaussures antidérapantes",
+      "epi": "Gants nitrile EN ISO 374, gants anti-piqûre EN 388 pour vider les poubelles, blouse, chaussures antidérapantes EN ISO 20347",
       "epc": "Chariot ergonomique, lits sur roulettes ou rehausseurs, manches télescopiques, dosage automatique des produits, sacs de linge non surchargés et chariot de linge, temps par chambre réaliste, formation gestes et postures",
       "ref": "Tableau MP 57, 98",
       "categories": [
@@ -1607,7 +1607,7 @@
       "code_naf_lettre": "L",
       "suivi": "SI",
       "risques": "Biomécanique (sortie poubelles, ménage), chimique (entretien), agression, isolement",
-      "epi": "Gants nitrile EN ISO 374, gants anti-coupure EN 388 pour les poubelles, lunettes EN 166 selon les produits, chaussures antidérapantes",
+      "epi": "Gants nitrile EN ISO 374, gants anti-coupure EN 388 pour les poubelles, lunettes EN 166 selon les produits, chaussures antidérapantes EN ISO 20347",
       "epc": "Conteneurs à roulettes et rampes pour la sortie des poubelles, local technique aéré et produits moins dangereux, dosage automatique, dispositif d'alarme pour travailleur isolé, procédure en cas d'agression, formation au risque chimique",
       "ref": "—",
       "categories": [
@@ -1625,7 +1625,7 @@
       "code_naf_lettre": "M",
       "suivi": "SI",
       "risques": "Écran, postures, chantier ponctuel",
-      "epi": "Casque, chaussures S3 chantier",
+      "epi": "Casque EN 397, chaussures S3 chantier EN ISO 20345",
       "epc": "Poste ergonomique",
       "ref": "—",
       "categories": [
@@ -1659,7 +1659,7 @@
       "code_naf_lettre": "M",
       "suivi": "SIR",
       "risques": "Biologique grp 2-3 (zoonoses, rage, leptospirose, fièvre Q, brucellose), morsures, RI cat. B (RX radio animale), anesthésiques (N2O, halogénés), AES",
-      "epi": "Gants nitrile EN ISO 374, gants de fouille à manchettes longues (obstétrique et fouille rectale), gants anti-morsure et anti-griffure pour la contention, masque FFP2 (fièvre Q, psittacose, aérosols), lunettes ou visière EN 166, combinaison ou cotte et bottes en rurale, tablier plombé IEC 61331-3 et cache-thyroïde en radiologie, chaussures de sécurité en rurale",
+      "epi": "Gants nitrile EN ISO 374, gants de fouille à manchettes longues (obstétrique et fouille rectale) EN ISO 374, gants anti-morsure et anti-griffure pour la contention EN 388, masque FFP2 (fièvre Q, psittacose, aérosols) EN 149, lunettes ou visière EN 166, combinaison ou cotte et bottes en rurale EN ISO 20347, tablier plombé IEC 61331-3 et cache-thyroïde en radiologie, chaussures de sécurité en rurale EN ISO 20345",
       "epc": "Contention mécanique (cage, travail, couloir) ou sédation, radiologie sans maintien de l'animal par une personne (gouttières, sacs de sable), déclenchement à distance et zonage radiologique, dosimétrie selon le classement et conseiller en radioprotection, évacuation des gaz anesthésiques, hotte ou système clos pour les cytotoxiques vétérinaires, collecteur DASRI et protocole AES, vaccination contre la rage (pré-exposition) et le tétanos, conduite à tenir après morsure ou griffure affichée",
       "ref": "R.4421-3 ; R.4451-1 et s. (RI) ; Tableau MP 6, 7, 24, 53, 56, 86, 87",
       "categories": [
@@ -1696,7 +1696,7 @@
       "code_naf_lettre": "M",
       "suivi": "SIR",
       "risques": "Biologique 2-3 (sang, prélèvements TB, VHB, VHC), chimique, AES",
-      "epi": "Blouse, gants nitrile, lunettes, masque selon manip, surblouse",
+      "epi": "Blouse, gants nitrile EN ISO 374, lunettes EN 166, masque selon manip, surblouse",
       "epc": "PSM type II, sorbonne, conteneur DASRI, douche/lave-œil",
       "ref": "R.4421-3 ; Tableaux MP 40, 45",
       "categories": [
@@ -1715,7 +1715,7 @@
       "code_naf_lettre": "N",
       "suivi": "SI",
       "risques": "Chimique (détergents, désinfectants, dermatoses, mélanges dangereux javel + acide), TMS (gestes répétitifs, bras levés, essorage, aspirateurs dorsaux), biologique grp 2 (surfaces souillées, sanitaires, sang occasionnel), piqûres et coupures en vidant les poubelles, chute de plain-pied (sols mouillés) et de hauteur (vitres, escabeau), travail isolé, horaires décalés ou fractionnés, risque routier (plusieurs sites). ⚠️ SIA uniquement si statut de travailleur de nuit (L.3122-5). Biologique groupe 2 : SI selon la règle du service.",
-      "epi": "Gants nitrile EN ISO 374 à manchettes longues, gants anti-coupure et anti-piqûre EN 388 pour vider les poubelles, lunettes EN 166 en cas de projection ou de pulvérisation, chaussures antidérapantes, blouse ou tenue de travail entretenue par l'employeur",
+      "epi": "Gants nitrile EN ISO 374 à manchettes longues, gants anti-coupure et anti-piqûre EN 388 pour vider les poubelles, lunettes EN 166 en cas de projection ou de pulvérisation, chaussures antidérapantes EN ISO 20347, blouse ou tenue de travail entretenue par l'employeur",
       "epc": "Centrale de dilution ou doses prêtes à l'emploi, produits moins dangereux (sans CMR, écolabel) et nettoyage vapeur ou microfibre, interdiction des mélanges de produits et FDS accessibles, chariot ergonomique et manches télescopiques réglables, méthode de pré-imprégnation (moins d'essorage), autolaveuse pour les grandes surfaces, sacs poubelles jamais tassés à la main et collecteurs DASRI fermés en milieu de soins, signalisation du sol mouillé, perches pour les vitres et PIRL plutôt qu'escabeau, dispositif d'alarme pour travailleur isolé, horaires de jour en présence des occupants, organisation des déplacements entre sites",
       "ref": "Tableau MP 57, 65, 98 ; L.4121-1 (travail isolé, risque routier)",
       "categories": [
@@ -1808,7 +1808,7 @@
       "code_naf_lettre": "O",
       "suivi": "SIR",
       "risques": "Agression et violences, port et usage d'arme, bruit et plomb lors des séances de tir, biologique (AES lors des fouilles et interpellations, morsures, crachats, tuberculose), chimique (gaz lacrymogènes), risque routier (contrôles, interventions urgentes), travail de nuit et horaires atypiques, TMS (port du gilet et du ceinturon, station debout, véhicule), intempéries, charge mentale et psychotraumatisme. ⚠️ Fonction publique : police municipale → fonction publique territoriale (décret 85-603, suivi possible par un SPSTI par convention) ; police nationale et gendarmerie → services médicaux propres. Les règles SI/SIA/SIR du Code du travail servent ici de repère.",
-      "epi": "Gilet pare-balles et pare-lames selon la mission, gants anti-coupure et anti-piqûre EN 388 pour les fouilles, gants nitrile EN ISO 374, masque FFP2 et lunettes EN 166 (crachats, tuberculose), protections auditives EN 352 au tir, casque et équipement de maintien de l'ordre, gilet haute visibilité EN ISO 20471 lors des contrôles routiers, masque respiratoire adapté en cas d'usage de gaz lacrymogènes, chaussures d'intervention antidérapantes",
+      "epi": "Gilet pare-balles et pare-lames selon la mission, gants anti-coupure et anti-piqûre EN 388 pour les fouilles, gants nitrile EN ISO 374, masque FFP2 et lunettes EN 166 (crachats, tuberculose), protections auditives EN 352 au tir, casque et équipement de maintien de l'ordre EN 397, gilet haute visibilité EN ISO 20471 lors des contrôles routiers, masque respiratoire adapté en cas d'usage de gaz lacrymogènes, chaussures d'intervention antidérapantes",
       "epc": "Stand de tir ventilé et munitions sans plomb (nettoyage à l'humide), interventions à plusieurs avec liaison radio, véhicule équipé (cloison de séparation), formation aux techniques d'intervention et aux gestes de sécurité, protocole AES et vaccination contre l'hépatite B, collecteur d'aiguilles pour les fouilles, signalisation sécurisée des contrôles routiers (cônes, gyrophares), gilet porte-équipements pour soulager le dos, organisation du travail de nuit et rotations, débriefing et soutien psychologique après un événement traumatique",
       "ref": "Décret 85-603 (fonction publique territoriale) ; R.4412-160 (plomb au tir) ; L.3122-5 (nuit) ; Tableau RG 1 (plomb), 42 (bruit)",
       "categories": [
@@ -1833,7 +1833,7 @@
       "code_naf_lettre": "O",
       "suivi": "SIR",
       "risques": "Fumées d'incendie (classées cancérogènes groupe 1 par le CIRC en 2022 ; contiennent des CMR réglementaires comme le benzène et les HAP), thermique, biologique 2-3 (secours à personne), chute, charge physique, RPS et psychotraumatisme. ⚠️ Fonction publique territoriale (SDIS) : service de santé et de secours médical propre ; les volontaires ne sont pas salariés.",
-      "epi": "ARI, tenue feu F1 ignifugée, gants Kevlar, casque F1, bottes",
+      "epi": "ARI EN 137, tenue feu F1 ignifugée EN 469, gants Kevlar EN 659, casque F1 EN 443, bottes EN 15090",
       "epc": "Engins et VSAV équipés, décontamination des équipements au retour d'intervention (zone sale et zone propre), lavage des tenues par le service, douche dans l'heure qui suit l'intervention, débriefing et soutien psychologique, entraînement physique encadré",
       "ref": "R.4412-60 (benzène, HAP) ; CIRC 2022 ; arrêté 6/05/2000 (aptitude SPP)",
       "categories": [
@@ -1853,7 +1853,7 @@
       "code_naf_lettre": "O",
       "suivi": "SIR",
       "risques": "Agression, biologique 3 (AES, TB), travail de nuit, charge mentale, psychotraumatisme",
-      "epi": "Gilet pare-coups, gants anti-coupure et anti-piqûre EN 388 pour les fouilles, gants nitrile EN ISO 374, masque FFP2 (tuberculose)",
+      "epi": "Gilet pare-coups, gants anti-coupure et anti-piqûre EN 388 pour les fouilles, gants nitrile EN ISO 374, masque FFP2 (tuberculose) EN 149",
       "epc": "Vidéoprotection et alarmes portatives, collecteur d'aiguilles pour les fouilles, protocole AES et vaccination contre l'hépatite B, organisation du travail de nuit, soutien psychologique après agression",
       "ref": "Fonction publique d'État (administration pénitentiaire) ; L.3122-1 (nuit) ; R.4421-3",
       "categories": [
@@ -1912,7 +1912,7 @@
       "code_naf_lettre": "P",
       "suivi": "SIR",
       "risques": "CMR (manipulations), biologique grp 2-3 selon TP (microbiologie, biotech), chimique, mécanique",
-      "epi": "Blouse, gants, lunettes, masque selon TP",
+      "epi": "Blouse, gants EN ISO 374, lunettes EN 166, masque selon TP",
       "epc": "Sorbonne, PSM, ventilation labo",
       "ref": "R.4412-60",
       "categories": [
@@ -1950,7 +1950,7 @@
       "code_naf_lettre": "Q",
       "suivi": "SIR",
       "risques": "Biologique grp 3 (TB, VIH, VHB, VHC, COVID), CMR (cytotox, anesthésiques), RI cat. B principalement (cat. A pour radiologie interventionnelle, médecine nucléaire, curiethérapie), RPS, AES, charge mentale, gardes",
-      "epi": "Gants nitrile, masque chir/FFP2/FFP3, blouse, lunettes/visière, tablier plombé selon",
+      "epi": "Gants nitrile EN ISO 374, masque chir/FFP2/FFP3 EN 149 (le masque chirurgical est un dispositif médical, pas un EPI), blouse, lunettes/visière EN 166, tablier plombé selon IEC 61331-3",
       "epc": "PSM, ventilation, conteneur DASRI, dispositifs sécurité aiguilles",
       "ref": "R.4421-3 ; R.4451-1",
       "categories": [
@@ -1973,7 +1973,7 @@
       "code_naf_lettre": "Q",
       "suivi": "SIR",
       "risques": "Biologique 2-3 (AES, BMR, TB), CMR (cytotox), biomécanique, RPS, travail de nuit",
-      "epi": "Gants nitrile non poudrés EN ISO 374, gants testés contre les cytotoxiques et surblouse imperméable pour leur administration et leur élimination, masque chirurgical (FFP2 en cas de tuberculose ou de risque d'aérosols), lunettes ou visière EN 166 en cas de projection, surblouse ou tablier à usage unique, chaussures fermées antidérapantes",
+      "epi": "Gants nitrile non poudrés EN ISO 374, gants testés contre les cytotoxiques et surblouse imperméable pour leur administration et leur élimination, masque chirurgical (FFP2 en cas de tuberculose ou de risque d'aérosols) EN 149 (le masque chirurgical est un dispositif médical, pas un EPI), lunettes ou visière EN 166 en cas de projection, surblouse ou tablier à usage unique, chaussures fermées antidérapantes EN ISO 20347",
       "epc": "Dispositifs médicaux sécurisés, collecteur DASRI au plus près du soin, solution hydroalcoolique au point de soin, protocole AES affiché et connu, préparation centralisée des cytotoxiques (pharmacie) et systèmes clos d'administration, chambre en pression négative ou ventilée pour la tuberculose, lève-personne et verticalisateur, draps de glisse et lits à hauteur variable, vaccination contre l'hépatite B (L.3111-4), organisation du travail de nuit (pauses et rotations)",
       "ref": "R.4421-3 ; R.4412-60 (cytotoxiques) ; L.3111-4 ; Tableau MP 40, 45, 57, 76, 98",
       "categories": [
@@ -1995,7 +1995,7 @@
       "code_naf_lettre": "Q",
       "suivi": "SIR",
       "risques": "Biologique grp 3 (AES, VHB, VHC, VIH, TB), RI cat. B per-opératoire principalement (cat. A en orthopédie, vasculaire, neurochirurgie avec radioscopie prolongée), CMR (formaldéhyde, anesthésiques), RPS, postures, gardes",
-      "epi": "Double gantage stérile EN ISO 374 (orthopédie et actes à risque de coupure), masque chirurgical (FFP2 en cas de fumées chirurgicales ou de risque infectieux aéroporté), lunettes ou visière EN 166 anti-projection, tablier plombé IEC 61331-3 et cache-thyroïde en radioscopie, lunettes plombées en radioscopie prolongée, sabots ou chaussures antidérapantes",
+      "epi": "Double gantage stérile EN ISO 374 (orthopédie et actes à risque de coupure), masque chirurgical (FFP2 en cas de fumées chirurgicales ou de risque infectieux aéroporté) EN 149 (le masque chirurgical est un dispositif médical, pas un EPI), lunettes ou visière EN 166 anti-projection, tablier plombé IEC 61331-3 et cache-thyroïde en radioscopie, lunettes plombées en radioscopie prolongée, sabots ou chaussures antidérapantes EN ISO 20347",
       "epc": "Évacuateur de fumées chirurgicales (bistouri électrique et laser), ventilation du bloc à flux laminaire, instruments sécurisés et transfert par plateau neutre (sans main à main), formol en pots préremplis ou système clos sous captage, paravents plombés mobiles et zonage radiologique, dosimétrie passive et opérationnelle en zone contrôlée, conseiller en radioprotection et formation tous les 3 ans, tables et éclairages réglables et tapis anti-fatigue, protocole AES et vaccination contre l'hépatite B",
       "ref": "R.4451-1 et s. (RI) ; R.4421-3 ; R.4412-60 (formaldéhyde) ; Tableau MP 6, 43, 45, 76",
       "categories": [
@@ -2020,7 +2020,7 @@
       "code_naf_lettre": "Q",
       "suivi": "SIR",
       "risques": "Chimique (gaz halogénés, N2O : vigilance reproduction et grossesse), biologique grp 3 (AES, VIH, VHB, VHC en induction), AES, RI cat. B per-opératoire (radio peropératoire), RPS, gardes",
-      "epi": "Gants nitrile non poudrés EN ISO 374, masque chirurgical (FFP2 lors de l'intubation en cas de risque infectieux aéroporté), lunettes ou visière EN 166 anti-projection, tablier plombé IEC 61331-3 et cache-thyroïde en radioscopie, chaussures antidérapantes",
+      "epi": "Gants nitrile non poudrés EN ISO 374, masque chirurgical (FFP2 lors de l'intubation en cas de risque infectieux aéroporté) EN 149 (le masque chirurgical est un dispositif médical, pas un EPI), lunettes ou visière EN 166 anti-projection, tablier plombé IEC 61331-3 et cache-thyroïde en radioscopie, chaussures antidérapantes EN ISO 20347",
       "epc": "Système d'évacuation des gaz anesthésiques (SEGA), ventilation de la salle avec renouvellement d'air suffisant, contrôle de l'étanchéité des circuits et des ballons, anesthésie intraveineuse ou locorégionale quand c'est possible, dispositifs médicaux sécurisés et collecteur DASRI, paravents plombés et dosimétrie selon le classement, protocole AES et vaccination contre l'hépatite B, organisation des gardes (repos de sécurité)",
       "ref": "R.4421-3 (biologique) ; R.4451-1 (RI) ; ED 6259",
       "categories": [
@@ -2042,7 +2042,7 @@
       "code_naf_lettre": "Q",
       "suivi": "SIR",
       "risques": "Biologique groupes 3-4 (AES : VHB, VHC, VIH ; tuberculose), biomécanique (manutention patient), RPS, charge mentale, agression",
-      "epi": "Gants nitrile non poudrés EN ISO 374, masque chirurgical (FFP2 en cas de risque d'aérosols), lunettes de protection en cas de projection, surblouse ou tablier imperméable, chaussures fermées antidérapantes",
+      "epi": "Gants nitrile non poudrés EN ISO 374, masque chirurgical (FFP2 en cas de risque d'aérosols) EN 149 (le masque chirurgical est un dispositif médical, pas un EPI), lunettes de protection en cas de projection EN 166, surblouse ou tablier imperméable, chaussures fermées antidérapantes EN ISO 20347",
       "epc": "Aides au transfert lit-fauteuil (planche de transfert, disque pivotant, guidon de transfert, ceinture de transfert), draps de glisse et gants de glisse pour les remontées au lit, verticalisateur, lève-personne (y compris pour relever une personne au sol), chaise de relevage motorisée type Raizer pour relever une personne tombée (après évaluation : pas de traumatisme suspecté), lits à hauteur variable, dispositifs médicaux sécurisés et collecteurs DASRI à proximité, solution hydroalcoolique au point de soin, protocole AES affiché et connu, vaccination contre l'hépatite B, formation PRAP 2S ou ALM, effectifs et organisation adaptés à la charge de travail",
       "ref": "R.4624-23 I (agents biologiques 3-4) ; R.4421-3 ; Tableau MP 98 lombalgies",
       "categories": [
@@ -2082,7 +2082,7 @@
       "code_naf_lettre": "Q",
       "suivi": "SIR",
       "risques": "Biologique 2-3 (AES, VIH, hépatites), charge mentale, gardes",
-      "epi": "Double gantage EN ISO 374 lors des accouchements, masque chirurgical, lunettes ou visière EN 166 anti-projection, tablier imperméable et surblouse",
+      "epi": "Double gantage EN ISO 374 lors des accouchements, masque chirurgical (dispositif médical, pas un EPI), lunettes ou visière EN 166 anti-projection, tablier imperméable et surblouse",
       "epc": "Dispositifs médicaux sécurisés et collecteurs DASRI, protocole AES, vaccination contre l'hépatite B, lits d'accouchement à hauteur variable, organisation des gardes (repos de sécurité)",
       "ref": "R.4421-3",
       "categories": [
@@ -2102,7 +2102,7 @@
       "code_naf_lettre": "Q",
       "suivi": "SIR",
       "risques": "Rayonnements ionisants cat. A ou B selon poste (scanner, radio conventionnelle = cat. B ; radiologie interventionnelle, médecine nucléaire = cat. A), biologique grp 2 (contact patient en imagerie), AES rare lors d'injection produits de contraste, charge mentale (urgences)",
-      "epi": "Tablier plombé 0,35 mm Pb min, cache-thyroïde, lunettes plombées, gants nitrile, dosimètre passif + opérationnel obligatoire",
+      "epi": "Tablier plombé 0 IEC 61331-3, 35 mm Pb min, cache-thyroïde, lunettes plombées IEC 61331-3 / EN 166, gants nitrile EN ISO 374, dosimètre passif + opérationnel obligatoire",
       "epc": "Pupitre plombé, paravents mobiles, salle blindée, dosimétrie ambiance, classification de zone (surveillée/contrôlée)",
       "ref": "R.4451-1 à R.4451-135 ; Arrêté zonage 15/05/2006 ; PCR/Conseiller en radioprotection ; CEFRI",
       "categories": [
@@ -2123,7 +2123,7 @@
       "code_naf_lettre": "Q",
       "suivi": "SIR",
       "risques": "CMR cytotoxiques (cancérogène, mutagène, reprotoxique - hormones, antinéoplasiques, immunosuppresseurs) ; Biologique cat 3 (SARS-CoV-2, VHB, VHC, VIH, TB, virus grippal pandémique) lors des actes vaccinaux et conciliation médicamenteuse en chambre patient ; AES lors de la vaccination (aiguille) et reconstitution ; charge mentale (responsabilité libération de lots, garde PUI)",
-      "epi": "UPCO chimio : Double gants nitrile (changés 30 min), combinaison étanche manches longues type 4-5, masque P3, lunettes étanches, surchaussures, cagoule. Vaccination/dispensation : gants nitrile, masque chirurgical type IIR (FFP2 si patient COVID/TB suspecté), blouse à manches longues, lunettes selon AES. Obligations vaccinales personnelles : DTP-Polio + Hépatite B (Art. L.3111-4 CSP) ; recommandées : grippe annuelle, COVID-19, ROR, varicelle, coqueluche dTcaP (rappel 25-65 ans)",
+      "epi": "UPCO chimio : Double gants nitrile (changés 30 min) EN ISO 374, combinaison étanche manches longues type 4-5 EN 14605, masque P3 EN 143, lunettes étanches EN 166, surchaussures, cagoule. Vaccination/dispensation : gants nitrile EN ISO 374, masque chirurgical type IIR (FFP2 si patient COVID/TB suspecté) EN 149 (le masque chirurgical est un dispositif médical, pas un EPI), blouse à manches longues, lunettes selon AES. Obligations vaccinales personnelles : DTP-Polio + Hépatite B (Art. L.3111-4 CSP) EN 166, recommandées : grippe annuelle, COVID-19, ROR, varicelle, coqueluche dTcaP (rappel 25-65 ans)",
       "epc": "UPCO : Isolateur en dépression (priorité) ou PSM type III, ventilation à dépression, kit déversement cytotoxique, transfert sécurisé CSTD (Closed System Transfer Device - obligatoire INRS ED 6253), double emballage. Vaccination : local dédié avec point d'eau, conteneur DASRI piquants, kit anaphylaxie (adrénaline IM 0,3 mg + BAVU), affichage CAT urgence",
       "ref": "R.4412-60 (CMR) ; R.4421-3 (agents biologiques) ; INRS ED 6253 cytotoxiques ; Décret n° 2023-736 du 08/08/2023 et Arrêté 08/08/2023 (compétences vaccinales pharmaciens PUI - vaccins grippe, COVID-19, calendrier vaccinal complet ≥ 11 ans) ; Art. L.3111-4 CSP obligation vaccinale ; Tableaux MP 40 (hépatites), 45 (VHB/VHC), 76 (leptospirose)",
       "categories": [
@@ -2163,7 +2163,7 @@
       "code_naf_lettre": "Q",
       "suivi": "SIR",
       "risques": "Biologique grp 2-3 (AES, hépatites VHB/VHC, aérosols de soins), chimique (mercure lors de la dépose d'amalgames, résines et méthacrylates allergisants, désinfectants), RI cat. B selon classement (RX intra-oraux, panoramiques, cone beam), bruit (turbines, aspiration), TMS (postures statiques, cou et dos fléchis)",
-      "epi": "Gants nitrile non poudrés EN ISO 374 (jamais en latex poudré), gants épais de ménage pour le nettoyage des instruments, masque chirurgical (FFP2 pour les actes générant des aérosols en contexte infectieux), lunettes ou visière EN 166 anti-projection, surblouse à usage unique",
+      "epi": "Gants nitrile non poudrés EN ISO 374 (jamais en latex poudré), gants épais de ménage pour le nettoyage des instruments EN ISO 374, masque chirurgical (FFP2 pour les actes générant des aérosols en contexte infectieux) EN 149 (le masque chirurgical est un dispositif médical, pas un EPI), lunettes ou visière EN 166 anti-projection, surblouse à usage unique",
       "epc": "Aspiration chirurgicale à haut débit et digue, stérilisation en marche en avant (laveur-désinfecteur et autoclave), instruments sécurisés et collecteur DASRI au fauteuil, ventilation du cabinet et de la salle de stérilisation, dépose d'amalgames sous aspiration renforcée et séparateur d'amalgame, radiographie déclenchée à distance (2 m minimum) ou derrière un écran sans maintien du capteur, conseiller en radioprotection et vérification des générateurs, travail à quatre mains avec tabouret selle et aides optiques, protocole AES et vaccination contre l'hépatite B",
       "ref": "R.4421-3 ; R.4451-1 et s. (RI) ; règlement UE 2024/1849 (amalgame dentaire interdit depuis le 01/01/2025 sauf besoin médical) ; Tableau MP 2, 45, 57, 65, 66",
       "categories": [
@@ -2185,7 +2185,7 @@
       "code_naf_lettre": "Q",
       "suivi": "SIR",
       "risques": "Manutention des patients (transferts, poussée de brancards et de lits), TMS (dos, épaules), marche prolongée, biologique groupes 2-3 (contact patients, BMR, tuberculose, virus respiratoires, AES rares avec les DASRI), chute de plain-pied, agressivité de patients ou d'accompagnants, travail de nuit et week-ends, charge mentale (urgences, enchaînement des transports)",
-      "epi": "Gants nitrile non poudrés EN ISO 374, masque chirurgical (FFP2 pour les patients en précautions air ou tuberculose), surblouse ou tablier pour les précautions contact, lunettes EN 166 en cas de risque de projection, chaussures fermées antidérapantes",
+      "epi": "Gants nitrile non poudrés EN ISO 374, masque chirurgical (FFP2 pour les patients en précautions air ou tuberculose) EN 149 (le masque chirurgical est un dispositif médical, pas un EPI), surblouse ou tablier pour les précautions contact, lunettes EN 166 en cas de risque de projection, chaussures fermées antidérapantes EN ISO 20347",
       "epc": "Brancards et lits à hauteur variable, pousse-lits ou brancards motorisés, aides au transfert lit-fauteuil (planche de transfert, disque pivotant, guidon de transfert, ceinture de transfert), draps de glisse et gants de glisse pour les remontées au lit, verticalisateur, lève-personne (y compris pour relever une personne au sol), chaise de relevage motorisée type Raizer pour relever une personne tombée (après évaluation : pas de traumatisme suspecté), transport à deux pour les patients lourds ou dépendants, portes automatiques et ascenseurs dédiés, régulation des transports (logiciel) pour éviter les urgences en cascade, signalisation des précautions complémentaires (contact ou air) avant le transport, solution hydroalcoolique et bionettoyage des brancards, procédure en cas d'agressivité, vaccination contre l'hépatite B et formation PRAP 2S ou ALM, organisation du travail de nuit (pauses et rotations)",
       "ref": "R.4541-1 et s. (manutention) ; R.4421-3 (biologique) ; L.3111-4 (hépatite B) ; Tableau MP 40, 57, 98",
       "categories": [
@@ -2205,7 +2205,7 @@
       "code_naf_lettre": "Q",
       "suivi": "SIR",
       "risques": "CMR (oxyde d'éthylène, peroxyde d'hydrogène, formol), biologique grp 3 (DM contaminés avant traitement : VHB, VHC, prion résiduel), thermique",
-      "epi": "Combinaison, gants nitrile résistants chaleur, masque ABEK-P3, lunettes",
+      "epi": "Combinaison, gants nitrile résistants chaleur EN 407 / EN ISO 374, masque ABEK-P3 EN 14387 / EN 143, lunettes EN 166",
       "epc": "Ventilation à dépression, isolateur, autoclave normes",
       "ref": "R.4412-60",
       "categories": [
@@ -2225,7 +2225,7 @@
       "code_naf_lettre": "Q",
       "suivi": "SIR",
       "risques": "Biologique 2-3, biomécanique (brancard), conduite, AES, RPS, agression",
-      "epi": "Gants nitrile non poudrés EN ISO 374, masque chirurgical (FFP2 en cas de tuberculose ou de risque d'aérosols), lunettes ou visière EN 166 en cas de projection, surblouse ou tablier imperméable à usage unique, gants anti-coupure EN 388 lors des interventions sur accident (verre et tôle), vêtements haute visibilité EN ISO 20471 sur la voie publique, chaussures de sécurité antidérapantes",
+      "epi": "Gants nitrile non poudrés EN ISO 374, masque chirurgical (FFP2 en cas de tuberculose ou de risque d'aérosols) EN 149 (le masque chirurgical est un dispositif médical, pas un EPI), lunettes ou visière EN 166 en cas de projection, surblouse ou tablier imperméable à usage unique, gants anti-coupure EN 388 lors des interventions sur accident (verre et tôle), vêtements haute visibilité EN ISO 20471 sur la voie publique, chaussures de sécurité antidérapantes EN ISO 20345",
       "epc": "Brancard à hauteur variable ou motorisé, chaise portoir à chenilles, aides au transfert (planche et drap de glisse), dispositifs médicaux sécurisés et collecteur DASRI fixé dans le véhicule, solution hydroalcoolique dans la cellule sanitaire, protocole de bionettoyage du véhicule entre deux patients, protocole AES et vaccination contre l'hépatite B (L.3111-4), procédure en cas d'agression et moyen d'alerte, formation PRAP et conduite en urgence",
       "ref": "R.4421-3 ; L.3111-4 (hépatite B) ; R.221-10 code de la route (aptitude médicale à la conduite d'ambulance) ; Tableau MP 57, 76, 98",
       "categories": [
@@ -2247,7 +2247,7 @@
       "code_naf_lettre": "Q",
       "suivi": "SIR",
       "risques": "Chimique (détergents, javel), biologique grp 2-3 (surfaces souillées, DASRI, AES occasionnel), biomécanique, AES occasionnel",
-      "epi": "Gants nitrile EN ISO 374 à manchettes longues, gants anti-piqûre EN 388 pour les déchets, blouse ou tablier, masque chirurgical selon les précautions, lunettes EN 166 en cas de projection, chaussures antidérapantes",
+      "epi": "Gants nitrile EN ISO 374 à manchettes longues, gants anti-piqûre EN 388 pour les déchets, blouse ou tablier, masque chirurgical selon les précautions (dispositif médical, pas un EPI), lunettes EN 166 en cas de projection, chaussures antidérapantes EN ISO 20347",
       "epc": "Chariots ergonomiques, dosage automatique des produits, pré-imprégnation et microfibre, collecteurs DASRI fermés, sacs jamais tassés à la main, protocole AES et vaccination contre l'hépatite B, lève-personne et draps de glisse pour l'aide aux soins",
       "ref": "Tableau MP 65",
       "categories": [
@@ -2321,7 +2321,7 @@
       "code_naf_lettre": "Q",
       "suivi": "SIR",
       "risques": "CMR (formaldéhyde - cancérogène 1B), biologique 3 (corps), charge mentale, biomécanique",
-      "epi": "Masque ABEK-P3 ou ventilé, gants nitrile double, combinaison, lunettes",
+      "epi": "Masque ABEK-P3 ou ventilé EN 12941 / EN 14387 / EN 143, gants nitrile double EN ISO 374, combinaison, lunettes EN 166",
       "epc": "Ventilation locale à dépression, captage à la source, locaux dédiés",
       "ref": "R.4412-60 (formaldéhyde)",
       "categories": [
@@ -2342,7 +2342,7 @@
       "code_naf_lettre": "R",
       "suivi": "SI",
       "risques": "Bruit cat. 2 (> 100 dB), TMS (instrument), RPS. ⚠️ SIR possible seulement si l'employeur inscrit le poste sur sa liste (R.4624-23 III), après avis du médecin du travail.",
-      "epi": "Protections auditives sur-mesure type filtre musicien (ER, etc.)",
+      "epi": "Protections auditives sur-mesure type filtre musicien (ER, etc.) EN 352",
       "epc": "Écrans acoustiques sur scène, limitation dB",
       "ref": "R.4434-7 ; Décret 2017-1244",
       "categories": [
@@ -2379,7 +2379,7 @@
       "code_naf_lettre": "R",
       "suivi": "SI",
       "risques": "Froid extrême, chute, biomécanique (secours), UV, isolement, avalanche. ⚠️ SIR si montage/démontage d'échafaudages (R.4624-23 I) ou si le poste figure sur la liste employeur (R.4624-23 III).",
-      "epi": "Vêtement isolant, harnais, casque, ARVA, sonde, pelle",
+      "epi": "Vêtement isolant, harnais EN 361, casque EN 1077, ARVA, sonde, pelle",
       "epc": "Formation, équipement secours, communication",
       "ref": "R.4323-58 et s.",
       "categories": [
@@ -2398,7 +2398,7 @@
       "code_naf_lettre": "R",
       "suivi": "SI",
       "risques": "Chute, mécanique (chocs, blessures), pyrotechnie. ⚠️ SIR si montage/démontage d'échafaudages (R.4624-23 I) ou si le poste figure sur la liste employeur (R.4624-23 III).",
-      "epi": "Harnais, protections selon scène (genouillères, plastrons), casque",
+      "epi": "Harnais EN 361, protections selon scène (genouillères, plastrons), casque",
       "epc": "Matelas, filets, doublage sécurisé",
       "ref": "—",
       "categories": [
@@ -2415,7 +2415,7 @@
       "code_naf_lettre": "S",
       "suivi": "SI",
       "risques": "Sensibilisants (PPD - paraphénylènediamine, persulfates : eczéma, rhinite, asthme — non classés CMR), biomécanique (bras levés), station debout, dermatoses. Rappel antériorité : tracer dans le DMST les expositions passées (anciennes colorations, produits aujourd'hui interdits) ; repasser en SIR si une FDS actuelle mentionne un CMR 1A/1B (R.4412-60).",
-      "epi": "Gants nitrile EN ISO 374 (jamais en latex), masque FFP2 lors du mélange de poudres décolorantes, tablier",
+      "epi": "Gants nitrile EN ISO 374 (jamais en latex), masque FFP2 lors du mélange de poudres décolorantes EN 149, tablier",
       "epc": "Ventilation et captage au poste de préparation des colorations, produits en crème ou en pâte plutôt qu'en poudre, bacs à shampooing réglables, sièges clients à hauteur variable, tabourets assis-debout, pauses et alternance des tâches",
       "ref": "Tableaux MP 65, 66",
       "categories": [
@@ -2451,7 +2451,7 @@
       "code_naf_lettre": "S",
       "suivi": "SI",
       "risques": "Sensibilisants (méthacrylates : eczéma, asthme professionnel — non classés CMR), solvants, biologique. Rappel antériorité : le formaldéhyde (Carc. 1B) était présent dans d'anciens durcisseurs — tracer ces expositions dans le DMST ; repasser en SIR si un produit actuel en contient (vérifier les FDS).",
-      "epi": "Masque ABEK-P2 (obligatoire), gants nitrile, lunettes, blouse",
+      "epi": "Masque ABEK-P2 (obligatoire) EN 14387 / EN 143, gants nitrile EN ISO 374, lunettes EN 166, blouse",
       "epc": "Aspiration à la source (obligatoire, table aspirante), ventilation forcée",
       "ref": "Tableaux MP 65, 66",
       "categories": [
@@ -2469,7 +2469,7 @@
       "code_naf_lettre": "S",
       "suivi": "SIR",
       "risques": "Biologique 2-3 (AES - VHB, VHC, VIH), chimique (encres), postures",
-      "epi": "Gants nitrile, masque chir, lunettes, blouse",
+      "epi": "Gants nitrile EN ISO 374, masque chir (dispositif médical, pas un EPI), lunettes EN 166, blouse",
       "epc": "Stérilisation matériel à usage unique, conteneur DASRI, point d'eau",
       "ref": "Arrêté 11/03/2009 ; R.4421-3",
       "categories": [
@@ -2489,7 +2489,7 @@
       "code_naf_lettre": "S",
       "suivi": "SI",
       "risques": "Biologique (allergies, zoonoses), morsures, biomécanique, bruit, dermatoses",
-      "epi": "Gants de protection contre les morsures et griffures, masque FFP2 (allergènes, poils), tablier imperméable, lunettes EN 166, protections auditives EN 352 (séchoirs)",
+      "epi": "Gants de protection contre les morsures et griffures EN 388, masque FFP2 (allergènes, poils) EN 149, tablier imperméable, lunettes EN 166, protections auditives EN 352 (séchoirs)",
       "epc": "Ventilation et captage des poils, tables et baignoires à hauteur variable, rampes ou élévateurs pour les gros chiens, muselières et contention adaptées, séchoirs moins bruyants, vaccination antitétanique et conduite à tenir après morsure",
       "ref": "Tableaux MP 45, 65",
       "categories": [
@@ -2526,7 +2526,7 @@
       "code_naf_lettre": "C",
       "suivi": "SIR",
       "risques": "Silice cristalline, émaux (oxydes métalliques, plomb dans les gammes anciennes), aérosols d'émaillage, TMS",
-      "epi": "APR FFP3 ou P3 (préparation des émaux et émaillage hors cabine), gants nitrile EN ISO 374, tablier imperméable, lunettes EN 166, chaussures de sécurité antidérapantes",
+      "epi": "APR FFP3 ou P3 (préparation des émaux et émaillage hors cabine) EN 149 / EN 143, gants nitrile EN ISO 374, tablier imperméable, lunettes EN 166, chaussures de sécurité antidérapantes EN ISO 20345",
       "epc": "Cabine d'émaillage ventilée (rideau d'eau ou filtration), émaillage au trempé plutôt qu'au pistolet quand c'est possible, émaux sans plomb (frittés), préparation des émaux en poudre sous captage, nettoyage à l'humide, lavabo et interdiction de manger ou fumer au poste, plombémie si des émaux au plomb sont encore utilisés, traçabilité des expositions CMR",
       "ref": "Arrêté du 26/10/2020 ; RG 1 (plomb), RG 25",
       "categories": [
@@ -2546,7 +2546,7 @@
       "code_naf_lettre": "C",
       "suivi": "SIR",
       "risques": "Chaleur radiante, rayonnement infrarouge (cataracte), silice et fibres céramiques réfractaires, manutention de plaques et cazettes, travail posté",
-      "epi": "Lunettes filtrantes IR EN 171, gants anti-chaleur EN 407, vêtements de protection contre la chaleur EN ISO 11612, APR P3 et combinaison type 5 pour les interventions sur les isolants (fibres céramiques réfractaires), chaussures de sécurité S3 EN ISO 20345, protections auditives EN 352 près des brûleurs",
+      "epi": "Lunettes filtrantes IR EN 171, gants anti-chaleur EN 407, vêtements de protection contre la chaleur EN ISO 11612, APR P3 et combinaison type 5 pour les interventions sur les isolants (fibres céramiques réfractaires) EN 143 / EN ISO 13982-1, chaussures de sécurité S3 EN ISO 20345, protections auditives EN 352 près des brûleurs",
       "epc": "Écrans thermiques, chargement des wagonnets et cazettes avec aides à la manutention ou automatisé, détection de gaz (CO et gaz naturel) et ventilation, remplacement des fibres céramiques réfractaires par des fibres bio-solubles, organisation contre la chaleur (eau fraîche, pauses en zone tempérée), aménagement du travail posté et de nuit, captage des poussières lors du défournement",
       "ref": "RG 25, RG 71 ; arrêté du 26/10/2020",
       "categories": [
@@ -2567,7 +2567,7 @@
       "code_naf_lettre": "C",
       "suivi": "SIR",
       "risques": "Couleurs céramiques (cobalt, chrome, cadmium, plomb selon gammes), solvants, silice possible lors du ponçage ou de l'ébarbage de pièces, posture assise prolongée, gestes fins répétitifs, fatigue visuelle",
-      "epi": "Gants nitrile EN ISO 374, masque FFP3 ou P3 lors de la préparation des couleurs en poudre ou du ponçage, lunettes EN 166 lors de la pulvérisation",
+      "epi": "Gants nitrile EN ISO 374, masque FFP3 ou P3 lors de la préparation des couleurs en poudre ou du ponçage EN 149 / EN 143, lunettes EN 166 lors de la pulvérisation",
       "epc": "Aspiration à la source (préparation des couleurs, pulvérisation), couleurs sans plomb ni cadmium, ventilation et solvants moins volatils, plan incliné et siège ergonomique, éclairage adapté et pauses visuelles, lavabo et interdiction de manger ou fumer au poste, plombémie si des couleurs au plomb sont utilisées",
       "ref": "RG 1, 61, 70, 84 ; SIR si plomb/cadmium, sinon SI",
       "categories": [
@@ -2586,7 +2586,7 @@
       "code_naf_lettre": "M",
       "suivi": "SIR",
       "risques": "Zoonoses, morsures et griffures, rayonnements ionisants (contention en radiologie), désinfectants, gaz anesthésiques, manutention d'animaux",
-      "epi": "Gants nitrile EN ISO 374, gants anti-morsure et anti-griffure pour la contention, lunettes ou visière EN 166 (détartrage et projections), masque FFP2 lors des détartrages et des soins aux oiseaux (psittacose), tablier plombé IEC 61331-3 et cache-thyroïde (gants plombés si maintien inévitable), blouse et chaussures fermées antidérapantes",
+      "epi": "Gants nitrile EN ISO 374, gants anti-morsure et anti-griffure pour la contention EN 388, lunettes ou visière EN 166 (détartrage et projections), masque FFP2 lors des détartrages et des soins aux oiseaux (psittacose) EN 149, tablier plombé IEC 61331-3 et cache-thyroïde (gants plombés si maintien inévitable), blouse et chaussures fermées antidérapantes",
       "epc": "Contention adaptée (muselière, cage, serviette) et sédation, radiologie sans maintien de l'animal par une personne, dosimétrie selon le classement, évacuation des gaz anesthésiques, tables électriques réglables et brancard pour animaux lourds, bionettoyage et désinfection des locaux, collecteur DASRI et protocole AES, vaccination antitétanique et conduite à tenir après morsure",
       "ref": "RG 6, 56, 86 ; SIR si catégorie B ou agents bio groupe 3, sinon SI avec VIP avant affectation (agents bio groupe 2)",
       "categories": [
@@ -2624,7 +2624,7 @@
       "code_naf_lettre": "C",
       "suivi": "SI",
       "risques": "Froid, humidité, gestes répétitifs, cadence, sols glissants, produits de nettoyage",
-      "epi": "Vêtements chauds EN 14058 (EN 342 en froid négatif), gants contre le froid EN 511 ou anti-coupure EN 388 selon le poste, chaussures de sécurité antidérapantes",
+      "epi": "Vêtements chauds EN 14058 (EN 342 en froid négatif), gants contre le froid EN 511 ou anti-coupure EN 388 selon le poste, chaussures de sécurité antidérapantes EN ISO 20345",
       "epc": "Rotation des postes, aides à la manutention, hauteurs de travail réglables, limitation de la vitesse des lignes, pauses en zone tempérée, sols antidérapants, dosage automatique des produits de nettoyage",
       "ref": "RG 57 ; SIA si travail de nuit",
       "categories": [
@@ -2642,7 +2642,7 @@
       "code_naf_lettre": "N",
       "suivi": "SI",
       "risques": "Vibrations main-bras (débroussailleuse, taille-haie, tronçonneuse), bruit (souffleur, tondeuse, débroussailleuse), coupures et projections, renversement de tondeuse autoportée en pente, TMS (taille, désherbage manuel, ramassage), manutention (sacs, dalles, bordures), chute de hauteur (taille sur escabeau), UV et chaleur, intempéries, tiques et maladie de Lyme, hyménoptères et chenilles processionnaires, plantes irritantes ou phototoxiques (berce du Caucase), tétanos (plaies souillées), silice lors de la découpe à sec de pavés, dalles et bordures, produits phytosanitaires (usage très encadré par la loi Labbé), réseaux enterrés lors des terrassements, risque routier (remorques). ⚠️ SI par défaut : SIR si produits phytosanitaires CMR ou découpe à sec de matériaux contenant de la silice (procédé cancérogène). ⚠️ Régime : entreprise du paysage → MSA (régime agricole) ; collectivité → service de médecine préventive (fonction publique territoriale) ; entreprise d'entretien ou de services à la personne → SPSTI.",
-      "epi": "Casque forestier avec visière grillagée EN 1731 et protections auditives EN 352 pour le débroussaillage, lunettes EN 166 (taille-haie, souffleur, meuleuse), protections auditives EN 352 (souffleur, tondeuse), pantalon ou jambières anti-coupure EN ISO 11393 et chaussures anti-coupure EN ISO 17249 pour la tronçonneuse, chaussures de sécurité S3 EN ISO 20345, gants EN 388 (anti-vibrations EN ISO 10819 si usage prolongé), genouillères EN 14404 (plantation, pavage), vêtements haute visibilité EN ISO 20471 en bord de voirie, chapeau et vêtements couvrants anti-UV (avec crème solaire), vêtements longs contre les tiques (avec répulsif cutané), masque FFP3 ou P3 pour la découpe à sec de pavés et dalles, si traitement phytosanitaire (Certiphyto) : combinaison EN ISO 27065 avec gants nitrile EN ISO 374 et APR A2P3",
+      "epi": "Casque forestier avec visière grillagée EN 1731 et protections auditives EN 352 pour le débroussaillage, lunettes EN 166 (taille-haie, souffleur, meuleuse), protections auditives EN 352 (souffleur, tondeuse), pantalon ou jambières anti-coupure EN ISO 11393 et chaussures anti-coupure EN ISO 17249 pour la tronçonneuse, chaussures de sécurité S3 EN ISO 20345, gants EN 388 (anti-vibrations EN ISO 10819 si usage prolongé), genouillères EN 14404 (plantation, pavage), vêtements haute visibilité EN ISO 20471 en bord de voirie, chapeau et vêtements couvrants anti-UV (avec crème solaire), vêtements longs contre les tiques (avec répulsif cutané), masque FFP3 ou P3 pour la découpe à sec de pavés et dalles EN 149 / EN 143, si traitement phytosanitaire (Certiphyto) : combinaison EN ISO 27065 avec gants nitrile EN ISO 374 et APR A2P3",
       "epc": "Matériel électrique sur batterie (moins de bruit et de vibrations), machines entretenues à faibles vibrations et harnais double de débroussailleuse, rotation des tâches pour limiter la durée d'exposition, taille-haie sur perche et PIRL ou nacelle plutôt qu'escabeau, tondeuse autoportée avec arceau de sécurité et ceinture (terrains en pente), balisage du chantier et distance de sécurité de 15 m autour des débroussailleuses, alternatives aux produits phytosanitaires (désherbage mécanique ou thermique, paillage, gestion différenciée), découpe des matériaux à l'eau ou avec aspiration, aides à la manutention (brouette motorisée, mini-chargeur, pince à bordures), déclaration de travaux (DT-DICT) avant terrassement, organisation contre la chaleur (horaires d'été, eau potable, pauses à l'ombre), trousse de secours avec tire-tique et inspection corporelle après le travail, identification des plantes dangereuses et vêtements couvrants, vaccination antitétanique à jour",
       "ref": "R.4441-1 (vibrations) ; R.4431-1 (bruit) ; arrêté 26/10/2020 (silice) ; loi Labbé (L.253-7 code rural) ; Tableau RG 19 B / RA 5 bis (Lyme), RG 69 (vibrations) ; code rural (MSA)",
       "categories": [
@@ -2720,7 +2720,7 @@
       "code_naf_lettre": "P",
       "suivi": "SI",
       "risques": "Agents biologiques groupe 2 (maladies infantiles, CMV), postures basses, port d'enfants, bruit",
-      "epi": "Gants nitrile pour les changes",
+      "epi": "Gants nitrile pour les changes EN ISO 374",
       "epc": "Mobilier adapté aux adultes, table à langer réglable avec marchepied, traitement acoustique des salles, hygiène des mains et produits d'entretien adaptés, information des salariées enceintes sur le CMV, vaccinations à jour",
       "ref": "Agents biologiques groupe 2 : SI selon la règle du service ; fonction publique territoriale (décret 85-603)",
       "categories": [
@@ -2759,7 +2759,7 @@
       "code_naf_lettre": "Q",
       "suivi": "SI",
       "risques": "Manutention des personnes, produits ménagers, déplacements routiers, travail isolé, agressivité",
-      "epi": "Gants nitrile EN ISO 374, chaussures fermées antidérapantes",
+      "epi": "Gants nitrile EN ISO 374, chaussures fermées antidérapantes EN ISO 20347",
       "epc": "Aides techniques chez le bénéficiaire (lève-personne, lit médicalisé, draps et gants de glisse), chaise de relevage pour relever une personne tombée (après évaluation), visite préalable du domicile, formation PRAP 2S, produits ménagers simples et non mélangés, dispositif d'alarme pour travailleur isolé, planning de tournée réaliste",
       "ref": "RG 57, 98",
       "categories": [
@@ -2779,7 +2779,7 @@
       "code_naf_lettre": "I",
       "suivi": "SI",
       "risques": "Brûlures (friteuses, huile chaude, plaques et grills), coupures (tranchage, ouverture des colis), chute de plain-pied (sols gras ou mouillés), TMS (gestes répétitifs, cadence, station debout prolongée), manutention (livraisons, cartons, bacs d'huile), froid (chambres froides et congélateurs), chimique (dégraissants de four et détergents corrosifs), RPS (cadence, coups de feu, incivilités, horaires tardifs ou coupés), agression (fermeture tardive). ⚠️ SI par défaut. SIA si statut de travailleur de nuit (L.3122-5) ou salarié de moins de 18 ans (R.4624-18). SIR si un mineur est affecté à des travaux réglementés sur dérogation (R.4624-23, R.4153-40).",
-      "epi": "Chaussures de travail antidérapantes (semelle SRC), gants ou manchettes anti-chaleur EN 407 (filtration et vidange de l'huile, plaques), tablier imperméable pour la filtration de l'huile, gant anti-coupure EN 388 pour le tranchage, gants nitrile EN ISO 374 et lunettes EN 166 pour les dégraissants corrosifs, veste et gants contre le froid (EN 14058, EN 511) pour les chambres froides, gants de manutention EN 388 pour les livraisons",
+      "epi": "Chaussures de travail antidérapantes (semelle SRC) EN ISO 20347, gants ou manchettes anti-chaleur EN 407 (filtration et vidange de l'huile, plaques), tablier imperméable pour la filtration de l'huile, gant anti-coupure EN 388 pour le tranchage, gants nitrile EN ISO 374 et lunettes EN 166 pour les dégraissants corrosifs, veste et gants contre le froid (EN 14058, EN 511) pour les chambres froides, gants de manutention EN 388 pour les livraisons",
       "epc": "Friteuses à filtration intégrée et bac de vidange à roulettes (huile refroidie avant manipulation), hottes avec filtres nettoyés régulièrement, sols antidérapants et nettoyage immédiat des salissures (signalisation du sol mouillé), centrale de dilution et produits moins corrosifs, rangement à hauteur et chariots pour les livraisons, chambre froide ouvrable de l'intérieur avec alarme, rotation des postes et pauses organisées, procédure de fermeture tardive (pas de travail isolé et fonds limités en caisse), accueil et formation sécurité des nouveaux (turnover et jeunes salariés), trousse de secours et conduite à tenir en cas de brûlure affichée",
       "ref": "L.3122-5 (nuit) ; R.4624-18 et R.4153-40 (jeunes) ; Tableau MP 57, 65, 98",
       "categories": [
@@ -2824,7 +2824,7 @@
       "code_naf_lettre": "A",
       "suivi": "SI",
       "risques": "Travail isolé en forêt (zones sans réseau), risque routier (pistes forestières, véhicule tout-terrain), chute de plain-pied sur terrain accidenté, chute d'arbres ou de branches à proximité des chantiers d'exploitation, maladie de Lyme et autres maladies transmises par les tiques, chenilles processionnaires et hyménoptères (réactions allergiques), intempéries (froid, chaleur, UV, orages), période de chasse, TMS (marche prolongée, port de matériel), travail sur écran. ⚠️ Régime agricole le plus souvent : suivi par le service de santé-sécurité au travail de la MSA (code rural), sauf employeur relevant du régime général (bureau d'études, expert forestier, collectivité).",
-      "epi": "Chaussures montantes à semelle crantée (sécurité EN ISO 20345 sur les chantiers d'exploitation), casque EN 397 sur les chantiers d'exploitation, vêtements haute visibilité EN ISO 20471 (chantiers et période de chasse), vêtements longs et clairs contre les tiques (avec répulsif cutané), lunettes EN 166 contre les branches, gants de travail EN 388, vêtements de pluie et de froid, protections auditives EN 352 à proximité des machines",
+      "epi": "Chaussures montantes à semelle crantée (sécurité EN ISO 20345 sur les chantiers d'exploitation), casque EN 397 sur les chantiers d'exploitation, vêtements haute visibilité EN ISO 20471 (chantiers et période de chasse), vêtements longs et clairs contre les tiques (avec répulsif cutané), lunettes EN 166 contre les branches, gants de travail EN 388, vêtements de pluie et de froid EN 14058 / EN 343, protections auditives EN 352 à proximité des machines",
       "epc": "Dispositif d'alarme pour travailleur isolé avec géolocalisation (balise satellite en zone blanche), planning des sorties et appel de retour, véhicule tout-terrain adapté et formation à la conduite sur piste, trousse de secours avec tire-tique, inspection corporelle après chaque sortie et consultation en cas de rougeur (érythème migrant), information sur les zones à chenilles processionnaires et les calendriers de chasse, sortie suspendue par vent fort ou orage, organisation contre la chaleur (eau et horaires), vaccination antitétanique à jour",
       "ref": "Tableau RG 19 B / RA 5 bis (maladie de Lyme) ; L.4121-1 (travail isolé, risque routier) ; code rural (MSA)",
       "categories": [
@@ -2869,7 +2869,7 @@
       "code_naf_lettre": "A",
       "suivi": "SI",
       "risques": "Noyade et chute dans les bassins, chute de plain-pied (berges, passerelles glissantes), manutention (sacs d'aliment de 25 kg, épuisettes, caisses de poissons), froid et humidité, biologique (leptospirose, érysipéloïde du rouget, granulome des aquariums, infection des plaies), chimique (traitements de l'eau : formol, peroxyde d'hydrogène, chaux vive, désinfectants), électrique (pompes et aérateurs en milieu humide, pêche électrique), oxygène pur (comburant), coupures lors de la transformation, travail isolé et interventions de nuit sur alarme. ⚠️ SI par défaut : SIR si utilisation de formol (cancérogène 1B, R.4624-23). ⚠️ Régime agricole le plus souvent : suivi par le service de santé-sécurité au travail de la MSA (code rural), sauf employeur relevant du régime général (bureau d'études, expert forestier, collectivité).",
-      "epi": "Gilet de sauvetage ou VFI EN ISO 12402 près des bassins profonds, cuissardes ou waders avec ceinture de serrage, bottes antidérapantes, gants étanches doublés contre le froid (EN 511, EN ISO 374), gants anti-coupure EN 388 pour l'éviscération et le filetage, gants nitrile EN ISO 374, lunettes EN 166 et APR à filtre adapté (formaldéhyde) pour la préparation des traitements, équipements isolants dédiés à la pêche électrique, vêtements de pluie et de froid",
+      "epi": "Gilet de sauvetage ou VFI EN ISO 12402 près des bassins profonds, cuissardes ou waders avec ceinture de serrage, bottes antidérapantes EN ISO 20347, gants étanches doublés contre le froid (EN 511, EN ISO 374), gants anti-coupure EN 388 pour l'éviscération et le filetage, gants nitrile EN ISO 374, lunettes EN 166 et APR à filtre adapté (formaldéhyde) pour la préparation des traitements, équipements isolants dédiés à la pêche électrique, vêtements de pluie et de froid EN 14058 / EN 343",
       "epc": "Garde-corps et passerelles antidérapantes sur les bassins, bouée et perche à portée de main, jamais seul près des bassins profonds et alarme pour travailleur isolé, éclairage des abords pour les interventions de nuit, installations électriques protégées par différentiel 30 mA et matériel adapté aux milieux humides, nourrissage automatisé et aliment en silo ou sur chariot, substitution du formol quand c'est possible et préparation des traitements sous captage, stockage séparé et ventilé de l'oxygène et des produits chimiques, dératisation (leptospirose), point d'eau pour le lavage des mains et la désinfection des plaies, télésurveillance des bassins (oxygène) pour limiter les déplacements de nuit, vaccination antitétanique et avis du médecin du travail sur la vaccination contre la leptospirose",
       "ref": "R.4412-60 (formaldéhyde) ; R.4421-3 (biologique) ; R.4226-1 et s. (électrique) ; code rural (MSA)",
       "categories": [
@@ -2932,7 +2932,7 @@
       "code_naf_lettre": "S",
       "suivi": "SIR",
       "risques": "Silice cristalline (découpe, polissage, gravure et sablage du granit : procédé cancérogène), bruit, vibrations main-bras, manutention lourde (monuments, dalles, pierres tombales), écrasement lors du levage, ensevelissement lors du creusement des fosses, chute dans les caveaux ouverts, exhumations (biologique), résines et colles (époxy, solvants), intempéries, risque routier. ⚠️ SIR au titre de la silice (arrêté 26/10/2020) ; SI possible pour un poste limité à la pose sans découpe ni polissage.",
-      "epi": "APR FFP3 ou P3 (ou à ventilation assistée) pour la découpe et le polissage, protections auditives EN 352, lunettes EN 166 ou visière, gants EN 388 (anti-vibrations EN ISO 10819 si usage prolongé), chaussures de sécurité S3 EN ISO 20345, casque EN 397 lors du levage et dans les fouilles, gants nitrile EN ISO 374 pour les résines et colles, combinaison type 5/6 et masque FFP3 pour les exhumations",
+      "epi": "APR FFP3 ou P3 (ou à ventilation assistée) pour la découpe et le polissage EN 12941 / EN 149 / EN 143, protections auditives EN 352, lunettes EN 166 ou visière, gants EN 388 (anti-vibrations EN ISO 10819 si usage prolongé), chaussures de sécurité S3 EN ISO 20345, casque EN 397 lors du levage et dans les fouilles, gants nitrile EN ISO 374 pour les résines et colles, combinaison type 5/6 et masque FFP3 pour les exhumations EN 149 / EN ISO 13982-1",
       "epc": "Découpe et polissage à l'eau, cabine de sablage fermée et ventilée avec abrasif sans silice (corindon), aspiration à la source et nettoyage à l'humide (ni balayage ni soufflette), mesures d'empoussièrement en silice alvéolaire, grue ou chèvre de levage vérifiée pour la pose des monuments, blindage des fouilles de plus de 130 cm de profondeur (R.4534-24), garde-corps ou couvercle sur les caveaux ouverts, jamais seul lors du levage et du creusement, outillage à faibles vibrations, procédure pour les exhumations, vêtements de travail lavés par l'employeur et installations d'hygiène, traçabilité des expositions CMR",
       "ref": "Arrêté 26/10/2020 (silice) ; R.4412-60 ; R.4534-24 (fouilles) ; Tableau MP 25 (silice), 42 (bruit), 69 (vibrations), 98",
       "categories": [
