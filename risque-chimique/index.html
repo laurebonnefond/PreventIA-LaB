@@ -819,6 +819,19 @@ body {
   cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.3);
   z-index: 1000;
 }
+/* ── Substitution ── */
+.subst-note{background:#fff7ed;border-left:4px solid #f97316;border-radius:8px;padding:9px 12px;font-size:12.5px;color:#7c2d12;margin-bottom:14px}
+.subst-card{border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:14px;background:#fff}
+.subst-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.subst-ref{font-size:11.5px;color:var(--text-muted)}
+.subst-fam{margin:8px 0}
+.subst-fam>strong{font-size:12.5px;color:var(--purple)}
+.subst-piste{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:13px;border-bottom:1px dashed #eef2f7}
+.subst-type{flex:none;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:999px;margin-top:1px}
+.subst-type.t-supprimer{background:#dcfce7;color:#166534}.subst-type.t-procede{background:#dbeafe;color:#1e40af}.subst-type.t-produit{background:#ede9fe;color:#5b21b6}
+.subst-lim{font-size:11.5px;color:var(--text-muted);margin-top:2px}
+.subst-sensible{background:#f8fafc;border-left:4px solid #94a3b8;border-radius:8px;padding:8px 12px;font-size:12.5px;margin:6px 0}
+.subst-grille{border-top:1px solid var(--border);margin-top:10px;padding-top:10px}
 /* ── Version experte ── */
 .expert-block{margin-top:12px;border:1px solid #c7d2fe;background:#f8faff;border-radius:10px;padding:10px 12px}
 .expert-block summary{cursor:pointer;font-weight:600;font-size:13px;color:#3730a3;list-style:none}
@@ -923,6 +936,7 @@ body {
     </button>
     <button class="btn btn-secondary" id="btn-csv">📊 Export DUERP (CSV)</button>
     <button class="btn btn-secondary" id="btn-word">📄 Fiche médecin du travail (Word)</button>
+    <button class="btn btn-secondary" id="btn-subst">🔄 Démarche de substitution (Word)</button>
     <button class="btn btn-secondary" id="btn-reset">
       ⟲ Réinitialiser
     </button>
@@ -994,6 +1008,13 @@ body {
       <div class="protection-grid" id="protection-content"></div>
     </div>
 
+    <!-- SUBSTITUTION -->
+    <div class="results-section" id="substitution-section">
+      <h3>Pistes de substitution <span class="badge-num" style="background:#ffedd5; color:#9a3412;">aide à la réflexion</span></h3>
+      <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:14px;">La substitution des CMR 1A/1B est obligatoire sauf impossibilité technique à justifier (R.4412-66) ; elle est prioritaire pour les autres agents chimiques dangereux (R.4412-15). Réf. INRS ED 6004, fiches d'aide à la substitution (FAS) et base Solvants.</p>
+      <div id="substitution"></div>
+    </div>
+
     <!-- RECOMMANDATIONS -->
     <div class="results-section">
       <h3>Actions de prévention priorisées</h3>
@@ -1002,7 +1023,8 @@ body {
 
     <div class="disclaimer">
       <strong>⚠️ Prototype à visée pédagogique :</strong> résultats indicatifs, non validés. La FDS du fournisseur fait foi ; l'interprétation relève de l'expertise toxicologique du SPSTI et toute conclusion concernant les salariés doit être validée par le médecin du travail.<br /><br /><strong>Méthodologie :</strong> Outil d'aide à la réflexion inspiré de la méthode INRS ED 6179 (Évaluation simplifiée du risque chimique). La cotation peut être affinée à partir des FDS (rubriques 2, 3, 9, 11) et des mesures d'exposition réelles (VLEP, prélèvements atmosphériques). Les incompatibilités identifiées sont indicatives et basées sur les classes de danger SGH/CLP ; consultez la FDS rubrique 10 et le tableau des incompatibilités INRS pour validation finale.<br />
-      <strong>Cadre réglementaire :</strong> Code du travail art. R.4412-1 et suivants, INRS ED 6179, Règlement (CE) 1272/2008 (CLP).
+      <strong>Substitution :</strong> les pistes proposées sont des axes de réflexion qualitatifs, non exhaustifs et non hiérarchisés. Elles ne désignent aucun produit de remplacement : le choix relève de l'analyse de terrain du toxicologue et du médecin du travail, au vu du procédé réel et des FDS, et toute substitution impose une nouvelle évaluation des risques.<br />
+      <strong>Cadre réglementaire :</strong> Code du travail art. R.4412-1 et suivants (dont R.4412-15 et R.4412-66), INRS ED 6004 et ED 6179, Règlement (CE) 1272/2008 (CLP).
     </div>
 
   </div>
@@ -1404,6 +1426,284 @@ function renderProcedesChecklist() {
 }
 
 // ════════════════════════════════════════════════════════════════
+// ── MODULE SUBSTITUTION ─────────────────────────────────────────
+// Pistes de réflexion UNIQUEMENT, par famille d'usage. L'outil ne
+// désigne aucun produit de remplacement : le choix relève de
+// l'analyse de terrain du toxicologue et du médecin du travail.
+// Réf. : R.4412-66 (CMR 1A/1B), R.4412-15 (autres ACD), INRS ED 6004,
+// fiches d'aide à la substitution (FAS) et base Solvants de l'INRS.
+// ════════════════════════════════════════════════════════════════
+const SUBST_AVERTISSEMENT = "Pistes de réflexion qualitatives, non hiérarchisées et non exhaustives. Aucune n'est un produit de remplacement validé : seule l'analyse de terrain du toxicologue et du médecin du travail, au vu du procédé réel et des FDS, permet de décider.";
+
+// Situations où l'outil ne propose volontairement aucune piste
+const SUBST_SENSIBLES = [
+  { re: /formol|formald|formal[ií]ne|fixateur/, motif: "Fixation des tissus (anatomopathologie, thanatopraxie) : les alternatives changent la qualité d'analyse ou de conservation. Arbitrage médical et technique." },
+  { re: /cytotox|cytostat|chimioth|anticanc/, motif: "Médicaments anticancéreux : relève de la prescription, pas de la prévention. Agir sur le système clos, l'isolateur et l'organisation." },
+  { re: /ppd|paraph[eé]n|colorat|d[eé]color|oxydant capillaire/, motif: "Colorations capillaires : pas d'équivalent de performance reconnu. La prévention porte sur les gants, la ventilation et le repérage précoce des dermatoses." },
+  { re: /anesth|halothane|isoflu|s[eé]voflu|desflu|protoxyde|n2o/, motif: "Gaz anesthésiques : choix médical. Agir sur l'évacuation (SEGA), l'étanchéité des circuits et l'anesthésie intraveineuse ou locorégionale quand elle est possible." },
+  { re: /glutarald|opa |acide perac[eé]tique|d[eé]sinfect.*endoscop/, motif: "Désinfection de dispositifs médicaux : compatibilité matériaux et efficacité microbiologique imposées. Arbitrage avec l'équipe d'hygiène." }
+];
+
+// Pistes par famille d'usage — déclenchées sur le nom du produit ou sa famille chimique
+const PISTES_PRODUITS = [
+  { id: 'degraissage', titre: "Dégraissage et nettoyage de pièces",
+    test: (n, fam) => fam === 'solvant_chl' || /trichlo|perchlo|dichlorom|t[eé]trachlor|d[eé]graiss|nettoyant.*frein|frein.*nettoyant|white.?spirit|solvant de nettoyage|ac[eé]tate.*nettoy/.test(n),
+    pistes: [
+      { type: 'procede', texte: "Lessiviel aqueux en fontaine chauffée, avec ou sans ultrasons", limites: "Séchage à prévoir, corrosion possible de certains métaux, bain à suivre (température, pH, renouvellement, risque biologique)." },
+      { type: 'procede', texte: "Nettoyage mécanique : brossage, grenaillage, cryogénie", limites: "Déplace le risque vers les poussières, le bruit et les projections. Repérage amiante et plomb avant toute action sur du bâti ancien." },
+      { type: 'produit', texte: "Fontaine de dégraissage biologique", limites: "Efficacité moindre sur les graisses lourdes, bain à température constante, risque biologique à évaluer." },
+      { type: 'produit', texte: "Solvants moins dangereux à choisir sur leurs mentions H (esters, alcools, terpènes)", limites: "Souvent inflammables : le risque incendie et ATEX remplace le risque CMR. Certains terpènes sont sensibilisants cutanés (H317)." }
+    ] },
+  { id: 'peinture', titre: "Peintures, vernis, laques et colles",
+    test: (n) => /peinture|vernis|laque|appr[eê]t|primaire|colle|adh[eé]sif|mastic|enduit|durcisseur|diluant/.test(n),
+    pistes: [
+      { type: 'produit', texte: "Produits hydrodiluables (phase aqueuse)", limites: "Séchage plus long, tenue différente. Vérifier les conservateurs : les isothiazolinones sont des sensibilisants cutanés (H317)." },
+      { type: 'produit', texte: "Formulations sans isocyanates pour les bi-composants", limites: "Performance et durabilité à valider sur le poste avant généralisation." },
+      { type: 'procede', texte: "Application au trempé, au rouleau ou au pinceau plutôt qu'au pistolet", limites: "Rendu et cadence différents, mais supprime l'aérosol, qui est le facteur d'exposition principal." },
+      { type: 'produit', texte: "Assemblage mécanique ou colle thermofusible à la place d'une colle solvantée", limites: "Brûlures pour le thermofusible ; faisabilité selon les matériaux et les contraintes mécaniques." }
+    ] },
+  { id: 'decapage', titre: "Décapage et enlèvement de revêtements",
+    test: (n) => /d[eé]capant|d[eé]capage|d[eé]crochant|stripper/.test(n),
+    pistes: [
+      { type: 'procede', texte: "Décapage thermique (air chaud) ou mécanique (ponçage, rabotage) avec aspiration", limites: "Risque incendie pour le thermique ; poussières de plomb ou de silice pour le mécanique, d'où CREP et repérage amiante avant travaux." },
+      { type: 'produit', texte: "Décapants sans dichlorométhane, à base aqueuse ou d'alcool benzylique", limites: "Temps de pose beaucoup plus long, parfois plusieurs passages ; certains restent corrosifs (H314)." }
+    ] },
+  { id: 'surface', titre: "Traitement de surface et anticorrosion",
+    test: (n) => /chrome|chromat|chromique|passivation|galvano|anticorros|phosphatation/.test(n),
+    pistes: [
+      { type: 'produit', texte: "Chrome III en remplacement du chrome VI", limites: "Aspect et tenue à la corrosion différents, bains plus sensibles aux paramètres." },
+      { type: 'produit', texte: "Revêtements zinc-lamellaire ou organiques", limites: "Faisabilité selon les pièces et le cahier des charges du client." }
+    ] },
+  { id: 'plomb', titre: "Plomb et alliages",
+    test: (n) => /plomb|brasure|soudure.*[eé]tain|saturnin/.test(n),
+    pistes: [
+      { type: 'produit', texte: "Alliages de brasure sans plomb", limites: "Température de fusion plus élevée, donc davantage de fumées et de contraintes thermiques : à compenser par le captage." },
+      { type: 'procede', texte: "Assemblage mécanique ou collage à la place du brasage", limites: "Faisabilité technique à vérifier au cas par cas." }
+    ] },
+  { id: 'pressing', titre: "Nettoyage à sec",
+    test: (n) => /perchlo|t[eé]trachloro[eé]thyl|nettoyage [àa] sec|pressing/.test(n),
+    pistes: [
+      { type: 'procede', texte: "Aquanettoyage (procédé aqueux)", limites: "Tous les textiles ne le supportent pas ; investissement et formation du personnel." },
+      { type: 'procede', texte: "Machines à hydrocarbures ou au CO2 supercritique", limites: "Risque incendie pour les hydrocarbures ; coût élevé pour le CO2. Vérifier le classement ICPE de l'installation." }
+    ] },
+  { id: 'entretien', titre: "Produits d'entretien et de désinfection des locaux",
+    test: (n, fam) => fam === 'hypochlorite' || /javel|d[eé]tergent|nettoyant|d[eé]tartrant|d[eé]sinfectant|soude|d[eé]bouch/.test(n),
+    pistes: [
+      { type: 'procede', texte: "Nettoyage mécanique : vapeur, microfibre, monobrosse", limites: "Ne désinfecte pas : à réserver aux surfaces sans exigence microbiologique." },
+      { type: 'produit', texte: "Gamme écolabellisée, prête à l'emploi ou en centrale de dilution", limites: "Vérifier les mentions H de chaque produit : écolabel ne veut pas dire sans danger pour l'utilisateur." },
+      { type: 'procede', texte: "Réduire le nombre de références et supprimer les produits en double", limites: "Démarche d'organisation : supprime surtout le risque de mélange accidentel (javel et acide : EUH031)." }
+    ] }
+];
+
+// Pistes pour les procédés cancérogènes cochés (pas de FDS : on agit sur le procédé)
+const PISTES_PROCEDES = {
+  bois:    { titre: "Poussières de bois", pistes: [
+    { type: 'procede', texte: "Panneaux ou pièces usinés en amont par le fournisseur", limites: "Transfère l'exposition chez le fournisseur : à vérifier avec lui." },
+    { type: 'procede', texte: "Usinage à vitesse adaptée, outils affûtés, aspiration intégrée à chaque machine", limites: "Ce n'est pas une substitution : la poussière de bois reste cancérogène, l'exposition doit être réduite au plus bas." } ] },
+  silice:  { titre: "Silice cristalline", pistes: [
+    { type: 'produit', texte: "Abrasifs sans silice (corindon, billes de verre, grenaille métallique) pour le sablage", limites: "Substitution bien documentée pour le sablage ; sans effet sur la découpe de matériaux contenant du quartz." },
+    { type: 'procede', texte: "Découpe et polissage à l'eau, aspiration à la source, nettoyage à l'humide", limites: "Réduction de l'exposition, pas une substitution du matériau." } ] },
+  diesel:  { titre: "Émissions de moteurs diesel", pistes: [
+    { type: 'produit', texte: "Engins électriques ou au gaz pour les travaux en intérieur", limites: "Autonomie, puissance et coût ; prévoir la recharge et le risque batterie." },
+    { type: 'procede', texte: "Aspiration des gaz à la source et interdiction de laisser tourner les moteurs à l'arrêt", limites: "Mesure de réduction, indispensable tant que la motorisation ne change pas." } ] },
+  huiles:  { titre: "Huiles minérales usagées", pistes: [
+    { type: 'procede', texte: "Vidange par système fermé, récupérateur et pompe", limites: "Supprime surtout le contact cutané, qui est la voie d'exposition visée par l'arrêté." } ] },
+  formol:  { titre: "Formaldéhyde", pistes: [], sensible: "Substitution très contrainte selon l'usage (fixation des tissus, résines, désinfection) : à étudier avec la toxicologue." },
+  hap:     { titre: "HAP (goudron, bitume, suie)", pistes: [
+    { type: 'produit', texte: "Enrobés tièdes ou à froid, liants sans goudron", limites: "Caractéristiques techniques et conditions de pose différentes." } ] },
+  soudage: { titre: "Fumées de soudage", pistes: [
+    { type: 'produit', texte: "Électrodes tungstène sans thorium (cérium, lanthane)", limites: "Substitution simple et bien établie en TIG." },
+    { type: 'procede', texte: "Procédé ou métal d'apport moins émissif, assemblage mécanique quand c'est possible", limites: "Qualité de l'assemblage à valider ; le captage reste nécessaire." } ] }
+};
+
+const SUBST_GENERIQUES = [
+  { type: 'supprimer', texte: "Supprimer le besoin : l'opération est-elle encore nécessaire, à cette fréquence, sur cette quantité ?", limites: "Première question de la démarche : c'est la seule qui supprime le risque au lieu de le déplacer." },
+  { type: 'procede', texte: "Changer la forme du produit : pâte ou granulés plutôt que poudre, prêt à l'emploi plutôt que concentré à diluer", limites: "Réduit fortement l'exposition sans changer la substance ; ne dispense pas de chercher une substitution." },
+  { type: 'procede', texte: "Automatiser ou mettre en vase clos l'opération la plus exposante", limites: "Mesure de réduction et non de substitution : à consigner comme telle dans le DUERP." }
+];
+
+function estSensibleSubst(nom) {
+  const n = (nom || '').toLowerCase();
+  for (const s of SUBST_SENSIBLES) if (s.re.test(n)) return s.motif;
+  return null;
+}
+// Produits appelant une démarche de substitution, avec son caractère obligatoire ou prioritaire
+function produitsASubstituer(scores) {
+  return scores.map(s => {
+    let niveau = null;
+    if (estCMR1(s.p)) niveau = { code: 'obligatoire', label: "Substitution obligatoire", ref: "R.4412-66 — sauf impossibilité technique à justifier" };
+    else if (estCMR2(s.p) || aH(s.p, 'H334', 'H317') || s.cat.priority <= 2 || s.inh.rang >= 3 || s.cut.rang >= 3)
+      niveau = { code: 'prioritaire', label: "Substitution prioritaire", ref: "R.4412-15 — mesure de prévention prioritaire" };
+    return niveau ? { s, niveau } : null;
+  }).filter(Boolean);
+}
+function pistesPourProduit(p) {
+  const n = (p.nom || '').toLowerCase();
+  const out = [];
+  PISTES_PRODUITS.forEach(fam => { if (fam.test(n, p.famille)) out.push(fam); });
+  return out;
+}
+
+function renderSubstitution(scores) {
+  const el = document.getElementById('substitution');
+  if (!el) return;
+  const liste = produitsASubstituer(scores);
+  const procs = procedesCancerogenesCoches().map(x => ({ ...x, reglementaire: true }))
+    .concat(emissionsVigilanceCochees().map(x => ({ ...x, reglementaire: false })));
+  if (!liste.length && !procs.length) {
+    el.innerHTML = '<p style="color:var(--text-muted); font-style:italic;">Aucun produit ni procédé n\'appelle de démarche de substitution à partir des données saisies.</p>';
+    return;
+  }
+  const typeLabel = { supprimer: 'Supprimer', procede: 'Procédé', produit: 'Produit' };
+  const blocPistes = (groupes, generiques) => {
+    let h = '';
+    groupes.forEach(g => {
+      h += `<div class="subst-fam"><strong>${escapeHtml(g.titre)}</strong>`;
+      (g.pistes || []).forEach(pi => {
+        h += `<div class="subst-piste"><span class="subst-type t-${pi.type}">${typeLabel[pi.type]}</span>
+          <div><div>${escapeHtml(pi.texte)}</div><div class="subst-lim">⚠ ${escapeHtml(pi.limites)}</div></div></div>`;
+      });
+      if (g.sensible) h += `<div class="subst-lim" style="margin-top:4px;">${escapeHtml(g.sensible)}</div>`;
+      h += `</div>`;
+    });
+    if (generiques) {
+      h += `<div class="subst-fam"><strong>Pistes valables dans tous les cas</strong>`;
+      SUBST_GENERIQUES.forEach(pi => {
+        h += `<div class="subst-piste"><span class="subst-type t-${pi.type}">${typeLabel[pi.type]}</span>
+          <div><div>${escapeHtml(pi.texte)}</div><div class="subst-lim">⚠ ${escapeHtml(pi.limites)}</div></div></div>`;
+      });
+      h += `</div>`;
+    }
+    return h;
+  };
+  let html = `<div class="subst-note">${escapeHtml(SUBST_AVERTISSEMENT)}</div>`;
+
+  liste.forEach(({ s, niveau }) => {
+    const p = s.p, nom = p.nom || `Produit ${s.idx + 1}`;
+    const sensible = estSensibleSubst(nom);
+    html += `<div class="subst-card">
+      <div class="subst-head"><strong>${escapeHtml(nom)}</strong>
+        <span class="flag ${niveau.code === 'obligatoire' ? 'rouge' : 'orange'}">${escapeHtml(niveau.label)}</span>
+        <span class="subst-ref">${escapeHtml(niveau.ref)}</span></div>`;
+    if (sensible) {
+      html += `<div class="subst-sensible"><strong>Pas de piste proposée ici.</strong> ${escapeHtml(sensible)}<br>
+        À étudier avec la toxicologue et le médecin du travail du service. La prévention porte alors sur le procédé, le captage et l'organisation.</div>`;
+    } else {
+      const g = pistesPourProduit(p);
+      html += blocPistes(g, true);
+      if (!g.length) html += `<div class="subst-lim" style="margin:4px 0 8px;">Aucune famille d'usage reconnue à partir du nom saisi : voir les fiches d'aide à la substitution (FAS) et la base Solvants de l'INRS, puis l'avis de la toxicologue.</div>`;
+    }
+    html += `<div class="subst-grille">
+      <div class="form-row">
+        <div class="form-group"><label>Candidat envisagé (nom ou procédé)</label>
+          <input type="text" value="${escapeHtml(p.subst_candidat || '')}" placeholder="ex : fontaine lessivielle aqueuse" oninput="updateProduct(${p.id}, 'subst_candidat', this.value)" /></div>
+        <div class="form-group"><label>Mentions H du candidat (FDS)</label>
+          <input type="text" value="${escapeHtml(p.subst_h || '')}" placeholder="ex : H315, H319" oninput="updateProduct(${p.id}, 'subst_h', this.value)" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Faisabilité technique constatée</label>
+          <select onchange="updateProduct(${p.id}, 'subst_faisab', this.value)">
+            <option value="" ${!p.subst_faisab ? 'selected' : ''}>— Non évaluée —</option>
+            <option value="oui" ${p.subst_faisab === 'oui' ? 'selected' : ''}>Satisfaisante</option>
+            <option value="partiel" ${p.subst_faisab === 'partiel' ? 'selected' : ''}>Partielle (certaines opérations seulement)</option>
+            <option value="non" ${p.subst_faisab === 'non' ? 'selected' : ''}>Insuffisante</option>
+          </select></div>
+        <div class="form-group"><label>Suite donnée</label>
+          <select onchange="setP(${p.id}, 'subst_decision', this.value)">
+            <option value="" ${!p.subst_decision ? 'selected' : ''}>— À étudier —</option>
+            <option value="essai" ${p.subst_decision === 'essai' ? 'selected' : ''}>Essai en cours</option>
+            <option value="substitue" ${p.subst_decision === 'substitue' ? 'selected' : ''}>Substitué — réévaluation à refaire</option>
+            <option value="impossible" ${p.subst_decision === 'impossible' ? 'selected' : ''}>Impossible techniquement</option>
+          </select></div>
+      </div>
+      <div class="form-row full"><div class="form-group">
+        <label>Nouveaux risques introduits, et motif en cas d'impossibilité${p.subst_decision === 'impossible' ? ' <span style="color:#dc2626;">(à renseigner : pièce du DUERP)</span>' : ''}</label>
+        <input type="text" value="${escapeHtml(p.subst_motif || '')}" placeholder="ex : inflammable (point éclair 12 °C), séchage incompatible avec la cadence" oninput="updateProduct(${p.id}, 'subst_motif', this.value)" /></div>
+      </div>
+      ${p.subst_decision === 'substitue' ? `<div class="subst-sensible" style="background:#ecfdf5; border-color:#10b981;">Après substitution, refaire l'évaluation du risque avec le nouveau produit et adapter les mesures de prévention en place.</div>` : ''}
+    </div></div>`;
+  });
+
+  procs.forEach(x => {
+    const g = PISTES_PROCEDES[x.id];
+    html += `<div class="subst-card">
+      <div class="subst-head"><strong>${escapeHtml(x.label)}</strong>
+        <span class="flag ${x.reglementaire ? 'rouge' : 'orange'}">${x.reglementaire ? 'Procédé cancérogène' : 'Émission à surveiller'}</span>
+        <span class="subst-ref">${x.reglementaire ? "Arrêté du 26/10/2020 — réduction de l'exposition au niveau le plus bas techniquement possible" : "Hors liste réglementaire — captage et avis du médecin du travail"}</span></div>
+      ${g ? blocPistes([g], false) : '<div class="subst-lim">Pistes à rechercher avec la toxicologue.</div>'}
+    </div>`;
+  });
+  el.innerHTML = html;
+}
+
+// Justificatif Word de la démarche de substitution (pièce à joindre au DUERP)
+function exportSubstitution() {
+  if (!window.docx) { alert("La bibliothèque Word se charge encore. Réessayez dans quelques secondes (connexion internet nécessaire)."); return; }
+  const ev = evalCourante(); if (!ev) return;
+  const ctx = contexteEval();
+  const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, ShadingType, BorderStyle } = docx;
+  const NAVY = "12243A", GREY = "5A6470";
+  const t = (txt, o = {}) => new TextRun({ text: String(txt ?? ''), size: o.size || 19, bold: !!o.bold, color: o.color, italics: !!o.italics, font: 'Calibri' });
+  const p = (txt, o = {}) => new Paragraph({ spacing: { after: 80 }, children: [t(txt, o)] });
+  const h = txt => new Paragraph({ spacing: { before: 240, after: 100 }, border: { bottom: { color: "DDDDDD", style: BorderStyle.SINGLE, size: 6, space: 4 } }, children: [t(txt, { bold: true, size: 24, color: NAVY })] });
+  const cell = (txt, o = {}) => new TableCell({ shading: o.bg ? { type: ShadingType.CLEAR, fill: o.bg } : undefined,
+    margins: { top: 40, bottom: 40, left: 70, right: 70 }, children: [new Paragraph({ children: [t(txt, { bold: o.bold, size: 17 })] })] });
+  const DEC = { essai: "Essai en cours", substitue: "Substitué", impossible: "Impossible techniquement", '': "À étudier" };
+  const FAIS = { oui: "Satisfaisante", partiel: "Partielle", non: "Insuffisante", '': "Non évaluée" };
+  const c = [];
+  c.push(new Paragraph({ children: [t("DÉMARCHE DE SUBSTITUTION", { bold: true, size: 34, color: NAVY })] }));
+  c.push(p("Pièce à joindre au document unique d'évaluation des risques", { color: GREY }));
+  c.push(p(`Unité de travail : ${ctx.unite || '—'}   ·   Démarche conduite par : ${ctx.evaluateur || '—'}   ·   ${ev.date.toLocaleDateString('fr-FR')}`));
+  c.push(p("Document de travail produit par un prototype (PréventIA-LaB). Les pistes examinées sont qualitatives et non exhaustives ; le choix d'un produit ou d'un procédé de remplacement relève de l'analyse de terrain du toxicologue et du médecin du travail, au vu des FDS et du procédé réel.", { italics: true, color: "C2410C", size: 17 }));
+  c.push(h("1. Obligation"));
+  c.push(p("La substitution des agents CMR avérés (catégories 1A et 1B) est obligatoire, sauf impossibilité technique que l'employeur doit pouvoir justifier ; les résultats de la démarche, fructueuse ou non, sont consignés dans le document unique (art. R.4412-66 du Code du travail). Pour les autres agents chimiques dangereux, la substitution est une mesure de prévention prioritaire (art. R.4412-15). Référence : INRS ED 6004."));
+  const liste = produitsASubstituer(ev.scores);
+  c.push(h("2. Produits et procédés concernés"));
+  if (liste.length) {
+    c.push(new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: [
+      new TableRow({ tableHeader: true, children: ['Produit', 'Motif', 'Candidat examiné', 'Faisabilité', 'Suite donnée'].map(x => cell(x, { bold: true, bg: 'F1F3F9' })) }),
+      ...liste.map(({ s, niveau }) => new TableRow({ children: [
+        cell(s.p.nom || `Produit ${s.idx + 1}`, { bold: true }),
+        cell(niveau.label + ' — ' + niveau.ref),
+        cell(s.p.subst_candidat || '—'),
+        cell(FAIS[s.p.subst_faisab || '']),
+        cell(DEC[s.p.subst_decision || ''])
+      ] }))
+    ] }));
+  } else c.push(p("Aucun produit identifié comme relevant d'une démarche de substitution.", { italics: true, color: GREY }));
+  const procs = procedesCancerogenesCoches();
+  if (procs.length) { c.push(p("")); procs.forEach(x => c.push(p("■ Procédé cancérogène : " + x.label + " — réduction de l'exposition au niveau le plus bas techniquement possible.", { bold: true }))); }
+  c.push(h("3. Pistes examinées et limites relevées"));
+  liste.forEach(({ s }) => {
+    const nom = s.p.nom || 'Produit';
+    const sensible = estSensibleSubst(nom);
+    c.push(p(nom + " :", { bold: true }));
+    if (sensible) { c.push(p("Aucune piste standard proposée. " + sensible + " À étudier avec la toxicologue et le médecin du travail.", { size: 17 })); }
+    else {
+      const g = pistesPourProduit(s.p);
+      (g.length ? g : []).forEach(fam => (fam.pistes || []).forEach(pi => c.push(p(`• ${pi.texte} — limite : ${pi.limites}`, { size: 17 }))));
+      SUBST_GENERIQUES.forEach(pi => c.push(p(`• ${pi.texte} — limite : ${pi.limites}`, { size: 17 })));
+    }
+    if (s.p.subst_motif) c.push(p("Observations et nouveaux risques relevés : " + s.p.subst_motif, { size: 17, bold: true }));
+    c.push(p(""));
+  });
+  const imp = liste.filter(x => x.s.p.subst_decision === 'impossible');
+  c.push(h("4. Impossibilités techniques retenues"));
+  if (imp.length) {
+    imp.forEach(({ s }) => c.push(p(`${s.p.nom || 'Produit'} : ${s.p.subst_motif || '(motif à compléter)'}`)));
+    c.push(p("En l'absence de substitution, mettre en œuvre le vase clos lorsqu'il est techniquement possible, à défaut le captage à la source, et réduire au minimum le nombre de salariés exposés et la durée d'exposition.", { size: 17 }));
+  } else c.push(p("Aucune impossibilité technique retenue à ce stade.", { italics: true, color: GREY }));
+  c.push(h("5. Avis et validation"));
+  c.push(p("Avis de l'expertise toxicologique :")); c.push(p("")); c.push(p(""));
+  c.push(p("Avis du médecin du travail :")); c.push(p("")); c.push(p(""));
+  c.push(p("Décision de l'employeur, date et signature :")); c.push(p("")); c.push(p(""));
+  c.push(p("Date de réexamen de la démarche :"));
+  const doc = new Document({ creator: "PréventIA-LaB", title: "Démarche de substitution",
+    sections: [{ properties: { page: { margin: { top: 900, bottom: 900, left: 1000, right: 1000 } } }, children: c }] });
+  Packer.toBlob(doc).then(b => telecharger(b, `demarche-substitution-${new Date().toISOString().slice(0,10)}.docx`));
+}
+
+// ════════════════════════════════════════════════════════════════
 // ── EXPORTS : lignes DUERP (CSV) et fiche pour le médecin du travail (Word)
 // ════════════════════════════════════════════════════════════════
 function contexteEval() {
@@ -1560,6 +1860,7 @@ function addProduct() {
     // ── Version experte ──
     mentions_h: '', eb: '', t_usage: '', pulverulence: '', qte_classe: '2',
     prot_coll: 'aucune', surface: '1', vlep_contr: false, valide_par: '', valide_date: '',
+    subst_candidat: '', subst_h: '', subst_faisab: '', subst_decision: '', subst_motif: '',
   
    // ── Inventaire ──
     etat: '',           // solide, liquide, gaz, aérosol, pâte
@@ -2123,6 +2424,7 @@ function _evaluate() {
   };
   safeRender(() => renderSynthesis(scores, incompats), 'synthesis');
   safeRender(() => renderAlertes(scores), 'alertes');
+  safeRender(() => renderSubstitution(scores), 'substitution');
   window._derniereEval = { scores, incompats, date: new Date() };
   safeRender(() => renderScoreTable(scores), 'scoreTable');
   safeRender(() => renderMatrix(scores, compatMatrix, incompats), 'matrix');
@@ -3108,6 +3410,7 @@ document.addEventListener('DOMContentLoaded', () => {
   bindClick('btn-reset', resetAll);
   bindClick('btn-csv', exportDUERP);
   bindClick('btn-word', exportFicheMdT);
+  bindClick('btn-subst', exportSubstitution);
 });
 
 updateAIModeUI();
