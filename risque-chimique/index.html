@@ -819,6 +819,20 @@ body {
   cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.3);
   z-index: 1000;
 }
+/* ── Version experte ── */
+.expert-block{margin-top:12px;border:1px solid #c7d2fe;background:#f8faff;border-radius:10px;padding:10px 12px}
+.expert-block summary{cursor:pointer;font-weight:600;font-size:13px;color:#3730a3;list-style:none}
+.expert-block .form-help b{color:#3730a3}
+.flag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;margin:2px 3px 2px 0;white-space:nowrap}
+.flag.rouge{background:#fee2e2;color:#991b1b}.flag.orange{background:#ffedd5;color:#9a3412}.flag.gris{background:#f1f5f9;color:#475569}
+.alerte{border-left:4px solid #94a3b8;background:#f8fafc;border-radius:8px;padding:8px 12px;margin:6px 0;font-size:13px}
+.alerte.rouge{border-color:#dc2626;background:#fef2f2}.alerte.orange{border-color:#ea580c;background:#fff7ed}
+.proc-box{margin-top:18px;border:1px solid var(--border);border-radius:12px;padding:14px 16px;background:#fff}
+.proc-box h3{margin:0 0 4px;font-size:15px}
+.proc-item{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:4px 0;cursor:pointer}
+.proc-item.vig span{color:var(--text-muted)}
+.proc-sep{margin:8px 0 2px;font-size:11.5px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em}
+.voie-sub{display:block;font-size:10.5px;color:var(--text-muted);font-weight:400}
 </style>
 <script src="avertissement-prototype.js" defer></script>
 </head>
@@ -875,12 +889,28 @@ body {
       <span class="counter" id="counter">0 produit</span>
     </div>
 
+    <div class="form-row" style="margin-bottom:14px;">
+      <div class="form-group">
+        <label>Entreprise / unité de travail évaluée</label>
+        <input type="text" id="ctx-unite" placeholder="ex : Garage Martin — atelier mécanique" />
+      </div>
+      <div class="form-group">
+        <label>Évaluation réalisée par</label>
+        <input type="text" id="ctx-evaluateur" placeholder="ex : IDE-ST, IPRP, préventeur" />
+      </div>
+    </div>
     <div id="products-list"></div>
 
     <button class="btn btn-add" onclick="addProduct()">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
       Ajouter un produit
     </button>
+
+    <div class="proc-box">
+      <h3>🏭 Procédés et émissions cancérogènes du poste</h3>
+      <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 8px;">Ces expositions n'ont pas de FDS : elles viennent du procédé de travail. Cochez celles qui concernent le poste (arrêté du 26 octobre 2020 fixant la liste des procédés cancérogènes).</p>
+      <div id="procedes-list"></div>
+    </div>
   </div>
 
   <div class="actions-bar">
@@ -891,6 +921,8 @@ body {
     <button class="btn btn-secondary" id="btn-print">
       🖨️ Imprimer / PDF
     </button>
+    <button class="btn btn-secondary" id="btn-csv">📊 Export DUERP (CSV)</button>
+    <button class="btn btn-secondary" id="btn-word">📄 Fiche médecin du travail (Word)</button>
     <button class="btn btn-secondary" id="btn-reset">
       ⟲ Réinitialiser
     </button>
@@ -914,10 +946,16 @@ body {
       <div class="synthesis-verdict" id="verdict"></div>
     </div>
 
+    <!-- ALERTES RÉGLEMENTAIRES -->
+    <div class="results-section" id="alertes-section">
+      <h3>Alertes réglementaires et populations sensibles</h3>
+      <div id="alertes"></div>
+    </div>
+
     <!-- SCORES INDIVIDUELS -->
     <div class="results-section">
       <h3>Risque individuel par produit <span class="badge-num" id="badge-prod">0</span></h3>
-      <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:14px;">Score de risque potentiel = <strong>Classe de Danger (1-5)</strong> × <strong>Classe d'Exposition (1-4)</strong>. Méthode INRS ED 6179.</p>
+      <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:14px;"><strong>1. Risque potentiel</strong> = classe de danger (1-5, d'après les mentions H) × exposition potentielle (durée, fréquence, quantité). <strong>2. Inhalation</strong> = danger × volatilité ou pulvérulence × procédé × protection collective. <strong>3. Cutané</strong> = danger cutané × surface exposée × durée. Logique inspirée de la méthode INRS de hiérarchisation et d'évaluation ; barèmes à valider par l'expertise toxicologique.</p>
       <div style="overflow-x:auto;">
         <table class="score-table" id="score-tbl"></table>
       </div>
@@ -1197,6 +1235,297 @@ function scoreCategory(score) {
   return                  { cat: "Élevé",        cls: "score-eleve",  priority: 1 };
 }
 
+// ════════════════════════════════════════════════════════════════
+// ── VERSION EXPERTE : mentions H, drapeaux réglementaires, voies d'exposition
+//    Logique inspirée de la méthode INRS de hiérarchisation puis d'évaluation
+//    par voie (inhalation / cutanée). Barèmes PréventIA-LaB, à valider par
+//    l'expertise toxicologique du service.
+// ════════════════════════════════════════════════════════════════
+// Classe de danger santé (1 à 5) par mention H — les mentions physiques (H2xx) n'entrent pas ici
+const H_CLASSE = {
+  5: ['H340','H350','H350i','H360','H300','H310','H330','H370','H372'],
+  4: ['H301','H311','H331','H314','H334','H341','H351','H361','H362','H371','H373','EUH029','EUH031','EUH032'],
+  3: ['H302','H312','H332','H317','H318','H335','H336','H304','EUH071'],
+  2: ['H315','H319','EUH066']
+};
+// Mentions pertinentes pour la voie cutanée (classe propre à cette voie)
+const H_CUTANE = { H310:5, H311:4, H312:3, H314:4, H317:3, H315:2, EUH066:2, H340:4, H350:4, H360:4 };
+
+// "H225, H319 ; H360FD" → ['H225','H319','H360FD']
+function parseH(txt) {
+  if (!txt) return [];
+  const out = String(txt).toUpperCase().match(/EUH\s?\d{3}|H\s?\d{3}[A-Z]{0,2}/g) || [];
+  return [...new Set(out.map(c => c.replace(/\s/g,'').replace(/^(H\d{3})I$/, '$1i')))];
+}
+const baseH = c => c.replace(/^(H\d{3}).*$/, '$1');           // H360FD → H360, H350i → H350
+function codesH(p) { return parseH(p.mentions_h); }
+
+function classeDangerExpert(p) {
+  const codes = codesH(p);
+  if (codes.length) {
+    let cd = 1;
+    codes.forEach(c => {
+      for (const k of [5,4,3,2]) if (H_CLASSE[k].includes(c) || H_CLASSE[k].includes(baseH(c))) { if (k > cd) cd = k; break; }
+    });
+    return { cd, source: 'H' };
+  }
+  // Repli : pictogrammes (estimation). Le SGH08 couvre aussi l'aspiration, les sensibilisants
+  // respiratoires et la toxicité d'organe : il est compté 4, pas 5.
+  let cd = 1;
+  (p.pictos || []).forEach(pc => {
+    const v = pc === 'SGH08' ? 4 : (PICTOGRAMS[pc] ? PICTOGRAMS[pc].cd_min : 1);
+    if (v > cd) cd = v;
+  });
+  return { cd, source: (p.pictos || []).length ? 'picto' : 'aucune' };
+}
+function classeCutane(p, cdGlobal) {
+  const codes = codesH(p);
+  if (!codes.length) return cdGlobal;
+  let c = 1;
+  codes.forEach(h => { const v = H_CUTANE[h] || H_CUTANE[baseH(h)]; if (v && v > c) c = v; });
+  return c;
+}
+
+// CMR au sens réglementaire (catégories 1A/1B) : H340, H350, H360 — ou classement saisi
+function estCMR1(p) {
+  if (codesH(p).some(c => ['H340','H350','H360'].includes(baseH(c)))) return true;
+  return !!(p.fds_meta && p.fds_meta.cmr && ['1A','1B'].includes(String(p.fds_meta.cmr_cat || '').toUpperCase()));
+}
+function estCMR2(p) { return codesH(p).some(c => ['H341','H351','H361'].includes(baseH(c))); }
+function aH(p, ...liste) { return codesH(p).some(c => liste.includes(baseH(c))); }
+
+// Volatilité (liquides) ou pulvérulence (solides) : 1 faible, 2 moyenne, 3 forte
+function classeVolatilite(p) {
+  const etat = p.etat || '';
+  if (etat === 'gaz' || etat === 'aerosol') return { v: 3, estime: false };
+  if (etat === 'pate') return { v: 1, estime: false };
+  if (etat === 'solide') {
+    const m = { faible: 1, moyenne: 2, forte: 3 }[p.pulverulence];
+    return m ? { v: m, estime: false } : { v: 2, estime: true };
+  }
+  const eb = parseFloat(p.eb), tu = parseFloat(p.t_usage);
+  const t = isNaN(tu) ? 20 : tu;
+  if (isNaN(eb)) return { v: 2, estime: true };
+  let v = eb < 50 ? 3 : (eb <= 150 ? 2 : 1);
+  if (t >= eb - 30 || t > 50) v = Math.min(3, v + 1);                    // utilisation à chaud
+  return { v, estime: false };
+}
+const PROCEDE_CLASSE = { ferme: 1, manuel_ferme: 2, manuel_ouvert: 3, aerosol: 4 };
+const PROT_COLL = {
+  aucune:  { f: 1,    label: "Aucune" },
+  vg:      { f: 0.75, label: "Ventilation générale" },
+  captage: { f: 0.5,  label: "Captage à la source" },
+  clos:    { f: 0.25, label: "Vase clos / enceinte" }
+};
+function catVoie(score, seuils) {           // seuils [faible<, modéré<, significatif<]
+  if (score === 0) return { cat: "Sans objet", cls: "score-faible", rang: 0 };
+  if (score < seuils[0]) return { cat: "Faible", cls: "score-faible", rang: 1 };
+  if (score < seuils[1]) return { cat: "Modéré", cls: "score-modere", rang: 2 };
+  if (score < seuils[2]) return { cat: "Significatif", cls: "score-signif", rang: 3 };
+  return { cat: "Élevé", cls: "score-eleve", rang: 4 };
+}
+function scoreInhalation(p, cd) {
+  const vol = classeVolatilite(p);
+  const proc = PROCEDE_CLASSE[p.procede] || 3;
+  const pc = PROT_COLL[p.prot_coll] || PROT_COLL.aucune;
+  const s = Math.round(cd * vol.v * proc * pc.f * 10) / 10;            // 0,25 à 60
+  return { score: s, vol, proc, pc, ...catVoie(s, [8, 18, 30]) };
+}
+function scoreCutane(p, cdCut) {
+  const surf = parseInt(p.surface || '0');
+  const d = parseInt(p.duree) || 1;
+  const s = cdCut * surf * d;                                         // 0 à 80
+  return { score: s, surf, ...catVoie(s, [8, 20, 40]) };
+}
+
+// Drapeaux réglementaires par produit
+function drapeauxProduit(p) {
+  const f = [];
+  if (estCMR1(p)) f.push({ niv: 'rouge', code: 'CMR1', label: 'CMR 1A/1B',
+    texte: "Substitution obligatoire (R.4412-66), vase clos si techniquement possible, liste des travailleurs exposés et traçabilité, SIR (R.4624-23). Interdit aux jeunes sauf dérogation (D.4153-17)." });
+  if (aH(p, 'H360')) f.push({ niv: 'rouge', code: 'REPRO', label: 'Grossesse',
+    texte: "Reprotoxique 1A/1B : affectation interdite aux femmes enceintes et allaitantes (D.4152-10)." });
+  if (estCMR2(p) && !estCMR1(p)) f.push({ niv: 'orange', code: 'CMR2', label: 'CMR 2 (suspecté)',
+    texte: "Ne relève pas du régime CMR réglementaire ni du SIR à ce titre, mais substitution recommandée et exposition à réduire au minimum." });
+  if (aH(p, 'H361', 'H362')) f.push({ niv: 'orange', code: 'GROSS', label: 'Grossesse / allaitement',
+    texte: "Informer les salariées ; avis du médecin du travail en cas de grossesse ou d'allaitement." });
+  if (aH(p, 'H334')) f.push({ niv: 'orange', code: 'SENSR', label: 'Sensibilisant respiratoire',
+    texte: "Risque d'asthme professionnel (tableau MP 66) : réduire l'exposition au minimum, repérer tôt rhinite et symptômes respiratoires." });
+  if (aH(p, 'H317')) f.push({ niv: 'orange', code: 'SENSC', label: 'Sensibilisant cutané',
+    texte: "Risque d'eczéma allergique (tableau MP 65) : éviter tout contact cutané, gants adaptés au temps de perméation." });
+  if (aH(p, 'H300', 'H310', 'H330')) f.push({ niv: 'orange', code: 'TOXA', label: 'Toxique aigu (cat. 1-2)',
+    texte: "Procédure d'urgence, conduite à tenir affichée, accès restreint. Ne justifie pas à lui seul un SIR." });
+  if (p.vlep_contr) f.push({ niv: 'orange', code: 'VLEP', label: 'VLEP contraignante',
+    texte: "Contrôle technique du respect de la VLEP au moins une fois par an par un organisme accrédité (R.4412-27 et suivants)." });
+  if (!codesH(p).length) f.push({ niv: 'gris', code: 'DATA', label: 'Mentions H manquantes',
+    texte: "Danger estimé à partir des pictogrammes : saisir les mentions H de la FDS (section 2) pour un résultat fiable." });
+  if (p.fds_date) {
+    const age = (Date.now() - new Date(p.fds_date).getTime()) / (365.25 * 864e5);
+    if (age > 3) f.push({ niv: 'gris', code: 'FDS', label: 'FDS ancienne',
+      texte: "FDS de plus de 3 ans : demander au fournisseur la version à jour." });
+  }
+  return f;
+}
+
+// Procédés cancérogènes — arrêté du 26 octobre 2020 (liste à vérifier lors des mises à jour)
+const PROCEDES_CANCERO = [
+  { id: 'bois',     label: "Travaux exposant aux poussières de bois inhalables" },
+  { id: 'silice',   label: "Travaux exposant à la silice cristalline alvéolaire issue de procédés de travail" },
+  { id: 'diesel',   label: "Travaux exposant aux émissions d'échappement de moteurs diesel" },
+  { id: 'huiles',   label: "Travaux exposant la peau aux huiles minérales usagées de moteurs à combustion interne" },
+  { id: 'hap',      label: "Travaux exposant aux HAP de la suie, du goudron, de la poix, de la fumée ou des poussières de houille" },
+  { id: 'formol',   label: "Travaux exposant au formaldéhyde" },
+  { id: 'nickel',   label: "Grillage et électroraffinage des mattes de nickel" },
+  { id: 'auramine', label: "Fabrication d'auramine" },
+  { id: 'ipa',      label: "Procédé à l'acide fort dans la fabrication d'alcool isopropylique" }
+];
+// Émissions à surveiller hors liste réglementaire
+const EMISSIONS_VIGILANCE = [
+  { id: 'soudage', label: "Fumées de soudage (classées cancérogènes par le CIRC ; chrome VI et nickel pour l'inox)" },
+  { id: 'incendie', label: "Fumées d'incendie ou de combustion" }
+];
+let procedesCoches = [];
+try { procedesCoches = JSON.parse(localStorage.getItem('preventia_chimique_procedes') || '[]'); } catch (_) {}
+function toggleProcede(id, on) {
+  procedesCoches = procedesCoches.filter(x => x !== id);
+  if (on) procedesCoches.push(id);
+  try { localStorage.setItem('preventia_chimique_procedes', JSON.stringify(procedesCoches)); } catch (_) {}
+}
+function procedesCancerogenesCoches() { return PROCEDES_CANCERO.filter(x => procedesCoches.includes(x.id)); }
+function emissionsVigilanceCochees() { return EMISSIONS_VIGILANCE.filter(x => procedesCoches.includes(x.id)); }
+function renderProcedesChecklist() {
+  const el = document.getElementById('procedes-list');
+  if (!el) return;
+  const ligne = (x, cls) => `<label class="proc-item ${cls}"><input type="checkbox" ${procedesCoches.includes(x.id) ? 'checked' : ''}
+      onchange="toggleProcede('${x.id}', this.checked)" /> <span>${escapeHtml(x.label)}</span></label>`;
+  el.innerHTML = PROCEDES_CANCERO.map(x => ligne(x, '')).join('') +
+    `<div class="proc-sep">Émissions à surveiller (hors liste réglementaire)</div>` +
+    EMISSIONS_VIGILANCE.map(x => ligne(x, 'vig')).join('');
+}
+
+// ════════════════════════════════════════════════════════════════
+// ── EXPORTS : lignes DUERP (CSV) et fiche pour le médecin du travail (Word)
+// ════════════════════════════════════════════════════════════════
+function contexteEval() {
+  return {
+    unite: (document.getElementById('ctx-unite') || {}).value || '',
+    evaluateur: (document.getElementById('ctx-evaluateur') || {}).value || ''
+  };
+}
+function evalCourante() {
+  if (!window._derniereEval) { evaluate(); }
+  return window._derniereEval;
+}
+function telecharger(contenu, nom, type) {
+  const blob = contenu instanceof Blob ? contenu : new Blob([contenu], { type });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = nom;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function mesuresProduit(s) {
+  const m = [];
+  if (estCMR1(s.p)) m.push("Substitution obligatoire, vase clos ou captage, liste des travailleurs exposés, SIR");
+  if (s.inh.rang >= 3) m.push(s.p.prot_coll === 'captage' || s.p.prot_coll === 'clos' ? "Vérifier l'efficacité de la protection collective" : "Captage à la source ou vase clos");
+  if (s.cut.rang >= 3) m.push("Supprimer le contact cutané, gants selon le temps de perméation");
+  if (aH(s.p, 'H334', 'H317')) m.push("Réduire l'exposition au minimum (sensibilisant)");
+  if (s.p.vlep_contr) m.push("Contrôle annuel de la VLEP contraignante");
+  if (!m.length) m.push("Maintenir les mesures en place, notice de poste, EPI adaptés");
+  return m.join(' ; ');
+}
+function exportDUERP() {
+  const ev = evalCourante(); if (!ev) return;
+  const ctx = contexteEval();
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const ent = ['Unité de travail','Produit / procédé','Mentions H','Classe de danger','Source du danger','Risque potentiel','Inhalation','Cutané','Alertes','Mesures proposées','Priorité','Données vérifiées par','Date de vérification'];
+  const lignes = [ent.map(q).join(';')];
+  ev.scores.forEach(s => {
+    const prio = Math.max(5 - s.cat.priority, s.inh.rang, s.cut.rang, s.flags.some(f => f.niv === 'rouge') ? 4 : 0);
+    lignes.push([ctx.unite || s.p.localisation, s.p.nom, parseH(s.p.mentions_h).join(' '), s.cd, s.dangerSource === 'H' ? 'mentions H' : 'pictogrammes (estimé)',
+      `${s.cat.cat} (${s.score})`, `${s.inh.cat} (${s.inh.score})`, `${s.cut.cat} (${s.cut.score})`,
+      s.flags.map(f => f.label).join(', '), mesuresProduit(s), ['', 'Faible', 'Modérée', 'Haute', 'Très haute'][prio] || '',
+      s.p.valide_par, s.p.valide_date].map(q).join(';'));
+  });
+  procedesCancerogenesCoches().forEach(x => lignes.push([ctx.unite, x.label, '', 5, 'arrêté 26/10/2020', '', '', '', 'Procédé cancérogène',
+    'Captage à la source, mesurages, liste des travailleurs exposés, SIR', 'Très haute', '', ''].map(q).join(';')));
+  telecharger('﻿' + lignes.join('\r\n'), `duerp-risque-chimique-${new Date().toISOString().slice(0,10)}.csv`, 'text/csv;charset=utf-8');
+}
+function exportFicheMdT() {
+  if (!window.docx) { alert("La bibliothèque Word se charge encore. Réessayez dans quelques secondes (connexion internet nécessaire)."); return; }
+  const ev = evalCourante(); if (!ev) return;
+  const ctx = contexteEval();
+  const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, ShadingType, BorderStyle } = docx;
+  const NAVY = "12243A", GREY = "5A6470";
+  const t = (txt, o = {}) => new TextRun({ text: String(txt ?? ''), size: o.size || 19, bold: !!o.bold, color: o.color, italics: !!o.italics, font: 'Calibri' });
+  const p = (txt, o = {}) => new Paragraph({ spacing: { after: 80 }, children: [t(txt, o)] });
+  const h = txt => new Paragraph({ spacing: { before: 240, after: 100 }, border: { bottom: { color: "DDDDDD", style: BorderStyle.SINGLE, size: 6, space: 4 } }, children: [t(txt, { bold: true, size: 24, color: NAVY })] });
+  const cell = (txt, o = {}) => new TableCell({ shading: o.bg ? { type: ShadingType.CLEAR, fill: o.bg } : undefined,
+    margins: { top: 40, bottom: 40, left: 70, right: 70 }, children: [new Paragraph({ children: [t(txt, { bold: o.bold, size: 17 })] })] });
+  const c = [];
+  c.push(new Paragraph({ children: [t("ÉVALUATION DU RISQUE CHIMIQUE", { bold: true, size: 34, color: NAVY })] }));
+  c.push(p("Synthèse transmise au médecin du travail et à l'expertise toxicologique du service", { color: GREY }));
+  c.push(p(`Unité de travail : ${ctx.unite || '—'}   ·   Évaluation : ${ctx.evaluateur || '—'}   ·   ${ev.date.toLocaleDateString('fr-FR')}`));
+  c.push(p("Prototype PréventIA-LaB : la FDS du fournisseur fait foi. Résultats à valider par le médecin du travail et la toxicologue.", { italics: true, color: "C2410C", size: 17 }));
+  const proc = procedesCancerogenesCoches(), vig = emissionsVigilanceCochees();
+  c.push(h("1. Procédés et émissions cancérogènes"));
+  if (proc.length) proc.forEach(x => c.push(p("■ " + x.label + " (arrêté du 26/10/2020)", { bold: true })));
+  vig.forEach(x => c.push(p("□ " + x.label + " — à surveiller")));
+  if (!proc.length && !vig.length) c.push(p("Aucun procédé cancérogène signalé.", { italics: true, color: GREY }));
+  c.push(h("2. Produits évalués"));
+  const head = ['Produit','Mentions H','Danger','Potentiel','Inhalation','Cutané','Alertes'];
+  c.push(new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: [
+    new TableRow({ tableHeader: true, children: head.map(x => cell(x, { bold: true, bg: 'F1F3F9' })) }),
+    ...ev.scores.map(s => new TableRow({ children: [
+      cell(s.p.nom || `Produit ${s.idx + 1}`, { bold: true }),
+      cell(parseH(s.p.mentions_h).join(' ') || '(non saisies)'),
+      cell(`${s.cd}/5${s.dangerSource === 'H' ? '' : ' (estimé)'}`),
+      cell(`${s.cat.cat} (${s.score})`), cell(`${s.inh.cat} (${s.inh.score})`), cell(`${s.cut.cat} (${s.cut.score})`),
+      cell(s.flags.map(f => f.label).join(', ') || '—')
+    ] }))
+  ] }));
+  c.push(h("3. Alertes réglementaires"));
+  const vues = new Set();
+  ev.scores.forEach(s => s.flags.filter(f => f.niv !== 'gris').forEach(f => {
+    if (vues.has(f.code)) return; vues.add(f.code);
+    const prods = ev.scores.filter(x => x.flags.some(g => g.code === f.code)).map(x => x.p.nom).join(', ');
+    c.push(new Paragraph({ spacing: { after: 80 }, children: [t(`${f.label} — ${prods} : `, { bold: true }), t(f.texte)] }));
+  }));
+  if (!vues.size) c.push(p("Aucune alerte à partir des données saisies.", { italics: true, color: GREY }));
+  c.push(h("4. Mesures proposées par produit"));
+  ev.scores.forEach(s => c.push(new Paragraph({ spacing: { after: 60 }, children: [t((s.p.nom || 'Produit') + ' : ', { bold: true }), t(mesuresProduit(s))] })));
+  c.push(h("5. Fiabilité des données"));
+  ev.scores.forEach(s => c.push(p(`${s.p.nom || 'Produit'} — FDS ${s.p.fds_ref || 'réf. non saisie'}${s.p.fds_date ? ' du ' + new Date(s.p.fds_date).toLocaleDateString('fr-FR') : ''} · ${s.p.fds_meta ? 'données proposées par l\'IA, à vérifier' : 'saisie manuelle'} · vérifié par : ${s.p.valide_par || '—'}`, { size: 17 })));
+  c.push(h("6. Avis et validation"));
+  c.push(p("Avis du médecin du travail :")); c.push(p("")); c.push(p(""));
+  c.push(p("Avis de l'expertise toxicologique :")); c.push(p("")); c.push(p(""));
+  c.push(p("Date et signature :"));
+  const doc = new Document({ creator: "PréventIA-LaB", title: "Évaluation du risque chimique",
+    sections: [{ properties: { page: { margin: { top: 900, bottom: 900, left: 1000, right: 1000 } } }, children: c }] });
+  Packer.toBlob(doc).then(b => telecharger(b, `evaluation-risque-chimique-${new Date().toISOString().slice(0,10)}.docx`));
+}
+(function chargerDocx() {
+  const SOURCES = ['https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js', 'https://unpkg.com/docx@8.5.0/build/index.umd.js', 'https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.iife.js'];
+  let i = 0;
+  (function suivant() {
+    if (window.docx || i >= SOURCES.length) return;
+    const sc = document.createElement('script'); sc.src = SOURCES[i++]; sc.onerror = suivant; document.head.appendChild(sc);
+  })();
+})();
+
+// Mise à jour d'un champ avec nouveau rendu (pour les listes déroulantes)
+function setP(id, key, val) { updateProduct(id, key, val); render(); }
+
+// Complète un produit à partir de la réponse de l'IA (texte ou photo)
+function completerDepuisIA(p, data) {
+  const codes = Array.isArray(data.mentions_h_codes) ? data.mentions_h_codes.join(', ')
+              : (Array.isArray(data.mentions_h_principales) ? data.mentions_h_principales.join(', ') : '');
+  if (codes && !p.mentions_h) p.mentions_h = parseH(codes).join(', ');
+  if (typeof data.point_ebullition_c === 'number' && !p.eb) p.eb = String(data.point_ebullition_c);
+  if (['liquide','solide','gaz','aerosol','pate'].includes(data.etat_physique) && !p.etat) p.etat = data.etat_physique;
+  if (data.vlep_contraignante === true) p.vlep_contr = true;
+  p.ia_a_verifier = true;
+}
+
 // ── État ────────────────────────────────────────────────────
 let products = [];
 let nextId = 1;
@@ -1228,6 +1557,9 @@ function addProduct() {
     frequence: '1',
     quantite: '',
     procede: 'manuel_ferme',
+    // ── Version experte ──
+    mentions_h: '', eb: '', t_usage: '', pulverulence: '', qte_classe: '2',
+    prot_coll: 'aucune', surface: '1', vlep_contr: false, valide_par: '', valide_date: '',
   
    // ── Inventaire ──
     etat: '',           // solide, liquide, gaz, aérosol, pâte
@@ -1347,7 +1679,7 @@ function render() {
           <label>Quantité utilisée (L ou kg / jour)</label>
           <input type="text" value="${escapeHtml(p.quantite)}" placeholder="ex : 2 L/jour"
             oninput="updateProduct(${p.id}, 'quantite', this.value)" />
-          <div class="form-help">Indicatif (non utilisé dans le calcul ED 6179 simplifié)</div>
+          <div class="form-help">Indicatif — le calcul utilise la classe de quantité (paramètres experts)</div>
         </div>
       </div>
 
@@ -1377,12 +1709,102 @@ function render() {
           <label>Procédé / mode de mise en œuvre</label>
           <select onchange="updateProduct(${p.id}, 'procede', this.value)">
             <option value="ferme"        ${p.procede === 'ferme' ? 'selected' : ''}>Système clos / automatisé (aucun contact)</option>
-            <option value="manuel_ferme" ${p.procede === 'manuel_ferme' ? 'selected' : ''}>Manuel en système confiné / ventilé (sorbonne, captage)</option>
+            <option value="manuel_ferme" ${p.procede === 'manuel_ferme' ? 'selected' : ''}>Manuel semi-clos (récipient couvert, transvasement limité)</option>
             <option value="manuel_ouvert"${p.procede === 'manuel_ouvert' ? 'selected' : ''}>Manuel à l'air libre (versement, mélange)</option>
             <option value="aerosol"      ${p.procede === 'aerosol' ? 'selected' : ''}>Pulvérisation, aérosol, vapeur, dispersion</option>
           </select>
         </div>
       </div>
+      <details class="expert-block" open>
+        <summary>🔬 Paramètres experts — mentions H et voies d'exposition</summary>
+        <div class="form-row full" style="margin-top:8px;">
+          <div class="form-group">
+            <label>Mentions de danger H (FDS, section 2)</label>
+            <input type="text" value="${escapeHtml(p.mentions_h || '')}" placeholder="ex : H225, H319, H336 — ou H350, H360FD, EUH066"
+              onchange="setP(${p.id}, 'mentions_h', this.value)" />
+            <div class="form-help">${(() => { const d = classeDangerExpert(p); return d.source === 'H'
+              ? `Classe de danger <b>${d.cd}/5</b> calculée à partir des mentions H. ` + drapeauxProduit(p).filter(f => f.niv !== 'gris').map(f => `<span class="flag ${f.niv}">${escapeHtml(f.label)}</span>`).join('')
+              : `<b>Sans mentions H</b>, le danger est estimé à partir des pictogrammes (classe ${d.cd}/5, moins précis).`; })()}</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>État physique</label>
+            <select onchange="setP(${p.id}, 'etat', this.value)">
+              <option value="" ${!p.etat?'selected':''}>— Choisir —</option>
+              <option value="liquide" ${p.etat==='liquide'?'selected':''}>Liquide</option>
+              <option value="solide" ${p.etat==='solide'?'selected':''}>Solide / Poudre</option>
+              <option value="gaz" ${p.etat==='gaz'?'selected':''}>Gaz</option>
+              <option value="aerosol" ${p.etat==='aerosol'?'selected':''}>Aérosol</option>
+              <option value="pate" ${p.etat==='pate'?'selected':''}>Pâte / Gel</option>
+            </select>
+          </div>
+          ${p.etat === 'solide' ? `
+          <div class="form-group">
+            <label>Pulvérulence</label>
+            <select onchange="setP(${p.id}, 'pulverulence', this.value)">
+              <option value="" ${!p.pulverulence?'selected':''}>— Non précisée (moyenne par défaut) —</option>
+              <option value="faible" ${p.pulverulence==='faible'?'selected':''}>Faible — granulés, pastilles, paillettes</option>
+              <option value="moyenne" ${p.pulverulence==='moyenne'?'selected':''}>Moyenne — poudre grossière, retombe vite</option>
+              <option value="forte" ${p.pulverulence==='forte'?'selected':''}>Forte — poudre fine, nuage persistant</option>
+            </select>
+          </div>` : `
+          <div class="form-group">
+            <label>Point d'ébullition (°C) · température d'utilisation (°C)</label>
+            <div style="display:flex; gap:8px;">
+              <input type="number" value="${escapeHtml(p.eb || '')}" placeholder="Éb. ex : 56" onchange="setP(${p.id}, 'eb', this.value)" />
+              <input type="number" value="${escapeHtml(p.t_usage || '')}" placeholder="T° usage : 20" onchange="setP(${p.id}, 't_usage', this.value)" />
+            </div>
+            <div class="form-help">FDS, section 9. Sert à estimer la volatilité.</div>
+          </div>`}
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Quantité manipulée par opération</label>
+            <select onchange="setP(${p.id}, 'qte_classe', this.value)">
+              <option value="1" ${p.qte_classe==='1'?'selected':''}>&lt; 100 g ou mL</option>
+              <option value="2" ${(p.qte_classe||'2')==='2'?'selected':''}>100 g à 10 kg ou L</option>
+              <option value="3" ${p.qte_classe==='3'?'selected':''}>10 à 1 000 kg ou L</option>
+              <option value="4" ${p.qte_classe==='4'?'selected':''}>&gt; 1 000 kg ou L</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Protection collective en place</label>
+            <select onchange="setP(${p.id}, 'prot_coll', this.value)">
+              ${Object.entries(PROT_COLL).map(([k, v]) => `<option value="${k}" ${(p.prot_coll||'aucune')===k?'selected':''}>${v.label}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Surface de peau exposée (contact possible)</label>
+            <select onchange="setP(${p.id}, 'surface', this.value)">
+              <option value="0" ${p.surface==='0'?'selected':''}>Aucun contact cutané</option>
+              <option value="1" ${(p.surface||'1')==='1'?'selected':''}>Une main / doigts</option>
+              <option value="2" ${p.surface==='2'?'selected':''}>Deux mains</option>
+              <option value="3" ${p.surface==='3'?'selected':''}>Mains et avant-bras</option>
+              <option value="4" ${p.surface==='4'?'selected':''}>Bras, tronc ou visage</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>VLEP contraignante</label>
+            <label style="display:flex; gap:8px; align-items:flex-start; font-weight:400; text-transform:none; font-size:13px; line-height:1.4; padding-top:8px;">
+              <input type="checkbox" style="margin-top:2px; flex:none;" ${p.vlep_contr?'checked':''} onchange="setP(${p.id}, 'vlep_contr', this.checked)" />
+              <span>Oui — contrôle annuel obligatoire par un organisme accrédité</span>
+            </label>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Données vérifiées par (toxicologue, médecin du travail…)</label>
+            <input type="text" value="${escapeHtml(p.valide_par || '')}" placeholder="Nom et fonction" oninput="updateProduct(${p.id}, 'valide_par', this.value)" />
+          </div>
+          <div class="form-group">
+            <label>Date de vérification</label>
+            <input type="date" value="${escapeHtml(p.valide_date || '')}" oninput="updateProduct(${p.id}, 'valide_date', this.value)" />
+          </div>
+        </div>
+      </details>
     </div>
     <!-- ── Bloc Inventaire ── -->
       <details class="inventory-details" style="margin-top:12px;border-top:1px solid var(--border);padding-top:12px;">
@@ -1478,14 +1900,22 @@ Réponds UNIQUEMENT par un objet JSON valide (pas de texte avant ou après, pas 
   "cmr_categorie": null,
   "remarques_prevention": "Phrase courte (max 200 caractères) avec point clé de prévention ou incompatibilité majeure",
   "confiance": "high",
-  "source_indicative": "FDS fournisseur type / INRS FT 3 / ECHA / etc."
+  "source_indicative": "FDS fournisseur type / INRS FT 3 / ECHA / etc.",
+  "mentions_h_codes": ["H225", "H319", "H336"],
+  "vlep_contraignante": false,
+  "point_ebullition_c": 56,
+  "etat_physique": "liquide"
 }
 
 CONTRAINTES STRICTES :
 - "pictogrammes_sgh" : liste de codes parmi SGH01, SGH02, SGH03, SGH04, SGH05, SGH06, SGH07, SGH08, SGH09 (uniquement). Liste vide [] si aucun.
 - "famille_chimique" : une seule valeur parmi : none, acide_fort, acide_faible, base_forte, base_faible, comburant, inflammable, reducteur, solvant_chl, metal_alc, cyanure, hypochlorite, sulfure, amine, peroxyde, nitrate, autre
 - "point_eclair_c" : nombre en °C, ou null si non applicable (solide non inflammable, gaz, etc.)
-- "vlep_8h_ppm" : VLEP-8h indicative en ppm si valeur officielle (INRS ED 984 / CIRC), sinon null
+- "vlep_8h_ppm" : VLEP-8h en ppm uniquement si valeur officielle française (INRS ED 984, arrêtés VLEP), sinon null — ne jamais estimer
+- "vlep_contraignante" : true si au moins un composant a une VLEP contraignante en France, false sinon, null si incertain
+- "mentions_h_codes" : liste des codes H et EUH exacts (ex : ["H225","H319","H336"]), [] si inconnus — ne jamais inventer
+- "point_ebullition_c" : nombre en °C (FDS section 9) ou null
+- "etat_physique" : "liquide", "solide", "gaz", "aerosol" ou "pate"
 - "cmr" : true uniquement si classé CMR catégorie 1A ou 1B selon CLP
 - "cmr_categorie" : "1A", "1B", "2" ou null
 - "confiance" : "high" (substance courante bien documentée), "medium" (produit commercial reconnu mais paramètres approximatifs), "low" (produit incertain ou multiples formulations possibles)
@@ -1583,6 +2013,7 @@ async function searchFDS(productId) {
     };
 
     // Si CMR, ajouter SGH08 si pas déjà présent
+    completerDepuisIA(p, data);
     if (p.fds_meta.cmr && !p.pictos.includes('SGH08')) p.pictos.push('SGH08');
 
     render();
@@ -1646,15 +2077,21 @@ function _evaluate() {
 
   // 1. Scores individuels
   const scores = products.map((p, idx) => {
-    const cd = classeDanger(p.pictos);
-    let e  = classeExposition(p.duree, p.frequence);
+    const danger = classeDangerExpert(p);
+    const cd = danger.cd;
+    // Exposition potentielle : durée, fréquence et quantité
+    const q = parseInt(p.qte_classe || '2');
+    let e = Math.max(1, Math.min(4, Math.round(((parseInt(p.duree)||1) + 1.2 * (parseInt(p.frequence)||1) + q) / 3.2)));
     // Bonus exposition selon procédé
     if (p.procede === 'ferme') e = Math.max(1, e - 1);
     if (p.procede === 'aerosol') e = Math.min(4, e + 1);
     if (p.procede === 'manuel_ouvert') e = Math.min(4, e + 0); // neutre, c'est le baseline
     const score = cd * e;
     const cat = scoreCategory(score);
-    return { idx, p, cd, e, score, cat };
+    const inh = scoreInhalation(p, cd);
+    const cut = scoreCutane(p, classeCutane(p, cd));
+    const flags = drapeauxProduit(p);
+    return { idx, p, cd, dangerSource: danger.source, e, score, cat, inh, cut, flags };
   });
 
   // 2. Matrice de compatibilité
@@ -1685,6 +2122,8 @@ function _evaluate() {
     try { fn(); } catch (e) { console.error(`[render ${name}]`, e); }
   };
   safeRender(() => renderSynthesis(scores, incompats), 'synthesis');
+  safeRender(() => renderAlertes(scores), 'alertes');
+  window._derniereEval = { scores, incompats, date: new Date() };
   safeRender(() => renderScoreTable(scores), 'scoreTable');
   safeRender(() => renderMatrix(scores, compatMatrix, incompats), 'matrix');
   safeRender(() => renderStorage(scores), 'storage');
@@ -1758,7 +2197,7 @@ function renderSynthesis(scores, incompats) {
   const maxCat = scoreCategory(maxScore);
   const nbEleve = scores.filter(s => s.cat.cat === 'Élevé').length;
   const nbSignif = scores.filter(s => s.cat.cat === 'Significatif').length;
-  const cmrCount = scores.filter(s => s.p.pictos.includes('SGH08') || s.p.pictos.includes('SGH06')).length;
+  const cmrCount = scores.filter(s => estCMR1(s.p)).length + procedesCancerogenesCoches().length;
 
   const grid = document.getElementById('kpi-grid');
   grid.innerHTML = `
@@ -1778,9 +2217,9 @@ function renderSynthesis(scores, incompats) {
       <div class="kpi-sub">${nbEleve} élevé · ${nbSignif} significatif</div>
     </div>
     <div class="kpi">
-      <div class="kpi-label">CMR / Toxiques</div>
+      <div class="kpi-label">CMR 1A/1B + procédés</div>
       <div class="kpi-val ${cmrCount > 0 ? 'v-signif' : 'v-faible'}">${cmrCount}</div>
-      <div class="kpi-sub">SGH06 et/ou SGH08</div>
+      <div class="kpi-sub">d'après mentions H et arrêté 2020</div>
     </div>
     <div class="kpi">
       <div class="kpi-label">Incompatibilités</div>
@@ -1804,35 +2243,57 @@ function renderSynthesis(scores, incompats) {
 }
 
 function renderScoreTable(scores) {
-  // Tri par score décroissant
-  const sorted = [...scores].sort((a, b) => b.score - a.score);
+  // Tri : rang le plus élevé (potentiel, inhalation, cutané) puis score
+  const rang = s => Math.max(5 - s.cat.priority, s.inh.rang, s.cut.rang);
+  const sorted = [...scores].sort((a, b) => rang(b) - rang(a) || b.score - a.score);
   const tbl = document.getElementById('score-tbl');
   tbl.innerHTML = `
     <thead>
       <tr>
         <th>#</th>
         <th>Produit</th>
-        <th>Pictogrammes</th>
-        <th style="text-align:center;">CD<br /><span style="font-weight:400; text-transform:none;">danger</span></th>
-        <th style="text-align:center;">E<br /><span style="font-weight:400; text-transform:none;">exposition</span></th>
-        <th style="text-align:center;">Score</th>
-        <th>Niveau</th>
+        <th style="text-align:center;">Danger<span class="voie-sub">classe /5</span></th>
+        <th style="text-align:center;">Potentiel<span class="voie-sub">CD × E</span></th>
+        <th style="text-align:center;">Inhalation</th>
+        <th style="text-align:center;">Cutané</th>
+        <th>Alertes</th>
       </tr>
     </thead>
     <tbody>
       ${sorted.map(s => `
         <tr>
           <td><strong style="color:var(--purple);">P${s.idx + 1}</strong></td>
-          <td><strong>${escapeHtml(s.p.nom) || '(sans nom)'}</strong>${s.p.quantite ? '<br /><span style="color:var(--text-muted); font-size:11px;">' + escapeHtml(s.p.quantite) + '</span>' : ''}</td>
-          <td>${s.p.pictos.length > 0 ? s.p.pictos.map(c => pictoSVG(c, 24)).join('') : '<span style="color:var(--text-muted);">—</span>'}</td>
-          <td style="text-align:center; font-weight:600;">${s.cd}</td>
-          <td style="text-align:center; font-weight:600;">${s.e}</td>
-          <td style="text-align:center; font-size:16px; font-weight:700;">${s.score}</td>
-          <td><span class="score-pill ${s.cat.cls}">${s.cat.cat}</span></td>
+          <td><strong>${escapeHtml(s.p.nom) || '(sans nom)'}</strong>
+            <span class="voie-sub">${s.p.mentions_h ? escapeHtml(parseH(s.p.mentions_h).join(' ')) : (s.p.pictos.length ? s.p.pictos.map(c => pictoSVG(c, 18)).join('') : '—')}</span></td>
+          <td style="text-align:center; font-weight:700;">${s.cd}<span class="voie-sub">${s.dangerSource === 'H' ? 'mentions H' : 'estimé (picto)'}</span></td>
+          <td style="text-align:center;"><span class="score-pill ${s.cat.cls}">${s.cat.cat}</span><span class="voie-sub">${s.cd} × ${s.e} = ${s.score}</span></td>
+          <td style="text-align:center;"><span class="score-pill ${s.inh.cls}">${s.inh.cat}</span><span class="voie-sub">${s.inh.score}${s.inh.vol.estime ? ' · volatilité estimée' : ''} · ${escapeHtml(s.inh.pc.label)}</span></td>
+          <td style="text-align:center;"><span class="score-pill ${s.cut.cls}">${s.cut.cat}</span><span class="voie-sub">${s.cut.score}</span></td>
+          <td>${s.flags.map(f => `<span class="flag ${f.niv}" title="${escapeHtml(f.texte)}">${escapeHtml(f.label)}</span>`).join('') || '<span style="color:var(--text-muted);">—</span>'}</td>
         </tr>
       `).join('')}
     </tbody>
   `;
+}
+
+// Alertes réglementaires regroupées (produits + procédés)
+function renderAlertes(scores) {
+  const el = document.getElementById('alertes');
+  if (!el) return;
+  const groupes = {};
+  scores.forEach(s => s.flags.forEach(f => {
+    (groupes[f.code] = groupes[f.code] || { ...f, produits: [] }).produits.push(s.p.nom || `Produit ${s.idx + 1}`);
+  }));
+  const proc = procedesCancerogenesCoches(), vig = emissionsVigilanceCochees();
+  let html = '';
+  if (proc.length) html += `<div class="alerte rouge"><strong>🏭 Procédés cancérogènes (arrêté du 26/10/2020) :</strong> ${proc.map(x => escapeHtml(x.label)).join(' ; ')}.<br>
+    Mêmes obligations que pour un CMR 1A/1B : réduction de l'exposition au niveau le plus bas techniquement possible, captage à la source, mesurages, liste des travailleurs exposés, SIR (R.4624-23), interdit aux jeunes sauf dérogation.</div>`;
+  if (vig.length) html += `<div class="alerte orange"><strong>Émissions à surveiller :</strong> ${vig.map(x => escapeHtml(x.label)).join(' ; ')}. Hors liste réglementaire : captage et avis du médecin du travail sur le suivi.</div>`;
+  const ordre = { rouge: 0, orange: 1, gris: 2 };
+  Object.values(groupes).sort((a, b) => ordre[a.niv] - ordre[b.niv]).forEach(g => {
+    html += `<div class="alerte ${g.niv}"><span class="flag ${g.niv}">${escapeHtml(g.label)}</span> <strong>${g.produits.map(escapeHtml).join(', ')}</strong><br>${escapeHtml(g.texte)}</div>`;
+  });
+  el.innerHTML = html || '<p style="color:var(--text-muted); font-style:italic;">Aucune alerte réglementaire identifiée à partir des données saisies.</p>';
 }
 
 function renderMatrix(scores, matrix, incompats) {
@@ -1908,7 +2369,7 @@ function renderStorage(scores) {
     comb:   { label: "Comburants / Oxydants", icon: "⚡", cls: "storage-zone-comb",   rule: "Séparés des inflammables, réducteurs et matières organiques. Local frais.", products: [] },
     acide:  { label: "Acides",               icon: "🧪", cls: "storage-zone-acide",  rule: "Rétention dédiée. Séparer des bases, cyanures, sulfures et métaux.", products: [] },
     base:   { label: "Bases",                icon: "🧪", cls: "storage-zone-base",   rule: "Rétention dédiée. Séparer impérativement des acides.", products: [] },
-    tox:    { label: "Toxiques / CMR",       icon: "☠", cls: "storage-zone-tox",    rule: "Armoire fermée à clé, accès tracé. Suivi médical renforcé R.4412-91.", products: [] },
+    tox:    { label: "Toxiques / CMR",       icon: "☠", cls: "storage-zone-tox",    rule: "Armoire fermée à clé, accès tracé. CMR 1A/1B : suivi individuel renforcé (R.4624-23).", products: [] },
     react:  { label: "Réactifs spéciaux",    icon: "⚠", cls: "storage-zone-react",  rule: "Métaux alcalins (sous huile), peroxydes (réfrigéré), cyanures isolés.", products: [] },
     other:  { label: "Autres / Non classés", icon: "📦", cls: "storage-zone-other",  rule: "À reclasser après consultation de la rubrique 7 de la FDS.", products: [] }
   };
@@ -1927,7 +2388,7 @@ function renderStorage(scores) {
   scores.forEach(s => {
     let zone;
     // Priorité 1 : toxique aigu (SGH06) ou CMR (SGH08 + cmr meta) → zone toxiques
-    const isToxic = s.p.pictos.includes('SGH06') ||
+    const isToxic = s.p.pictos.includes('SGH06') || estCMR1(s.p) ||
                     (s.p.pictos.includes('SGH08') && s.p.fds_meta && s.p.fds_meta.cmr);
     if (isToxic) {
       zone = 'tox';
@@ -2003,7 +2464,8 @@ function renderRecommendations(scores, incompats) {
 
   // Recommandations selon score max et profil
   const maxScore = scores.reduce((m, s) => s.score > m ? s.score : m, 0);
-  const cmrProducts = scores.filter(s => s.p.pictos.includes('SGH08'));
+  const cmrProducts = scores.filter(s => estCMR1(s.p));
+  const procCancero = procedesCancerogenesCoches();
   const toxAigu = scores.filter(s => s.p.pictos.includes('SGH06'));
 
   // Critique
@@ -2019,8 +2481,46 @@ function renderRecommendations(scores, incompats) {
   if (cmrProducts.length > 0) {
     recos.push({
       priority: 1,
-      title: "Étudier la substitution des produits CMR ou sensibilisants (SGH08)",
-      detail: `Obligation de l'employeur de rechercher la substitution des CMR catégorie 1A/1B (Code du travail, art. R.4412-66). À défaut, mise en place d'un système clos, captage à la source, suivi médical renforcé (art. R.4412-91), traçabilité des expositions (DUERP + dossier individuel).`
+      title: `Substituer les produits CMR 1A/1B : ${cmrProducts.map(s => s.p.nom || 'P' + (s.idx + 1)).join(', ')}`,
+      detail: `Obligation de l'employeur (R.4412-66). À défaut : vase clos si techniquement possible, captage à la source, réduction du nombre de salariés exposés, mesurages, liste des travailleurs exposés, suivi individuel renforcé (R.4624-23), traçabilité dans le DUERP et transmission au médecin du travail.`
+    });
+  }
+
+  // Procédés cancérogènes
+  if (procCancero.length > 0) {
+    recos.push({
+      priority: 1,
+      title: "Réduire l'exposition aux procédés cancérogènes du poste",
+      detail: `${procCancero.map(x => x.label).join(' ; ')}. Captage à la source, travail à l'humide quand c'est possible, nettoyage par aspiration, mesurages d'empoussièrement ou de concentration, liste des travailleurs exposés et suivi individuel renforcé (R.4624-23).`
+    });
+  }
+
+  // Sensibilisants
+  const sensib = scores.filter(s => aH(s.p, 'H334', 'H317'));
+  if (sensib.length > 0) {
+    recos.push({
+      priority: 2,
+      title: `Prévenir l'asthme et l'eczéma professionnels : ${sensib.map(s => s.p.nom || 'P' + (s.idx + 1)).join(', ')}`,
+      detail: `Sensibilisants respiratoires (H334) ou cutanés (H317) : exposition au niveau le plus bas possible, substitution, gants choisis selon le temps de perméation, repérage précoce des symptômes (rhinite, eczéma) par le service de santé au travail. Tableaux MP 65 et 66.`
+    });
+  }
+
+  // VLEP contraignantes
+  const vlepC = scores.filter(s => s.p.vlep_contr);
+  if (vlepC.length > 0) {
+    recos.push({
+      priority: 2,
+      title: "Faire contrôler le respect des VLEP contraignantes",
+      detail: `${vlepC.map(s => s.p.nom || 'P' + (s.idx + 1)).join(', ')} : contrôle technique au moins annuel par un organisme accrédité (R.4412-27 et suivants), résultats transmis au médecin du travail et au CSE.`
+    });
+  }
+
+  // Populations sensibles
+  if (scores.some(s => aH(s.p, 'H360', 'H361', 'H362'))) {
+    recos.push({
+      priority: 2,
+      title: "Protéger les salariées enceintes ou allaitantes",
+      detail: `Produits reprotoxiques ou nocifs pour l'allaitement : information des salariées, affectation interdite pour les reprotoxiques 1A/1B (D.4152-10), avis du médecin du travail.`
     });
   }
 
@@ -2039,6 +2539,22 @@ function renderRecommendations(scores, incompats) {
       priority: 2,
       title: `Réduire l'exposition à : ${s.p.nom || 'Produit P' + (s.idx+1)}`,
       detail: `Score ${s.score} (CD ${s.cd} × E ${s.e}). Actions : substitution si possible, mise en œuvre en système clos ou sous captage localisé (INRS ED 6008), réduction de la durée d'exposition, port d'EPI adaptés (gants, protection respiratoire si vapeurs, lunettes, blouse).`
+    });
+  });
+
+  // Voies d'exposition
+  scores.filter(s => s.inh.rang >= 3).forEach(s => {
+    recos.push({
+      priority: s.inh.rang === 4 ? 1 : 2,
+      title: `Réduire l'exposition par inhalation : ${s.p.nom || 'Produit P' + (s.idx+1)}`,
+      detail: `Score inhalation ${s.inh.score} (${s.inh.cat}) — protection collective actuelle : ${s.inh.pc.label.toLowerCase()}. ${s.p.prot_coll === 'clos' ? 'Vérifier l\'étanchéité du système et les opérations de maintenance.' : s.p.prot_coll === 'captage' ? 'Vérifier l\'efficacité du captage (vitesse d\'air, contrôle annuel des installations de ventilation).' : 'Mettre en place un captage à la source ou travailler en vase clos ; réduire la quantité et la température d\'utilisation.'} Protection respiratoire seulement en complément.`
+    });
+  });
+  scores.filter(s => s.cut.rang >= 3).forEach(s => {
+    recos.push({
+      priority: 2,
+      title: `Réduire le contact cutané : ${s.p.nom || 'Produit P' + (s.idx+1)}`,
+      detail: `Score cutané ${s.cut.score} (${s.cut.cat}). Outils et procédés évitant le contact (pompes, distributeurs, pinces), gants choisis selon le temps de perméation de la rubrique 8 de la FDS, changement régulier, pas de lavage des mains au solvant, crème de soin après le travail.`
     });
   });
 
@@ -2086,11 +2602,11 @@ function renderRecommendations(scores, incompats) {
   });
 
   // Suivi médical
-  if (cmrProducts.length > 0 || toxAigu.length > 0) {
+  if (cmrProducts.length > 0 || procCancero.length > 0) {
     recos.push({
       priority: 2,
-      title: "Organiser le suivi médical renforcé (SIR) avec le service de santé au travail",
-      detail: `Pour les salariés exposés à des CMR (cat 1A/1B) ou à des agents très toxiques : visite d'embauche avec le médecin du travail, périodicité maximale 4 ans, attestation d'exposition à la cessation d'activité (R.4412-58). Établissement de la fiche de prévention des expositions.`
+      title: "Organiser le suivi individuel renforcé (SIR) avec le service de santé au travail",
+      detail: `Salariés exposés à des CMR 1A/1B ou à un procédé cancérogène : examen médical d'aptitude avant l'affectation, renouvellement au plus tous les 4 ans avec visite intermédiaire à 2 ans (R.4624-23 et suivants). Liste des travailleurs exposés tenue à jour et transmise au service ; visite post-exposition ou de fin de carrière (L.4624-2-1). Un toxique aigu ne justifie pas à lui seul un SIR.`
     });
   }
 
@@ -2136,7 +2652,8 @@ function renderProtection(scores, incompats) {
 
   const hasCorrosif    = allPictos.has('SGH05');
   const hasToxAigu     = allPictos.has('SGH06');
-  const hasCMR         = allPictos.has('SGH08');
+  const hasCMR         = scores.some(s => estCMR1(s.p)) || procedesCancerogenesCoches().length > 0;
+  const hasSante       = allPictos.has('SGH08');   // danger santé au sens large (aspiration, sensibilisant, organe)
   const hasInflam      = allPictos.has('SGH02');
   const hasComburant   = allPictos.has('SGH03');
   const hasIrritant    = allPictos.has('SGH07');
@@ -2159,7 +2676,7 @@ function renderProtection(scores, incompats) {
   if (hasAcide || hasBase)     gantsMateriaux.push("PVC ou néoprène (acides/bases)");
   if (hasSolvant && !hasSolvChlore) gantsMateriaux.push("nitrile épais (solvants organiques)");
   if (hasSolvChlore)           gantsMateriaux.push("butyle ou fluoré Viton® (solvants chlorés — le nitrile ne protège pas)");
-  if (hasCMR || hasToxAigu)    gantsMateriaux.push("gants renforcés type L (EN 374-1 catégorie III, épaisseur ≥ 0,4 mm)");
+  if (hasCMR || hasToxAigu)    gantsMateriaux.push("gants EN ISO 374-1 type A (ou B selon le temps de perméation) choisis d'après la rubrique 8 de la FDS");
   if (gantsMateriaux.length === 0 && (hasIrritant || hasCorrosif)) gantsMateriaux.push("nitrile 0,2 mm minimum");
   if (gantsMateriaux.length === 0) gantsMateriaux.push("nitrile jetable — vérifier la fiche de perméation");
   epi.push({
@@ -2178,7 +2695,7 @@ function renderProtection(scores, incompats) {
   }
 
   // Protection respiratoire
-  if (hasAerosol || hasToxAigu || hasCMR) {
+  if (hasAerosol || hasToxAigu || hasCMR || hasSante) {
     let filtre = [];
     if (hasSolvant || hasCMR)  filtre.push("cartouche A (vapeurs organiques point d'ébullition > 65°C)");
     if (hasAcide)              filtre.push("cartouche E (gaz acides)");
@@ -2213,7 +2730,7 @@ function renderProtection(scores, incompats) {
   // ── VOLET 2 : EPC (Équipements de Protection Collective) ──
   const epc = [];
 
-  if (hasAerosol || hasToxAigu || hasCMR) {
+  if (hasAerosol || hasToxAigu || hasCMR || hasSante) {
     epc.push({
       critical: true,
       text: `<strong>Captage à la source</strong> — sorbonne ventilée (0,4-0,5 m/s de face avant), dosseret aspirant ou capteur enveloppant. Contrôle annuel du débit et remplacement des filtres. Priorité absolue sur les EPI (principe de prévention).`,
@@ -2538,6 +3055,7 @@ async function handleFDSPhoto(productId, file) {
       source: (data.source_indicative || '') + ' · via analyse photo',
       timestamp: new Date().toISOString()
     };
+    completerDepuisIA(p, data);
     if (p.fds_meta.cmr && !p.pictos.includes('SGH08')) p.pictos.push('SGH08');
 
     render();
@@ -2588,10 +3106,13 @@ document.addEventListener('DOMContentLoaded', () => {
   bindClick('btn-evaluate', evaluate);
   bindClick('btn-print', () => window.print());
   bindClick('btn-reset', resetAll);
+  bindClick('btn-csv', exportDUERP);
+  bindClick('btn-word', exportFicheMdT);
 });
 
 updateAIModeUI();
 loadSavedProducts();
+renderProcedesChecklist();
 if (products.length === 0) {
   addProduct();
   addProduct();
