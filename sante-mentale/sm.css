@@ -102,3 +102,15 @@ h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:26px;margin-bo
 @media(max-width:860px){.ruler-wrap{grid-template-columns:1fr}.result{position:static}}
 @media print{.sm-nav,.tabs,.btn{display:none}.panel{display:block!important}}
 @media(max-width:520px){.sm-nav .brand{display:none}.sm-nav .in{gap:.4rem}}
+
+/* ── Bandeau « usage professionnel » — statut de l'outil et mode d'emploi ── */
+.sm-usage{max-width:1000px;margin:14px auto 0;padding:12px 16px;border-left:3px solid var(--teal,#1a9b92);
+  background:color-mix(in srgb,var(--teal,#1a9b92) 7%,transparent);border-radius:0 12px 12px 0;
+  font-size:13.5px;line-height:1.5}
+.sm-usage b{font-weight:700}
+.sm-usage .st{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  background:var(--teal,#1a9b92);color:#fff;padding:2px 9px;border-radius:999px;margin-right:8px;vertical-align:1px}
+.sm-usage ul{margin:7px 0 0;padding-left:18px}
+.sm-usage li{margin:2px 0}
+.sm-usage .non{color:var(--muted,#64748b)}
+@media (max-width:760px){.sm-usage{margin-inline:14px}}

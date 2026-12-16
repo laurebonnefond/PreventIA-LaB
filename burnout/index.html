@@ -201,6 +201,17 @@ footer a{color:var(--muted)}
 /* Apparition au défilement : la section monte en fondu, le ruban glisse, puis les questions arrivent l'une après l'autre */
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{.pp-top,.tabs,.actions,#form-area,.intro,#ai-panel,.det > summary{display:none!important}#results{display:block!important}body{background:#fff}.panel,.bref,.dim-card{break-inside:avoid}}
+
+/* ── Bandeau « usage professionnel » ── */
+.sm-usage{max-width:1000px;margin:14px auto 0;padding:12px 16px;border-left:3px solid var(--teal,#1a9b92);
+  background:color-mix(in srgb,var(--teal,#1a9b92) 7%,transparent);border-radius:0 12px 12px 0;font-size:13.5px;line-height:1.5}
+.sm-usage b{font-weight:700}
+.sm-usage .st{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  background:var(--teal,#1a9b92);color:#fff;padding:2px 9px;border-radius:999px;margin-right:8px;vertical-align:1px}
+.sm-usage ul{margin:7px 0 0;padding-left:18px}
+.sm-usage li{margin:2px 0}
+.sm-usage .non{color:var(--muted,#64748b)}
+@media (max-width:760px){.sm-usage{margin-inline:14px}}
 </style>
 </head>
 <body>
@@ -211,6 +222,12 @@ footer a{color:var(--muted)}
   <div><small>PréventIA-LaB · Santé</small><h1>Repérage de l'épuisement professionnel</h1></div>
   <span class="sp"></span><span class="pill">Repérage · support d'entretien</span>
 </div></header>
+<div class="sm-usage"><span class="st">Support d'entretien</span><b>Pour qui :</b> professionnel de santé au travail, en entretien ou à remettre à la personne avant un échange.
+  <ul>
+    <li><b>Ce que fait l'outil :</b> il met en forme ce que la personne dit de son travail, de son ressenti et du soutien qu'elle reçoit, question par question, pour ouvrir la discussion.</li>
+    <li><b>L'interprétation vous revient</b>, au vu de la situation de travail, du parcours de la personne et de ce qu'elle exprime en entretien. Le burn-out n'a pas de critères diagnostiques consensuels : le diagnostic est clinique et revient au médecin.</li>
+  </ul></div>
+
 <nav class="tabs gut" aria-label="Dimensions"><div class="in" id="tabs"></div></nav>
 <div class="prog" aria-hidden="true"><i id="progress-bar"></i></div>
 
