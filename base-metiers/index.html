@@ -982,6 +982,41 @@ function enteteSPSTI(titreNavy, titreTeal, sousTitre) {
 }
 
 // ════════════════════════════════════════════════════════════
+// PICTOGRAMMES ISO 7010 (obligation) — associés aux EPI par leur norme
+// ════════════════════════════════════════════════════════════
+const PICTO_EPI = [                                   // ordre = priorité ; 2 pictos max par EPI
+  [/EN 397|EN 812|EN 443|EN 50365|EN 1077|EN 1731/, 'M014'],          // casque
+  [/^(visière|écran facial)/i, 'M013'],                               // visière
+  [/EN 175\b/, 'M019'],                                               // masque de soudage
+  [/EN 169|EN 171/, 'M007'],                                          // lunettes filtrantes
+  [/EN 166/, 'M004'],                                                 // lunettes
+  [/EN 352/, 'M003'],                                                 // ouïe
+  [/EN 149\b/, 'M016'],                                               // demi-masque filtrant
+  [/EN 137|EN 143|EN 14387|EN 1294[12]|EN 14594/, 'M017'],            // appareil respiratoire
+  [/EN ISO 20471/, 'M015'],                                           // haute visibilité
+  [/EN 36[01]|EN 35[45]/, 'M018'],                                    // harnais
+  [/tablier|IEC 61331/i, 'M026'],                                     // tablier
+  [/EN ISO 374|EN 388|EN 407|EN 511|EN 12477|EN 60903|EN 1082|EN 659|EN ISO 10819/, 'M009'],  // gants
+  [/EN ISO 2034[57]|EN 13832|EN 50321|EN 15090|EN ISO 17249/, 'M008'],  // chaussures
+  [/EN 14605|EN ISO 13982|EN ISO 27065|EN ISO 11612|EN 61482|EN 469|EN 14058|EN 343|EN ISO 11393|EN 342|EN 13034/, 'M010'],  // vêtement
+  [/^crème/i, 'M022']                                                 // crème de protection
+];
+function pictosEPI(texte) {
+  const out = [];
+  for (const [rx, code] of PICTO_EPI) { if (rx.test(texte) && !out.includes(code)) out.push(code); if (out.length === 2) break; }
+  return out;
+}
+const _pictos = {};                                   // code ISO 7010 → ArrayBuffer
+function chargerPictos() {
+  const codes = [...new Set(PICTO_EPI.map(x => x[1]))].filter(c => !(c in _pictos));
+  return Promise.all(codes.map(c => fetch('pictos/' + c + '.png')
+    .then(r => r.ok ? r.arrayBuffer() : null).then(b => { _pictos[c] = b; }).catch(() => { _pictos[c] = null; })));
+}
+function imgPicto(code, px) {                          // ImageRun ou null si le picto n'a pas chargé
+  return _pictos[code] ? new docx.ImageRun({ data: _pictos[code], transformation: { width: px, height: px } }) : null;
+}
+
+// ════════════════════════════════════════════════════════════
 // ORDONNANCE DE PRÉVENTION — génération Word (.docx)
 // ════════════════════════════════════════════════════════════
 function genererOrdonnance(idx, attempt) {
@@ -1004,7 +1039,7 @@ function genererOrdonnance(idx, attempt) {
 
   // Bandeau SPSTI chargé une seule fois avant le premier export
   if (!chargerBandeau.fait) {
-    chargerBandeau().then(() => { chargerBandeau.fait = true; genererOrdonnance(idx, attempt); });
+    Promise.all([chargerBandeau(), chargerPictos()]).then(() => { chargerBandeau.fait = true; genererOrdonnance(idx, attempt); });
     return;
   }
 
@@ -1062,6 +1097,17 @@ function genererOrdonnance(idx, attempt) {
     ]
   }));
 
+  // ── BANDE DE PICTOGRAMMES : EPI obligatoires au poste ──
+  const codesPoste = [...new Set(splitItems(m.epi).flatMap(pictosEPI))].filter(c => c !== 'M022');   // la crème n'est pas un EPI
+  const imgsPoste = codesPoste.map(c => imgPicto(c, 46)).filter(Boolean);
+  if (imgsPoste.length) {
+    children.push(new Paragraph({ spacing: { before: 200, after: 40 }, children: [
+      new TextRun({ text: "Équipements de protection obligatoires au poste", bold: true, size: 20, color: NAVY }) ] }));
+    const run = [];
+    imgsPoste.forEach((im, k) => { if (k) run.push(new TextRun({ text: "  " })); run.push(im); });
+    children.push(new Paragraph({ spacing: { after: 120 }, children: run }));
+  }
+
   // ── RISQUES ──
   children.push(h2("⚠  Risques professionnels identifiés"));
   splitItems(m.risques).forEach(r => children.push(bullet(r)));
@@ -1069,7 +1115,14 @@ function genererOrdonnance(idx, attempt) {
   // ── EPI ──
   children.push(h2("🦺  Équipements de protection individuelle (EPI)"));
   const epis = splitItems(m.epi);
-  if (epis.length) epis.forEach(e => children.push(bullet(e)));
+  if (epis.length) epis.forEach(e => {
+    const imgs = pictosEPI(e).map(c => imgPicto(c, 22)).filter(Boolean);
+    if (!imgs.length) { children.push(bullet(e)); return; }
+    const run = [];
+    imgs.forEach(im => { run.push(im); run.push(new TextRun({ text: " " })); });
+    run.push(new TextRun({ text: " " + e, size: 21 }));
+    children.push(new Paragraph({ spacing: { after: 60 }, indent: { left: 200 }, children: run }));
+  });
   else children.push(para("Aucun EPI spécifique — voir mesures collectives.", {italics:true, color:GREY}));
 
   // ── EPC ──
@@ -1148,7 +1201,7 @@ function genererFicheSuivi(idx, attempt) {
     return;
   }
   if (!chargerBandeau.fait) {
-    chargerBandeau().then(() => { chargerBandeau.fait = true; genererFicheSuivi(idx, attempt); });
+    Promise.all([chargerBandeau(), chargerPictos()]).then(() => { chargerBandeau.fait = true; genererFicheSuivi(idx, attempt); });
     return;
   }
 
@@ -1281,7 +1334,7 @@ function genererFicheSuivi(idx, attempt) {
 
   if (m.suivi === 'SIR') {
     children.push(par('Ce poste relève du SIR (art. R4624-22 à R4624-28 CT) : examen médical d\'aptitude AVANT affectation par le médecin du travail, renouvelé tous les 4 ans max par le médecin du travail, avec une visite intermédiaire à 2 ans réalisée par un professionnel de santé (le plus souvent l\'infirmier(e) en santé au travail).'));
-    children.push(bul('Postes à risques : exposition CMR, amiante, plomb, agents biologiques groupes 3-4, rayonnements ionisants, hyperbare, chute de hauteur, port d\'arme'));
+    children.push(bul('Postes à risques (R.4624-23) : exposition CMR, amiante, plomb, agents biologiques groupes 3-4, rayonnements ionisants, hyperbare, montage et démontage d\'échafaudages, postes ajoutés par l\'employeur sur sa liste'));
   } else if (m.suivi === 'SIA') {
     children.push(par('Ce poste relève du SIA (art. R4624-17 à R4624-21 CT) : visite d\'information et de prévention avec modalités adaptées ; périodicité ≤ 3 ans pour le travail de nuit, le handicap ou l\'invalidité, sinon ≤ 5 ans.'));
     children.push(bul('Situations relevant du SIA : travailleurs de nuit, handicap, femmes enceintes, invalidité, ACD dangereux non CMR'));
@@ -1373,7 +1426,8 @@ function genererFicheSuivi(idx, attempt) {
       return 'Selon risque';
     }
     epis.forEach(e => epiRows.push(new TableRow({children:[
-      mkCell(e,{bold:true,w:eCW[0]}),
+      mkCell([...pictosEPI(e).map(c => imgPicto(c, 20)).filter(Boolean).flatMap(im => [im, new TextRun({text:' '})]),
+              new TextRun({text:e,bold:true,color:'1a1a1a',size:20,font:'Calibri'})],{w:eCW[0]}),
       mkCell('Vérifier adéquation au risque, état, formation port/retrait',{w:eCW[1]}),
       mkCell(getNorme(e),{color:GREY,size:18,w:eCW[2]})
     ]})));
