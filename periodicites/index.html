@@ -489,6 +489,7 @@ function sitsDuMetier(m){
   CAT2SIT.forEach(([c,deb,cond])=>{
     if(!cats.includes(c))return;
     if(c==='RNI' && !/cem|electromagn/.test(txt))return;   // RNI = UV/IR sans CEM : pas de situation de suivi
+    if(c==='CHUTE' && !/echafaud|montage|structure|grille/.test(txt))return;   // chute sans échafaudage : pas de SIR
     ajoute(deb,cond);
   });
   // Situations conditionnelles citées dans le texte des risques (alertes ⚠️)
